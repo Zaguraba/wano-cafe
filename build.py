@@ -45,7 +45,41 @@ PHOTOS = [
     ("lanterns", PHOTO_SRC_C, "F02", 1000, "สวนหน้าร้านยามค่ำคืนประดับโคมกระดาษแบบญี่ปุ่นและหน้าต่างวงกลม", "Night garden with Japanese paper lanterns and a round window"),
     ("interior", PHOTO_SRC_C, "F03", 1400, "ภายในร้านตอนกลางวัน โต๊ะและเก้าอี้ไม้ต้นไม้ประดับ และกระจกบานใหญ่", "Daytime interior with wooden tables, plants and large windows"),
 ]
-ATMOSPHERE = ["dusk", "interior", "lanterns"]
+PHOTO_SRC_D = os.path.join(PHOTO_SRC_A, "บรรยากาศ-อีเวนต์")
+_G = [  # (out, file prefix, max px, alt TH, alt EN)
+    ("g600", "G600", 1400, "ทางเข้าหน้าร้านวาโนะ คาเฟ่ในเวลากลางวัน", "Front entrance of WANO Cafe in daylight"),
+    ("g572", "G572", 1400, "ตัวร้านวาโนะ คาเฟ่ใต้ท้องฟ้าสดใส", "WANO Cafe building under a bright sky"),
+    ("g046", "G046", 1200, "ตัวร้านและโต๊ะริมสวนใต้ท้องฟ้าสีคราม", "The café and garden tables under a blue sky"),
+    ("g482", "G482", 1400, "สนามหญ้าและพื้นที่สีเขียวรอบร้าน", "Lawn and greenery around the café"),
+    ("g531", "G531", 1400, "โต๊ะไม้ยาวและหน้าต่างกระจกบานใหญ่ภายในร้าน", "Long wooden table and large glass windows inside the café"),
+    ("g570", "G570", 1400, "โต๊ะไม้ริมหน้าต่างมองเห็นสวนด้านนอก", "Wooden tables by the window with a garden view"),
+    ("g574", "G574", 1400, "เก้าอี้สูงและโต๊ะไม้ริมกระจก", "High stools and wooden tables by the glass wall"),
+    ("g597", "G597", 1400, "บาร์เครื่องดื่มและโต๊ะนั่งในร้าน แสงแดดส่องผ่านกระจก", "Drinks bar and seating with sunlight through the windows"),
+    ("g533", "G533", 1400, "มุมต้นไม้ประดับภายในร้านข้างหน้าต่างกระจก", "Indoor plants beside the glass windows"),
+    ("g535", "G535", 1400, "เคาน์เตอร์และชั้นวางของภายในร้าน", "Counter and shelves inside the café"),
+    ("g457", "G457", 1400, "ต้นไม้ประดับและพื้นไม้ในโซนนั่งภายในร้าน", "Plants and wooden floor in the indoor seating area"),
+    ("g602", "G602", 1400, "หน้าร้านตอนพระอาทิตย์ตก ไฟในร้านเริ่มสว่าง", "Shopfront at sunset with the lights coming on"),
+    ("g273", "G273", 1200, "ตัวร้านยามฟ้าสีน้ำเงิน หน้าต่างกระจกสว่างด้วยแสงไฟ", "The café at blue hour with glowing windows"),
+    ("g104", "G104", 1200, "ทางเดินในสวนและตัวร้านยามพลบค่ำ", "Garden path and café at twilight"),
+    ("g428", "G428", 1200, "โต๊ะริมบ่อน้ำหน้าร้านในแสงทองยามเย็น", "Outdoor table by the pond in golden evening light"),
+    ("g282", "G282", 1400, "ทางเดินในสวนยามค่ำคืนประดับไฟ", "Garden path lit up at night"),
+    ("g265", "G265", 1200, "โต๊ะริมสวนและโคมญี่ปุ่นหน้าร้านยามค่ำ", "Garden tables and Japanese lanterns at night"),
+    ("g149", "G149", 1200, "ภายในร้านตอนกลางคืน ลูกค้านั่งทานในร้าน", "Inside the café at night with guests dining"),
+    ("g121", "G121", 1400, "เวทีดนตรีสดในงานหนาวนี้อำนาจเจริญที่วาโนะ", "Live music stage at the \"Nao Nee Amnat Charoen\" event at WANO"),
+    ("g054", "G054", 1400, "วงดนตรีแสดงสดบนเวทีในงาน", "A band playing live on stage at the event"),
+    ("g141", "G141", 1400, "เวทีดนตรีและไฟประดับในลานงานยามเย็น", "Event stage and string lights at dusk"),
+    ("g140", "G140", 1400, "ลานงานประดับไฟหลอดและเต็นท์ร้านค้ายามเย็น", "Event ground with string lights and market tents at dusk"),
+    ("g139", "G139", 1400, "ป้าย WANO และโคมไฟประดับยามค่ำ", "WANO sign and lanterns in the evening"),
+    ("g051", "G051", 1400, "บรรยากาศลานงานยามพลบค่ำ ไฟประดับและโต๊ะนั่ง", "Event ground at twilight with string lights and seating"),
+]
+PHOTOS += [(o, PHOTO_SRC_D, pre, mx, th, en) for o, pre, mx, th, en in _G]
+# (id, TH title, EN title, [photo names])
+ATMO_GROUPS = [
+    ("day", "ช่วงกลางวัน", "Daytime", ["g600", "g572", "g046", "g482", "interior", "g531", "g570", "g574", "g597", "g533", "g535", "g457"]),
+    ("evening", "ช่วงเย็น พลบค่ำ", "Evening & dusk", ["dusk", "g602", "g273", "g104", "g428"]),
+    ("night", "ช่วงกลางคืน", "At night", ["lanterns", "g282", "g265", "g149"]),
+    ("events", "งานและกิจกรรม", "Events & live music", ["g121", "g054", "g141", "g140", "g139", "g051"]),
+]
 GALLERY = ["latte", "drinks", "bingsu", "desserts", "matcha", "toast", "cake"]
 
 # ---- menu (menu items from the shop POS) ----------------------------------
@@ -132,7 +166,7 @@ L = {
             "ช่วงกลางคืน (17.00–24.00 น.): นมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย ในบรรยากาศอบอุ่นหรูหรา",
             "นั่งได้ทั้งโซนในและนอกร้าน ที่จอดรถฟรี เปิดทุกวัน",
         ],
-        "h_atmo": "บรรยากาศร้าน",
+        "h_atmo": "บรรยากาศร้านทุกช่วงเวลา",
         "h_amen": "สิ่งอำนวยความสะดวก",
         "amen": [
             "Wi-Fi", "ปลั๊กไฟ", "เครื่องปรับอากาศ", "นั่งทำงานได้", "นั่งได้ทั้งโซนในและนอกร้าน", "ที่จอดรถฟรี",
@@ -226,7 +260,7 @@ L = {
             "Night (17:00–24:00): fresh milk drinks, Royal toasted bread, Royal steamed bread and a wide range of beverages in a warm, elegant atmosphere.",
             "Seating indoors and outdoors, free parking, open every day.",
         ],
-        "h_atmo": "Inside and around the café",
+        "h_atmo": "The café at every time of day",
         "h_amen": "Facilities & services",
         "amen": [
             "Wi-Fi", "Power outlets", "Air-conditioned", "Good for working", "Indoor and outdoor seating", "Free parking",
@@ -358,7 +392,7 @@ def page_url(lang):
 def jsonld(lang):
     t = L[lang]
     base = page_url("th")
-    imgs = [f"{SITE_URL}/img/{n}.jpg" for n in ("hero", "dusk", "interior", "lanterns", "latte", "drinks", "bingsu", "desserts", "matcha")]
+    imgs = [f"{SITE_URL}/img/{n}.jpg" for n in ("hero", "dusk", "interior", "lanterns", "g600", "g531", "g282", "g121", "latte", "drinks", "bingsu", "desserts", "matcha")]
     biz = {
         "@type": "CafeOrCoffeeShop",
         "@id": base + "#business",
@@ -440,8 +474,13 @@ def render(lang):
         for n in GALLERY
     )
     atmo = "\n".join(
-        f'<figure><img src="{root}img/{n}.jpg" alt="{esc(photo(n)[4 if lang == "th" else 5])}" loading="lazy"></figure>'
-        for n in ATMOSPHERE
+        f'<h3 id="p-{gid}">{esc(th if lang == "th" else en)}</h3>\n<div class="grid wide">\n'
+        + "\n".join(
+            f'<figure><img src="{root}img/{n}.jpg" alt="{esc(photo(n)[4 if lang == "th" else 5])}" loading="lazy"></figure>'
+            for n in names
+        )
+        + "\n</div>"
+        for gid, th, en, names in ATMO_GROUPS
     )
     faq = "\n".join(
         f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in t["faq"]
@@ -521,9 +560,7 @@ def render(lang):
 
 <section id="atmosphere">
   <h2>{esc(t['h_atmo'])}</h2>
-  <div class="grid">
 {atmo}
-  </div>
 </section>
 
 <section id="amenities">
@@ -632,6 +669,8 @@ h4{margin:1rem 0 .3rem;color:var(--red)}
 .p{font-weight:700;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.grid.wide img{aspect-ratio:4/3}
 figure{margin:0}
 details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.6rem 1rem;margin:.5rem 0}
 summary{cursor:pointer;font-weight:600}
