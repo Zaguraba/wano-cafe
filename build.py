@@ -16,6 +16,7 @@ UPDATED = "2026-12-23"
 HERE = os.path.dirname(os.path.abspath(__file__))
 PHOTO_SRC_A = r"E:\wanocorp\รูปร้าน-facebook"
 PHOTO_SRC_B = os.path.join(PHOTO_SRC_A, "เมนู")
+PHOTO_SRC_C = os.path.join(PHOTO_SRC_A, "บรรยากาศ")
 
 # ---- facts (sources: shop's Facebook page + Google Maps listing) -------------
 NAME_TH = "WANO Cafe วาโนะ คาเฟ่"
@@ -40,7 +41,11 @@ PHOTOS = [
     ("toast", os.path.join(PHOTO_SRC_B), "B01", 1000, "ปังปิ้งสตรอว์เบอร์รี่วิปครีม", "Toasted bread with strawberries and whipped cream"),
     ("cake", os.path.join(PHOTO_SRC_B), "C01", 1000, "เค้กสตรอว์เบอร์รี่โบว์ชมพู", "Strawberry cake with a pink bow"),
     ("americano", os.path.join(PHOTO_SRC_B), "D04", 1000, "อเมริกาโนเย็นสามแก้ว", "Three iced Americanos"),
+    ("dusk", PHOTO_SRC_C, "F01", 1400, "ร้านวาโนะ คาเฟ่ยามเย็น ไฟในร้านสว่างและโต๊ะนั่งริมสนามหญ้า", "WANO Cafe at dusk with warm lights and garden seating"),
+    ("lanterns", PHOTO_SRC_C, "F02", 1000, "สวนหน้าร้านยามค่ำคืนประดับโคมกระดาษแบบญี่ปุ่นและหน้าต่างวงกลม", "Night garden with Japanese paper lanterns and a round window"),
+    ("interior", PHOTO_SRC_C, "F03", 1400, "ภายในร้านตอนกลางวัน โต๊ะและเก้าอี้ไม้ต้นไม้ประดับ และกระจกบานใหญ่", "Daytime interior with wooden tables, plants and large windows"),
 ]
+ATMOSPHERE = ["dusk", "interior", "lanterns"]
 GALLERY = ["latte", "drinks", "bingsu", "desserts", "matcha", "toast", "cake"]
 
 # ---- menu (menu items from the shop POS) ----------------------------------
@@ -127,6 +132,7 @@ L = {
             "ช่วงกลางคืน (17.00–24.00 น.): นมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย ในบรรยากาศอบอุ่นหรูหรา",
             "นั่งได้ทั้งโซนในและนอกร้าน ที่จอดรถฟรี เปิดทุกวัน",
         ],
+        "h_atmo": "บรรยากาศร้าน",
         "h_amen": "สิ่งอำนวยความสะดวก",
         "amen": [
             "Wi-Fi", "ปลั๊กไฟ", "เครื่องปรับอากาศ", "นั่งทำงานได้", "นั่งได้ทั้งโซนในและนอกร้าน", "ที่จอดรถฟรี",
@@ -220,6 +226,7 @@ L = {
             "Night (17:00–24:00): fresh milk drinks, Royal toasted bread, Royal steamed bread and a wide range of beverages in a warm, elegant atmosphere.",
             "Seating indoors and outdoors, free parking, open every day.",
         ],
+        "h_atmo": "Inside and around the café",
         "h_amen": "Facilities & services",
         "amen": [
             "Wi-Fi", "Power outlets", "Air-conditioned", "Good for working", "Indoor and outdoor seating", "Free parking",
@@ -351,7 +358,7 @@ def page_url(lang):
 def jsonld(lang):
     t = L[lang]
     base = page_url("th")
-    imgs = [f"{SITE_URL}/img/{n}.jpg" for n in ("hero", "latte", "drinks", "bingsu", "desserts", "matcha")]
+    imgs = [f"{SITE_URL}/img/{n}.jpg" for n in ("hero", "dusk", "interior", "lanterns", "latte", "drinks", "bingsu", "desserts", "matcha")]
     biz = {
         "@type": "CafeOrCoffeeShop",
         "@id": base + "#business",
@@ -432,6 +439,10 @@ def render(lang):
         f'<figure><img src="{root}img/{n}.jpg" alt="{esc(photo(n)[4 if lang == "th" else 5])}" loading="lazy"></figure>'
         for n in GALLERY
     )
+    atmo = "\n".join(
+        f'<figure><img src="{root}img/{n}.jpg" alt="{esc(photo(n)[4 if lang == "th" else 5])}" loading="lazy"></figure>'
+        for n in ATMOSPHERE
+    )
     faq = "\n".join(
         f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in t["faq"]
     )
@@ -506,6 +517,13 @@ def render(lang):
 <section id="about">
   <h2>{esc(t['h_about'])}</h2>
   {about}
+</section>
+
+<section id="atmosphere">
+  <h2>{esc(t['h_atmo'])}</h2>
+  <div class="grid">
+{atmo}
+  </div>
 </section>
 
 <section id="amenities">
