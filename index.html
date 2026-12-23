@@ -100,8 +100,45 @@
      "@type": "LocationFeatureSpecification",
      "name": "Takeaway",
      "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Wi-Fi",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Power outlets",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Air conditioning",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Indoor and outdoor seating",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Child-friendly",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Pets allowed (outdoor area only)",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Meeting room (recommended up to 15 people)",
+     "value": true
     }
    ],
+   "paymentAccepted": "Cash, QR code",
+   "currenciesAccepted": "THB",
    "sameAs": [
     "https://www.facebook.com/wano.corp/",
     "https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6"
@@ -536,6 +573,70 @@
     },
     {
      "@type": "Question",
+     "name": "ที่ร้านมี Wi-Fi และปลั๊กไฟไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "มี ทั้ง Wi-Fi และปลั๊กไฟ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "นั่งทำงานหรืออ่านหนังสือที่ร้านได้ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ได้ ร้านมี Wi-Fi ปลั๊กไฟ และเครื่องปรับอากาศ นั่งได้ทั้งโซนในและนอกร้าน"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ร้านมีโซนนั่งแบบไหนบ้าง",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "นั่งได้ทั้งโซนในร้านและโซนด้านนอก"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "รับชำระเงินแบบไหน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "รับเงินสดและสแกน QR"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "มีโปรโมชันอะไรบ้าง",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ซื้อครบ 5 แก้ว ฟรี 1 แก้ว, นำแก้วมาเองลด 5 บาท และโปรอเมริกาโน + แซนด์วิช 129 บาท โปรโมชันอาจเปลี่ยนแปลง สอบถามที่ร้านหรือติดตามที่เพจ Facebook"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "มีห้องประชุมไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "มี แนะนำไม่เกิน 15 คน สอบถามรายละเอียดได้ที่โทร 083 085 0563"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "พาสัตว์เลี้ยงเข้าร้านได้ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ได้ แต่ขอให้อยู่ในโซนด้านนอก"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "มีบริการส่งถึงบ้านไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ตอนนี้ยังไม่มีบริการส่ง สั่งกลับบ้านได้ที่ร้าน"
+     }
+    },
+    {
+     "@type": "Question",
      "name": "ติดต่อร้านได้อย่างไร",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -562,7 +663,9 @@
 <header class="top">
   <a class="brand" href="https://zaguraba.github.io/wano-cafe/">WANO Cafe วาโนะ คาเฟ่</a>
   <nav aria-label="เมนูนำทาง">
+    <a href="#recommended">เมนูแนะนำ</a>
     <a href="#menu">เมนู</a>
+    <a href="#promotions">โปรโมชัน</a>
     <a href="#faq">FAQ</a>
     <a href="#map">แผนที่และการเดินทาง</a>
     <a class="lang" href="en/" hreflang="en" lang="en">English</a>
@@ -590,8 +693,35 @@
 
 <section id="about">
   <h2>เกี่ยวกับร้าน</h2>
-  <p>วาโนะ คาเฟ่ เป็นคาเฟ่สไตล์ญี่ปุ่นในอำเภอเมืองอำนาจเจริญ ตั้งอยู่ข้างโมโม่ ซุปเปอร์สโตร์ ถนนบายพาส เปิดทุกวัน 07.00–24.00 น. นั่งทานที่ร้านหรือสั่งกลับบ้านได้</p>
-<p>ช่วงกลางวัน (07.00–17.00 น.) เสิร์ฟกาแฟเมล็ดนำเข้าเบลนด์สูตรของร้าน มัทฉะเกรดพิธีการ เค้ก และเบเกอรี ช่วงกลางคืน (17.00–24.00 น.) เสิร์ฟนมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย</p>
+  <p>วาโนะ (WANO) คาเฟ่สไตล์ญี่ปุ่น ใส่ใจทุกรายละเอียดตั้งแต่วัตถุดิบจนถึงบรรยากาศ ตั้งอยู่ข้างโมโม่ ซุปเปอร์สโตร์ ถนนบายพาส อำเภอเมืองอำนาจเจริญ</p>
+<p>ช่วงกลางวัน (07.00–17.00 น.): กาแฟนอกคัดสรร เบลนด์สูตรเฉพาะของร้าน ให้รสชาติเป็นเอกลักษณ์ มัทฉะเกรดพิธีการ (Ceremonial Grade) เค้กและเบเกอรี</p>
+<p>ช่วงกลางคืน (17.00–24.00 น.): นมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย ในบรรยากาศอบอุ่นหรูหรา</p>
+<p>นั่งได้ทั้งโซนในและนอกร้าน ที่จอดรถฟรี เปิดทุกวัน</p>
+</section>
+
+<section id="amenities">
+  <h2>สิ่งอำนวยความสะดวก</h2>
+  <ul class="chips"><li>Wi-Fi</li><li>ปลั๊กไฟ</li><li>เครื่องปรับอากาศ</li><li>นั่งทำงานได้</li><li>นั่งได้ทั้งโซนในและนอกร้าน</li><li>ที่จอดรถฟรี</li><li>ห้องน้ำ</li><li>เหมาะกับเด็ก</li><li>พาสัตว์เลี้ยงเข้าได้ (โซนด้านนอก)</li><li>ห้องประชุม แนะนำไม่เกิน 15 คน</li><li>ชำระด้วยเงินสดหรือ QR</li><li>ทานที่ร้านและสั่งกลับบ้าน</li></ul>
+</section>
+
+<section id="recommended">
+  <h2>เมนูแนะนำ</h2>
+  <p class="note">จัดอันดับจากยอดขายจริงของร้านในช่วง 90 วันที่ผ่านมา</p>
+  <div class="recs">
+<article class="rec"><img src="img/americano.jpg" alt="อเมริกาโนเย็นสามแก้ว" loading="lazy"><h3>อเมริกาโน</h3><p>เมนูขายดีที่สุดของร้าน ใช้กาแฟนอกคัดสรร เบลนด์สูตรเฉพาะของร้าน</p></article>
+<article class="rec"><img src="img/matcha.jpg" alt="มัทฉะลาเต้เย็น" loading="lazy"><h3>มัทฉะลาเต้</h3><p>ใช้มัทฉะเกรดพิธีการ (Ceremonial Grade) มีหลายรสชาติ เช่น มัทฉะสตรอว์เบอร์รี มัทฉะนูเทลล่า</p></article>
+<article class="rec"><img src="img/latte.jpg" alt="ลาเต้ร้อนในถ้วยสีแดง" loading="lazy"><h3>ลาเต้ คาปูชิโน เอสเพรสโซ</h3><p>กาแฟยอดนิยมรองจากอเมริกาโน ทั้งร้อนและเย็น</p></article>
+<article class="rec"><img src="img/drinks.jpg" alt="เครื่องดื่มเย็นสามแก้วท็อปด้วยวิปครีมและบิสคอฟฟ์" loading="lazy"><h3>ชาไทย ชาเขียว โกโก้</h3><p>เมนูนอนคอฟฟี่ที่ขายดีไม่แพ้กาแฟ มีแบบท็อปบิสคอฟฟ์ให้เลือก</p></article>
+<article class="rec"><img src="img/toast.jpg" alt="ปังปิ้งสตรอว์เบอร์รี่วิปครีม" loading="lazy"><h3>นมสด และปังปิ้งรอยัล</h3><p>เมนูช่วงกลางคืน 17.00–24.00 น. มีทั้งปังปิ้งและปังนึ่ง</p></article>
+  </div>
+</section>
+
+<section id="promotions">
+  <h2>โปรโมชัน</h2>
+  <ul class="promos"><li>ซื้อครบ 5 แก้ว ฟรี 1 แก้ว</li><li>นำแก้วมาเองลด 5 บาท</li><li>โปรอเมริกาโน + แซนด์วิช 129 บาท</li></ul>
+  <p class="note">โปรโมชันอาจเปลี่ยนแปลง สอบถามรายละเอียดที่ร้านหรือติดตามที่เพจ Facebook</p>
+  <h3>ข่าวและกิจกรรม</h3>
+  <p>ช่วงนี้มีงานคอนเสิร์ต “หนาวนี้อำนาจเจริญ” ติดตามข่าวสารและกิจกรรมของร้านได้ที่เพจ Facebook WANO Cafe วาโนะ คาเฟ่</p>
 </section>
 
 <section id="hours">
@@ -714,6 +844,11 @@
   </div>
 </section>
 
+<section id="reviews">
+  <h2>รีวิวจากลูกค้า</h2>
+  <p>คะแนน 5.0 ดาว จากรีวิว 59 รายการบน Google Maps (ข้อมูล ณ 23 ธ.ค. 2569) · <a href="https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6" rel="noopener">ดูรีวิวบน Google Maps</a></p>
+</section>
+
 <section id="faq">
   <h2>คำถามที่พบบ่อย</h2>
   <details><summary>ร้านอยู่ตรงไหน</summary><p>ร้านอยู่ข้างโมโม่ ซุปเปอร์สโตร์&amp;ยา ถนนบายพาส ในบริเวณด้านในของโมโม่ ต.บุ่ง อ.เมืองอำนาจเจริญ จ.อำนาจเจริญ 37000 ห่างจากหอนาฬิกากลางเมือง 2.4 กม. จากสี่แยกหอนาฬิกาไปตามถนนอรุณประเสริฐ 1.2 กม. เลี้ยวขวาที่สี่แยกบายพาส ตรงไปอีก 1.1 กม. ร้านอยู่ซ้ายมือ หรือกดปุ่ม &quot;นำทางด้วย Google Maps&quot; ด้านบน</p></details>
@@ -723,6 +858,14 @@
 <details><summary>ที่ร้านมีมัทฉะไหม</summary><p>มี ใช้มัทฉะเกรดพิธีการ มีทั้งมัทฉะเพียว มัทฉะลาเต้ มัทฉะสตรอว์เบอร์รี มัทฉะมะพร้าว และมัทฉะนูเทลล่า</p></details>
 <details><summary>นั่งทานที่ร้านหรือสั่งกลับบ้านได้ไหม</summary><p>ได้ทั้งสองแบบ ทานที่ร้านหรือสั่งกลับบ้าน</p></details>
 <details><summary>พาเด็กมาได้ไหม</summary><p>ได้ ร้านเหมาะสำหรับเด็ก และมีห้องน้ำให้บริการ</p></details>
+<details><summary>ที่ร้านมี Wi-Fi และปลั๊กไฟไหม</summary><p>มี ทั้ง Wi-Fi และปลั๊กไฟ</p></details>
+<details><summary>นั่งทำงานหรืออ่านหนังสือที่ร้านได้ไหม</summary><p>ได้ ร้านมี Wi-Fi ปลั๊กไฟ และเครื่องปรับอากาศ นั่งได้ทั้งโซนในและนอกร้าน</p></details>
+<details><summary>ร้านมีโซนนั่งแบบไหนบ้าง</summary><p>นั่งได้ทั้งโซนในร้านและโซนด้านนอก</p></details>
+<details><summary>รับชำระเงินแบบไหน</summary><p>รับเงินสดและสแกน QR</p></details>
+<details><summary>มีโปรโมชันอะไรบ้าง</summary><p>ซื้อครบ 5 แก้ว ฟรี 1 แก้ว, นำแก้วมาเองลด 5 บาท และโปรอเมริกาโน + แซนด์วิช 129 บาท โปรโมชันอาจเปลี่ยนแปลง สอบถามที่ร้านหรือติดตามที่เพจ Facebook</p></details>
+<details><summary>มีห้องประชุมไหม</summary><p>มี แนะนำไม่เกิน 15 คน สอบถามรายละเอียดได้ที่โทร 083 085 0563</p></details>
+<details><summary>พาสัตว์เลี้ยงเข้าร้านได้ไหม</summary><p>ได้ แต่ขอให้อยู่ในโซนด้านนอก</p></details>
+<details><summary>มีบริการส่งถึงบ้านไหม</summary><p>ตอนนี้ยังไม่มีบริการส่ง สั่งกลับบ้านได้ที่ร้าน</p></details>
 <details><summary>ติดต่อร้านได้อย่างไร</summary><p>โทร 083 085 0563 หรือส่งข้อความผ่านเพจ Facebook WANO Cafe วาโนะ คาเฟ่</p></details>
 </section>
 
@@ -737,6 +880,7 @@
 </main>
 <footer>
   <p>ติดตามเรา: <a href="https://www.facebook.com/wano.corp/" rel="noopener">Facebook</a> · <a href="https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6" rel="noopener">Google Maps</a></p>
+  <p>อัปเดตข้อมูลล่าสุด: 23 ธ.ค. 2569</p>
   <p>© 2026 WANO Cafe วาโนะ คาเฟ่ · บริษัท วาโนะ จำกัด</p>
 </footer>
 </body>

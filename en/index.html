@@ -100,8 +100,45 @@
      "@type": "LocationFeatureSpecification",
      "name": "Takeaway",
      "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Wi-Fi",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Power outlets",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Air conditioning",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Indoor and outdoor seating",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Child-friendly",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Pets allowed (outdoor area only)",
+     "value": true
+    },
+    {
+     "@type": "LocationFeatureSpecification",
+     "name": "Meeting room (recommended up to 15 people)",
+     "value": true
     }
    ],
+   "paymentAccepted": "Cash, QR code",
+   "currenciesAccepted": "THB",
    "sameAs": [
     "https://www.facebook.com/wano.corp/",
     "https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6"
@@ -536,6 +573,70 @@
     },
     {
      "@type": "Question",
+     "name": "Is there Wi-Fi and are there power outlets?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, we have both Wi-Fi and power outlets."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I work or study at the café?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The café has Wi-Fi, power outlets and air conditioning, with seating indoors and outdoors."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What seating areas are there?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can sit indoors or in the outdoor area."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can I pay?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We accept cash and QR code payment."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you have any promotions?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Buy 5 drinks, get 1 free; bring your own cup for 5 baht off; and an Americano + sandwich set for 129 baht. Promotions may change, so ask at the shop or check our Facebook page."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a meeting room?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, recommended for up to 15 people. For details call 083 085 0563."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are pets allowed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, but please keep them in the outdoor area."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you offer delivery?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not at the moment. Takeaway is available at the shop."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "How can I contact the shop?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -562,7 +663,9 @@
 <header class="top">
   <a class="brand" href="https://zaguraba.github.io/wano-cafe/en/">WANO Cafe</a>
   <nav aria-label="Navigation">
+    <a href="#recommended">Recommended</a>
     <a href="#menu">Menu</a>
+    <a href="#promotions">Promotions</a>
     <a href="#faq">FAQ</a>
     <a href="#map">Map &amp; directions</a>
     <a class="lang" href="../" hreflang="th" lang="th">ภาษาไทย</a>
@@ -590,8 +693,35 @@
 
 <section id="about">
   <h2>About us</h2>
-  <p>WANO Cafe is a Japanese-style café in Mueang Amnat Charoen, Thailand, beside Momo Superstore on the bypass road. Open every day from 07:00 to 24:00, with dine-in and takeaway.</p>
-<p>By day (07:00–17:00) we serve imported coffee in the shop&#x27;s own blend, ceremonial-grade matcha, cakes and bakery. By night (17:00–24:00) we serve fresh milk drinks, Royal toasted and steamed bread, and a wide range of beverages.</p>
+  <p>WANO is a Japanese-style café that cares about every detail, from the ingredients to the atmosphere. We are in Mueang Amnat Charoen, Thailand, beside Momo Superstore on the bypass road.</p>
+<p>Daytime (07:00–17:00): selected imported coffee in the shop&#x27;s own signature blend for a distinctive flavour, ceremonial-grade matcha, cakes and bakery.</p>
+<p>Night (17:00–24:00): fresh milk drinks, Royal toasted bread, Royal steamed bread and a wide range of beverages in a warm, elegant atmosphere.</p>
+<p>Seating indoors and outdoors, free parking, open every day.</p>
+</section>
+
+<section id="amenities">
+  <h2>Facilities &amp; services</h2>
+  <ul class="chips"><li>Wi-Fi</li><li>Power outlets</li><li>Air-conditioned</li><li>Good for working</li><li>Indoor and outdoor seating</li><li>Free parking</li><li>Restrooms</li><li>Child-friendly</li><li>Pets welcome (outdoor area only)</li><li>Meeting room, recommended up to 15 people</li><li>Pay by cash or QR code</li><li>Dine-in and takeaway</li></ul>
+</section>
+
+<section id="recommended">
+  <h2>Recommended</h2>
+  <p class="note">Ranked by the shop&#x27;s real sales over the last 90 days</p>
+  <div class="recs">
+<article class="rec"><img src="../img/americano.jpg" alt="Three iced Americanos" loading="lazy"><h3>Americano</h3><p>Our best seller. Selected imported coffee in the shop&#x27;s own blend.</p></article>
+<article class="rec"><img src="../img/matcha.jpg" alt="Iced matcha latte" loading="lazy"><h3>Matcha Latte</h3><p>Made with ceremonial-grade matcha, in several flavours such as strawberry matcha and matcha Nutella.</p></article>
+<article class="rec"><img src="../img/latte.jpg" alt="Hot latte in a red cup" loading="lazy"><h3>Latte, Cappuccino, Espresso</h3><p>Our most popular coffees after the Americano, hot or iced.</p></article>
+<article class="rec"><img src="../img/drinks.jpg" alt="Three iced drinks topped with whipped cream and Biscoff" loading="lazy"><h3>Thai tea, green tea, cocoa</h3><p>Non-coffee favourites that sell as well as coffee, also with a Biscoff topping.</p></article>
+<article class="rec"><img src="../img/toast.jpg" alt="Toasted bread with strawberries and whipped cream" loading="lazy"><h3>Fresh milk &amp; Royal toasted bread</h3><p>Night menu, 17:00–24:00, with toasted and steamed bread.</p></article>
+  </div>
+</section>
+
+<section id="promotions">
+  <h2>Promotions</h2>
+  <ul class="promos"><li>Buy 5 drinks, get 1 free</li><li>Bring your own cup and get 5 baht off</li><li>Americano + sandwich set for 129 baht</li></ul>
+  <p class="note">Promotions may change. Ask at the shop or check our Facebook page.</p>
+  <h3>News &amp; events</h3>
+  <p>The &quot;Nao Nee Amnat Charoen&quot; (This Winter in Amnat Charoen) concert event is on at the moment. Follow the shop&#x27;s news and activities on our Facebook page, WANO Cafe วาโนะ คาเฟ่.</p>
 </section>
 
 <section id="hours">
@@ -714,6 +844,11 @@
   </div>
 </section>
 
+<section id="reviews">
+  <h2>Customer reviews</h2>
+  <p>Rated 5.0 stars from 59 reviews on Google Maps (as of 23 Dec 2026) · <a href="https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6" rel="noopener">See reviews on Google Maps</a></p>
+</section>
+
 <section id="faq">
   <h2>Frequently asked questions</h2>
   <details><summary>Where is WANO Cafe?</summary><p>WANO Cafe is beside Momo Superstore &amp; Yaa on the bypass road, inside the Momo area, Tambon Bung, Mueang Amnat Charoen, Amnat Charoen 37000, Thailand. It is 2.4 km from the central clock tower: follow Arunprasert Road for 1.2 km, turn right at the bypass junction and continue 1.1 km; the shop is on the left. Or use the &quot;Get directions on Google Maps&quot; button above.</p></details>
@@ -723,6 +858,14 @@
 <details><summary>Do you serve matcha?</summary><p>Yes, we use ceremonial-grade matcha: Pure Matcha, Matcha Latte, Strawberry Matcha Latte, Coconut Matcha and Matcha Nutella.</p></details>
 <details><summary>Can I dine in or order takeaway?</summary><p>Both are available.</p></details>
 <details><summary>Is the café suitable for children?</summary><p>Yes, it is child-friendly and restrooms are available.</p></details>
+<details><summary>Is there Wi-Fi and are there power outlets?</summary><p>Yes, we have both Wi-Fi and power outlets.</p></details>
+<details><summary>Can I work or study at the café?</summary><p>Yes. The café has Wi-Fi, power outlets and air conditioning, with seating indoors and outdoors.</p></details>
+<details><summary>What seating areas are there?</summary><p>You can sit indoors or in the outdoor area.</p></details>
+<details><summary>How can I pay?</summary><p>We accept cash and QR code payment.</p></details>
+<details><summary>Do you have any promotions?</summary><p>Buy 5 drinks, get 1 free; bring your own cup for 5 baht off; and an Americano + sandwich set for 129 baht. Promotions may change, so ask at the shop or check our Facebook page.</p></details>
+<details><summary>Is there a meeting room?</summary><p>Yes, recommended for up to 15 people. For details call 083 085 0563.</p></details>
+<details><summary>Are pets allowed?</summary><p>Yes, but please keep them in the outdoor area.</p></details>
+<details><summary>Do you offer delivery?</summary><p>Not at the moment. Takeaway is available at the shop.</p></details>
 <details><summary>How can I contact the shop?</summary><p>Call 083 085 0563 or send a message on our Facebook page, WANO Cafe วาโนะ คาเฟ่.</p></details>
 </section>
 
@@ -737,6 +880,7 @@
 </main>
 <footer>
   <p>Follow us: <a href="https://www.facebook.com/wano.corp/" rel="noopener">Facebook</a> · <a href="https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6" rel="noopener">Google Maps</a></p>
+  <p>Information last updated: 23 Dec 2026</p>
   <p>© 2026 WANO Cafe · Wano Co., Ltd.</p>
 </footer>
 </body>

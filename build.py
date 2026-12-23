@@ -39,6 +39,7 @@ PHOTOS = [
     ("matcha", os.path.join(PHOTO_SRC_B), "D06", 1000, "มัทฉะลาเต้เย็น", "Iced matcha latte"),
     ("toast", os.path.join(PHOTO_SRC_B), "B01", 1000, "ปังปิ้งสตรอว์เบอร์รี่วิปครีม", "Toasted bread with strawberries and whipped cream"),
     ("cake", os.path.join(PHOTO_SRC_B), "C01", 1000, "เค้กสตรอว์เบอร์รี่โบว์ชมพู", "Strawberry cake with a pink bow"),
+    ("americano", os.path.join(PHOTO_SRC_B), "D04", 1000, "อเมริกาโนเย็นสามแก้ว", "Three iced Americanos"),
 ]
 GALLERY = ["latte", "drinks", "bingsu", "desserts", "matcha", "toast", "cake"]
 
@@ -121,9 +122,38 @@ L = {
         "btn_dir": "นำทางด้วย Google Maps", "btn_call": "โทร " + PHONE_DISPLAY,
         "h_about": "เกี่ยวกับร้าน",
         "about": [
-            "วาโนะ คาเฟ่ เป็นคาเฟ่สไตล์ญี่ปุ่นในอำเภอเมืองอำนาจเจริญ ตั้งอยู่ข้างโมโม่ ซุปเปอร์สโตร์ ถนนบายพาส เปิดทุกวัน 07.00–24.00 น. นั่งทานที่ร้านหรือสั่งกลับบ้านได้",
-            "ช่วงกลางวัน (07.00–17.00 น.) เสิร์ฟกาแฟเมล็ดนำเข้าเบลนด์สูตรของร้าน มัทฉะเกรดพิธีการ เค้ก และเบเกอรี ช่วงกลางคืน (17.00–24.00 น.) เสิร์ฟนมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย",
+            "วาโนะ (WANO) คาเฟ่สไตล์ญี่ปุ่น ใส่ใจทุกรายละเอียดตั้งแต่วัตถุดิบจนถึงบรรยากาศ ตั้งอยู่ข้างโมโม่ ซุปเปอร์สโตร์ ถนนบายพาส อำเภอเมืองอำนาจเจริญ",
+            "ช่วงกลางวัน (07.00–17.00 น.): กาแฟนอกคัดสรร เบลนด์สูตรเฉพาะของร้าน ให้รสชาติเป็นเอกลักษณ์ มัทฉะเกรดพิธีการ (Ceremonial Grade) เค้กและเบเกอรี",
+            "ช่วงกลางคืน (17.00–24.00 น.): นมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย ในบรรยากาศอบอุ่นหรูหรา",
+            "นั่งได้ทั้งโซนในและนอกร้าน ที่จอดรถฟรี เปิดทุกวัน",
         ],
+        "h_amen": "สิ่งอำนวยความสะดวก",
+        "amen": [
+            "Wi-Fi", "ปลั๊กไฟ", "เครื่องปรับอากาศ", "นั่งทำงานได้", "นั่งได้ทั้งโซนในและนอกร้าน", "ที่จอดรถฟรี",
+            "ห้องน้ำ", "เหมาะกับเด็ก", "พาสัตว์เลี้ยงเข้าได้ (โซนด้านนอก)", "ห้องประชุม แนะนำไม่เกิน 15 คน",
+            "ชำระด้วยเงินสดหรือ QR", "ทานที่ร้านและสั่งกลับบ้าน",
+        ],
+        "h_rec": "เมนูแนะนำ", "rec_note": "จัดอันดับจากยอดขายจริงของร้านในช่วง 90 วันที่ผ่านมา",
+        "rec": [
+            ("americano", "อเมริกาโน", "เมนูขายดีที่สุดของร้าน ใช้กาแฟนอกคัดสรร เบลนด์สูตรเฉพาะของร้าน"),
+            ("matcha", "มัทฉะลาเต้", "ใช้มัทฉะเกรดพิธีการ (Ceremonial Grade) มีหลายรสชาติ เช่น มัทฉะสตรอว์เบอร์รี มัทฉะนูเทลล่า"),
+            ("latte", "ลาเต้ คาปูชิโน เอสเพรสโซ", "กาแฟยอดนิยมรองจากอเมริกาโน ทั้งร้อนและเย็น"),
+            ("drinks", "ชาไทย ชาเขียว โกโก้", "เมนูนอนคอฟฟี่ที่ขายดีไม่แพ้กาแฟ มีแบบท็อปบิสคอฟฟ์ให้เลือก"),
+            ("toast", "นมสด และปังปิ้งรอยัล", "เมนูช่วงกลางคืน 17.00–24.00 น. มีทั้งปังปิ้งและปังนึ่ง"),
+        ],
+        "h_promo": "โปรโมชัน",
+        "promos": [
+            "ซื้อครบ 5 แก้ว ฟรี 1 แก้ว",
+            "นำแก้วมาเองลด 5 บาท",
+            "โปรอเมริกาโน + แซนด์วิช 129 บาท",
+        ],
+        "promo_note": "โปรโมชันอาจเปลี่ยนแปลง สอบถามรายละเอียดที่ร้านหรือติดตามที่เพจ Facebook",
+        "h_news": "ข่าวและกิจกรรม",
+        "news": "ช่วงนี้มีงานคอนเสิร์ต “หนาวนี้อำนาจเจริญ” ติดตามข่าวสารและกิจกรรมของร้านได้ที่เพจ Facebook WANO Cafe วาโนะ คาเฟ่",
+        "h_reviews": "รีวิวจากลูกค้า",
+        "reviews": "คะแนน 5.0 ดาว จากรีวิว 59 รายการบน Google Maps (ข้อมูล ณ 23 ธ.ค. 2569)",
+        "reviews_link": "ดูรีวิวบน Google Maps",
+        "updated": "อัปเดตข้อมูลล่าสุด: 23 ธ.ค. 2569",
         "h_hours": "เวลาเปิด-ปิด",
         "day_t": "☀️ กลางวัน 07.00–17.00 น.", "day_d": "กาแฟ มัทฉะ เค้ก และเบเกอรี",
         "night_t": "🌙 กลางคืน 17.00–24.00 น.", "night_d": "นมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย",
@@ -152,6 +182,22 @@ L = {
              "ได้ทั้งสองแบบ ทานที่ร้านหรือสั่งกลับบ้าน"),
             ("พาเด็กมาได้ไหม",
              "ได้ ร้านเหมาะสำหรับเด็ก และมีห้องน้ำให้บริการ"),
+            ("ที่ร้านมี Wi-Fi และปลั๊กไฟไหม",
+             "มี ทั้ง Wi-Fi และปลั๊กไฟ"),
+            ("นั่งทำงานหรืออ่านหนังสือที่ร้านได้ไหม",
+             "ได้ ร้านมี Wi-Fi ปลั๊กไฟ และเครื่องปรับอากาศ นั่งได้ทั้งโซนในและนอกร้าน"),
+            ("ร้านมีโซนนั่งแบบไหนบ้าง",
+             "นั่งได้ทั้งโซนในร้านและโซนด้านนอก"),
+            ("รับชำระเงินแบบไหน",
+             "รับเงินสดและสแกน QR"),
+            ("มีโปรโมชันอะไรบ้าง",
+             "ซื้อครบ 5 แก้ว ฟรี 1 แก้ว, นำแก้วมาเองลด 5 บาท และโปรอเมริกาโน + แซนด์วิช 129 บาท โปรโมชันอาจเปลี่ยนแปลง สอบถามที่ร้านหรือติดตามที่เพจ Facebook"),
+            ("มีห้องประชุมไหม",
+             "มี แนะนำไม่เกิน 15 คน สอบถามรายละเอียดได้ที่โทร " + PHONE_DISPLAY),
+            ("พาสัตว์เลี้ยงเข้าร้านได้ไหม",
+             "ได้ แต่ขอให้อยู่ในโซนด้านนอก"),
+            ("มีบริการส่งถึงบ้านไหม",
+             "ตอนนี้ยังไม่มีบริการส่ง สั่งกลับบ้านได้ที่ร้าน"),
             ("ติดต่อร้านได้อย่างไร",
              "โทร " + PHONE_DISPLAY + " หรือส่งข้อความผ่านเพจ Facebook WANO Cafe วาโนะ คาเฟ่"),
         ],
@@ -169,9 +215,38 @@ L = {
         "btn_dir": "Get directions on Google Maps", "btn_call": "Call " + PHONE_DISPLAY,
         "h_about": "About us",
         "about": [
-            "WANO Cafe is a Japanese-style café in Mueang Amnat Charoen, Thailand, beside Momo Superstore on the bypass road. Open every day from 07:00 to 24:00, with dine-in and takeaway.",
-            "By day (07:00–17:00) we serve imported coffee in the shop's own blend, ceremonial-grade matcha, cakes and bakery. By night (17:00–24:00) we serve fresh milk drinks, Royal toasted and steamed bread, and a wide range of beverages.",
+            "WANO is a Japanese-style café that cares about every detail, from the ingredients to the atmosphere. We are in Mueang Amnat Charoen, Thailand, beside Momo Superstore on the bypass road.",
+            "Daytime (07:00–17:00): selected imported coffee in the shop's own signature blend for a distinctive flavour, ceremonial-grade matcha, cakes and bakery.",
+            "Night (17:00–24:00): fresh milk drinks, Royal toasted bread, Royal steamed bread and a wide range of beverages in a warm, elegant atmosphere.",
+            "Seating indoors and outdoors, free parking, open every day.",
         ],
+        "h_amen": "Facilities & services",
+        "amen": [
+            "Wi-Fi", "Power outlets", "Air-conditioned", "Good for working", "Indoor and outdoor seating", "Free parking",
+            "Restrooms", "Child-friendly", "Pets welcome (outdoor area only)", "Meeting room, recommended up to 15 people",
+            "Pay by cash or QR code", "Dine-in and takeaway",
+        ],
+        "h_rec": "Recommended", "rec_note": "Ranked by the shop's real sales over the last 90 days",
+        "rec": [
+            ("americano", "Americano", "Our best seller. Selected imported coffee in the shop's own blend."),
+            ("matcha", "Matcha Latte", "Made with ceremonial-grade matcha, in several flavours such as strawberry matcha and matcha Nutella."),
+            ("latte", "Latte, Cappuccino, Espresso", "Our most popular coffees after the Americano, hot or iced."),
+            ("drinks", "Thai tea, green tea, cocoa", "Non-coffee favourites that sell as well as coffee, also with a Biscoff topping."),
+            ("toast", "Fresh milk & Royal toasted bread", "Night menu, 17:00–24:00, with toasted and steamed bread."),
+        ],
+        "h_promo": "Promotions",
+        "promos": [
+            "Buy 5 drinks, get 1 free",
+            "Bring your own cup and get 5 baht off",
+            "Americano + sandwich set for 129 baht",
+        ],
+        "promo_note": "Promotions may change. Ask at the shop or check our Facebook page.",
+        "h_news": "News & events",
+        "news": "The \"Nao Nee Amnat Charoen\" (This Winter in Amnat Charoen) concert event is on at the moment. Follow the shop's news and activities on our Facebook page, WANO Cafe วาโนะ คาเฟ่.",
+        "h_reviews": "Customer reviews",
+        "reviews": "Rated 5.0 stars from 59 reviews on Google Maps (as of 23 Dec 2026)",
+        "reviews_link": "See reviews on Google Maps",
+        "updated": "Information last updated: 23 Dec 2026",
         "h_hours": "Opening hours",
         "day_t": "☀️ Daytime 07:00–17:00", "day_d": "Coffee, matcha, cakes and bakery",
         "night_t": "🌙 Night 17:00–24:00", "night_d": "Fresh milk, toasted and steamed bread, and a wide range of drinks",
@@ -200,6 +275,22 @@ L = {
              "Both are available."),
             ("Is the café suitable for children?",
              "Yes, it is child-friendly and restrooms are available."),
+            ("Is there Wi-Fi and are there power outlets?",
+             "Yes, we have both Wi-Fi and power outlets."),
+            ("Can I work or study at the café?",
+             "Yes. The café has Wi-Fi, power outlets and air conditioning, with seating indoors and outdoors."),
+            ("What seating areas are there?",
+             "You can sit indoors or in the outdoor area."),
+            ("How can I pay?",
+             "We accept cash and QR code payment."),
+            ("Do you have any promotions?",
+             "Buy 5 drinks, get 1 free; bring your own cup for 5 baht off; and an Americano + sandwich set for 129 baht. Promotions may change, so ask at the shop or check our Facebook page."),
+            ("Is there a meeting room?",
+             "Yes, recommended for up to 15 people. For details call " + PHONE_DISPLAY + "."),
+            ("Are pets allowed?",
+             "Yes, but please keep them in the outdoor area."),
+            ("Do you offer delivery?",
+             "Not at the moment. Takeaway is available at the shop."),
             ("How can I contact the shop?",
              "Call " + PHONE_DISPLAY + " or send a message on our Facebook page, WANO Cafe วาโนะ คาเฟ่."),
         ],
@@ -291,7 +382,16 @@ def jsonld(lang):
             {"@type": "LocationFeatureSpecification", "name": "Restrooms", "value": True},
             {"@type": "LocationFeatureSpecification", "name": "Dine-in", "value": True},
             {"@type": "LocationFeatureSpecification", "name": "Takeaway", "value": True},
+            {"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": True},
+            {"@type": "LocationFeatureSpecification", "name": "Power outlets", "value": True},
+            {"@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": True},
+            {"@type": "LocationFeatureSpecification", "name": "Indoor and outdoor seating", "value": True},
+            {"@type": "LocationFeatureSpecification", "name": "Child-friendly", "value": True},
+            {"@type": "LocationFeatureSpecification", "name": "Pets allowed (outdoor area only)", "value": True},
+            {"@type": "LocationFeatureSpecification", "name": "Meeting room (recommended up to 15 people)", "value": True},
         ],
+        "paymentAccepted": "Cash, QR code",
+        "currenciesAccepted": "THB",
         "sameAs": [FACEBOOK, MAPS_SHORT],
         "hasMenu": menu_jsonld(lang),
         "inLanguage": lang,
@@ -337,6 +437,13 @@ def render(lang):
     )
     about = "\n".join(f"<p>{esc(p)}</p>" for p in t["about"])
     route_steps = "".join(f"<li>{esc(s)}</li>" for s in t["route_steps"])
+    amen = "".join(f"<li>{esc(a)}</li>" for a in t["amen"])
+    rec = "\n".join(
+        f'<article class="rec"><img src="{root}img/{img}.jpg" alt="{esc(photo(img)[4 if lang == "th" else 5])}" loading="lazy">'
+        f'<h3>{esc(title)}</h3><p>{esc(desc)}</p></article>'
+        for img, title, desc in t["rec"]
+    )
+    promos = "".join(f"<li>{esc(p)}</li>" for p in t["promos"])
     ld = json.dumps(jsonld(lang), ensure_ascii=False, indent=1)
 
     return f"""<!doctype html>
@@ -368,7 +475,9 @@ def render(lang):
 <header class="top">
   <a class="brand" href="{page_url(lang)}">{esc(t['name'])}</a>
   <nav aria-label="{esc(t['nav_label'])}">
+    <a href="#recommended">{esc(t['h_rec'])}</a>
     <a href="#menu">{esc(t['menu_label'])}</a>
+    <a href="#promotions">{esc(t['h_promo'])}</a>
     <a href="#faq">FAQ</a>
     <a href="#map">{esc(t['h_map'])}</a>
     <a class="lang" href="{t['other_href']}" hreflang="{other}" lang="{other}">{esc(t['other_lang'])}</a>
@@ -399,6 +508,27 @@ def render(lang):
   {about}
 </section>
 
+<section id="amenities">
+  <h2>{esc(t['h_amen'])}</h2>
+  <ul class="chips">{amen}</ul>
+</section>
+
+<section id="recommended">
+  <h2>{esc(t['h_rec'])}</h2>
+  <p class="note">{esc(t['rec_note'])}</p>
+  <div class="recs">
+{rec}
+  </div>
+</section>
+
+<section id="promotions">
+  <h2>{esc(t['h_promo'])}</h2>
+  <ul class="promos">{promos}</ul>
+  <p class="note">{esc(t['promo_note'])}</p>
+  <h3>{esc(t['h_news'])}</h3>
+  <p>{esc(t['news'])}</p>
+</section>
+
 <section id="hours">
   <h2>{esc(t['h_hours'])}</h2>
   <div class="cards">
@@ -421,6 +551,11 @@ def render(lang):
   </div>
 </section>
 
+<section id="reviews">
+  <h2>{esc(t['h_reviews'])}</h2>
+  <p>{esc(t['reviews'])} · <a href="{MAPS_SHORT}" rel="noopener">{esc(t['reviews_link'])}</a></p>
+</section>
+
 <section id="faq">
   <h2>{esc(t['h_faq'])}</h2>
   {faq}
@@ -437,6 +572,7 @@ def render(lang):
 </main>
 <footer>
   <p>{esc(t['follow'])}: <a href="{FACEBOOK}" rel="noopener">Facebook</a> · <a href="{MAPS_SHORT}" rel="noopener">Google Maps</a></p>
+  <p>{esc(t['updated'])}</p>
   <p>{esc(t['footer'])}</p>
 </footer>
 </body>
@@ -482,6 +618,15 @@ figure{margin:0}
 details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.6rem 1rem;margin:.5rem 0}
 summary{cursor:pointer;font-weight:600}
 .route{padding-left:1.3rem}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.2rem .9rem;font-size:.95rem}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.rec{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rec img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.rec h3{margin:.6rem .9rem .2rem;font-size:1.05rem}
+.rec p{margin:0 .9rem .9rem;font-size:.92rem;color:#5d5047}
+.promos{margin:0 0 .5rem;padding-left:1.3rem}
+.promos li{font-weight:600}
 iframe{width:100%;height:380px;border:0;border-radius:12px;margin:.5rem 0}
 footer{text-align:center;padding:1.5rem 1rem;background:var(--ink);color:#ddd;font-size:.9rem}
 footer a{color:#fff}
