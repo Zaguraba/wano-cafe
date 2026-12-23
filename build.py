@@ -416,7 +416,7 @@ def jsonld(lang):
         "@type": "CafeOrCoffeeShop",
         "@id": base + "#business",
         "name": t["name"],
-        "slogan": "To Work To Mind To Wano",
+        "slogan": "To Work To Wine To Wano",
         "alternateName": ["WANO Cafe", "วาโนะ คาเฟ่", "วาโนะ (WANO) บายพาส"],
         "description": t["desc"],
         "url": page_url(lang),
@@ -654,7 +654,7 @@ def render(lang):
   </figure>
   <span class="vert" lang="ja" aria-hidden="true">ここの時間</span>
   <div class="hero-text">
-    <p class="motto">To Work <i>·</i> To Mind <i>·</i> To Wano</p>
+    <p class="motto">To Work <i>·</i> To Wine <i>·</i> To Wano</p>
     <h1><span class="wm">WANO</span> <span class="wm-sub">Cafe วาโนะ คาเฟ่</span></h1>
     <p class="hero-tag">{esc(t['tagline'])}</p>
     <p class="hero-hours"><span>{esc(t['hours_val'])}</span><span class="mono" aria-label="coordinates">N {LAT:.4f}° · E {LNG:.4f}°</span></p>
@@ -726,7 +726,7 @@ def render(lang):
 </main>
 <footer>
   <p class="foot-wm" aria-hidden="true">WANO</p>
-  <p class="foot-motto">To Work <i>·</i> To Mind <i>·</i> To Wano</p>
+  <p class="foot-motto">To Work <i>·</i> To Wine <i>·</i> To Wano</p>
   <p>{esc(t['follow'])}: <a href="{FACEBOOK}" rel="noopener">Facebook</a> · <a href="{MAPS_SHORT}" rel="noopener">Google Maps</a> · <a href="tel:{PHONE_E164}">{PHONE_DISPLAY}</a></p>
   <p class="mono">N {LAT:.4f}° · E {LNG:.4f}°</p>
   <p class="foot-small">{esc(t['updated'])} · {esc(t['footer'])}</p>
@@ -910,7 +910,7 @@ def llms_txt():
     th, en = L["th"], L["en"]
     out = [f"# {NAME_EN} ({NAME_TH})", "",
            f"> {en['tagline']}. {en['desc']}", "",
-           "Slogan: To Work To Mind To Wano", "",
+           "Slogan: To Work To Wine To Wano", "",
            "## Key facts / ข้อมูลสำคัญ", "",
            f"- Address: {en['address']}",
            f"- ที่อยู่: {th['address']}",
