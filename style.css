@@ -37,6 +37,7 @@ h4{margin:1rem 0 .3rem;color:var(--red)}
 .p{font-weight:700;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:.6rem}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.story{margin:.1rem 0 .7rem;color:#5d5047;font-size:.97rem}
 .grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
 .grid.wide img{aspect-ratio:4/3}
 .grid img.fit{object-fit:contain;background:#efe7da}

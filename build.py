@@ -90,12 +90,20 @@ FIT = {"n04", "e03", "e10"}  # posters / banners: show whole image in the equal-
 ATMO_GROUPS = [
     # first photo of each group is shown large as its opening image; off-theme or seasonal photos go last
     ("day", "ช่วงกลางวัน 07.00–17.00 น.", "Daytime 07:00–17:00",
-     ["d02", "d03", "d01", "d04", "d05", "d06", "d07", "d08", "d10", "d11", "d12", "d13"]),
+     ["d03", "d02", "d04", "d01", "d06", "d05", "d07", "d08", "d11", "d12", "d13", "d10"]),
     ("night", "ช่วงกลางคืน 17.00–24.00 น.", "Night 17:00–24:00",
-     ["n04", "n01", "n11", "n12", "n07", "n13", "n02", "n10", "n09", "n03", "n05", "n08"]),
+     ["n04", "n01", "n11", "n07", "n12", "n13", "n02", "n10", "n09", "n05", "n03", "n08"]),
     ("events", "งานและกิจกรรม", "Events & activities",
-     ["e01", "e05", "e04", "e02", "e03", "e06", "e07", "e08", "e09", "e10", "e11"]),
+     ["e01", "e04", "e05", "e03", "e02", "e06", "e07", "e08", "e09", "e10", "e11"]),
 ]
+STORY = {
+    "day": ("เริ่มจากสนามหญ้าและสวนหน้าร้าน ก่อนเดินเข้าไปนั่งในห้องกระจกที่ล้อมด้วยต้นไม้ แสงธรรมชาติ และเคาน์เตอร์บาร์ ภาพท้ายกลุ่มคือมุมประดับตามเทศกาล",
+            "Start on the lawn and garden out front, then step into the glass-walled room framed by plants, daylight and the bar counter. The last photos show seasonal decorations."),
+    "night": ("พอฟ้าเปลี่ยนสี ร้านก็เปลี่ยนเป็นช่วงนมสดและปังปิ้ง โคมกระดาษญี่ปุ่นสว่างขึ้นทั่วสวน ไล่จากป้ายและตัวร้านยามพลบค่ำ เข้าไปในสวนที่เปิดไฟ มาถึงโต๊ะริมทาง ทีมงานที่เคาน์เตอร์ และบรรยากาศในร้าน",
+              "When the sky changes colour the café turns to fresh milk and toast time, with paper lanterns lighting the garden. From the sign and the shopfront at dusk, through the lantern garden and an outdoor table, to the team at the counter and the mood inside."),
+    "events": ("วาโนะเป็นส่วนหนึ่งของงานหนาวนี้อำนาจเจริญ ตั้งแต่เวทีคอนเสิร์ตและผู้ชมเต็มลาน ศิลปินที่แวะมาถ่ายรูปกับทีมงานที่ป้าย WANO ไปจนถึงกิจกรรมอื่นๆ ที่จัดที่ร้าน",
+               "WANO took part in the Nao Nee Amnat Charoen winter event, from the concert stage and packed crowd to artists posing with the team at the WANO sign, plus other events held at the café."),
+}
 THUMBS = {n for g in ATMO_GROUPS for n in g[3]}
 GALLERY = ["latte", "drinks", "bingsu", "desserts", "matcha", "toast", "cake"]
 
@@ -533,7 +541,7 @@ def render(lang):
                 f'<img src="{root}img/t/{n}.jpg" alt="{alt}" width="{w}" height="{h}"{cls} loading="lazy"></a>{cap}</figure>')
 
     atmo = "\n".join(
-        f'<h3 id="p-{gid}">{esc(th if lang == "th" else en)}</h3>\n<div class="grid wide">\n'
+        f'<h3 id="p-{gid}">{esc(th if lang == "th" else en)}</h3>\n<p class="story">{esc(STORY[gid][0 if lang == "th" else 1])}</p>\n<div class="grid wide">\n'
         + "\n".join(fig(n, gid == "events", gid) for n in names)
         + "\n</div>"
         for gid, th, en, names in ATMO_GROUPS
@@ -743,6 +751,7 @@ h4{margin:1rem 0 .3rem;color:var(--red)}
 .p{font-weight:700;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:.6rem}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.story{margin:.1rem 0 .7rem;color:#5d5047;font-size:.97rem}
 .grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
 .grid.wide img{aspect-ratio:4/3}
 .grid img.fit{object-fit:contain;background:#efe7da}
