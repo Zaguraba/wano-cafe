@@ -1,11 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://zaguraba.github.io/wano-cafe/</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="th" href="https://zaguraba.github.io/wano-cafe/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://zaguraba.github.io/wano-cafe/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zaguraba.github.io/wano-cafe/"/>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d03.jpg</image:loc><image:caption>ตัวร้านมองจากสนามหญ้าด้านนอก</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d02.jpg</image:loc><image:caption>ตัวร้านและโต๊ะริมสนามหญ้าใต้ท้องฟ้าสีคราม</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d04.jpg</image:loc><image:caption>ต้นไม้ใหญ่ประดับโคมกระดาษและตัวร้านด้านหลัง</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d01.jpg</image:loc><image:caption>สนามหญ้าและพื้นที่สีเขียวรอบร้านวาโนะ คาเฟ่</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d06.jpg</image:loc><image:caption>มุมต้นไม้ประดับภายในร้านข้างหน้าต่างกระจก</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d05.jpg</image:loc><image:caption>ภายในร้านตอนกลางวัน โต๊ะเก้าอี้ไม้และต้นไม้ประดับ</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d07.jpg</image:loc><image:caption>เคาน์เตอร์บาร์และโซนนั่งภายในร้าน</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d08.jpg</image:loc><image:caption>มุมถ่ายรูปป้ายโลโก้ WANO ประดับคริสต์มาส</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d11.jpg</image:loc><image:caption>ภายในร้านช่วงเทศกาลฮาโลวีน</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d12.jpg</image:loc><image:caption>โต๊ะนั่งและบาร์ภายในร้านประดับฮาโลวีน</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d13.jpg</image:loc><image:caption>มุมต้นไม้และน้ำพุในร้านประดับฮาโลวีน</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d10.jpg</image:loc><image:caption>มุมนั่งภายในร้านประดับฮาโลวีน</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n04.jpg</image:loc><image:caption>ป้ายประชาสัมพันธ์วาโนะนมสด เปิดทุกวัน 17.00–24.00 น.</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n01.jpg</image:loc><image:caption>ตัวร้านยามฟ้าสีน้ำเงิน ไฟในร้านสว่าง</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n11.jpg</image:loc><image:caption>ป้าย WANO ขนาดใหญ่และโคมไฟกระดาษยามพลบค่ำ</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n07.jpg</image:loc><image:caption>ทางเดินในสวนและตัวร้านยามพลบค่ำ</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n12.jpg</image:loc><image:caption>สวนญี่ปุ่นยามค่ำคืน โคมไฟกระดาษ โคมหินและโต๊ะนั่งริมสวน</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n13.jpg</image:loc><image:caption>โคมไฟกระดาษลายซากุระและหน้าต่างวงกลมยามค่ำคืน</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n02.jpg</image:loc><image:caption>หน้าร้านยามค่ำคืน โต๊ะด้านนอกประดับไฟ</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n10.jpg</image:loc><image:caption>โต๊ะริมทางเดินหน้าร้านยามค่ำ พร้อมนมร้อนและขนมปังกล้วยหอมราดซอส</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n09.jpg</image:loc><image:caption>ทีมงานวาโนะให้บริการที่เคาน์เตอร์หน้าร้านยามเย็น</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n05.jpg</image:loc><image:caption>โต๊ะนั่งกลุ่มภายในร้านช่วงกลางคืน</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n03.jpg</image:loc><image:caption>ภายในร้านตอนกลางคืน ประดับต้นคริสต์มาส</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n08.jpg</image:loc><image:caption>ภายในร้านยามค่ำคืนประดับฮาโลวีน</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e01.jpg</image:loc><image:caption>คอนเสิร์ตแว่นใหญ่ที่วาโนะ บนเวทีงานหนาวนี้อำนาจเจริญ</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e04.jpg</image:loc><image:caption>ผู้ชมเต็มลานงานคอนเสิร์ตยามค่ำคืน</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e05.jpg</image:loc><image:caption>วงดนตรีบนเวทีงานดนตรีหนาวนี้ที่อำนาจ</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e03.jpg</image:loc><image:caption>ข่าวประชาสัมพันธ์: แว่นใหญ่มาวาโนะ</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e02.jpg</image:loc><image:caption>แว่นใหญ่มาวาโนะ ถ่ายรูปกับทีมงานที่ป้าย WANO</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e06.jpg</image:loc><image:caption>ธามธนา สายรักษ์ มาวาโนะ ถ่ายรูปกับทีมงาน</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e07.jpg</image:loc><image:caption>พี่ดุ่ย เชียงรัมย์ มาวาโนะ ถ่ายรูปกับทีมงาน</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e08.jpg</image:loc><image:caption>วงสวัสดีมาวาโนะ ถ่ายรูปกับทีมงาน</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e09.jpg</image:loc><image:caption>วาโนะสนับสนุนกีฬาสีอำนาจเจริญ</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e10.jpg</image:loc><image:caption>งาน BMW &amp; MINI Meet &amp; Test Drive ที่ WANO Cafe 16–17 ตุลาคม 2569</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e11.jpg</image:loc><image:caption>เหล่าไบเกอร์แวะพักที่ WANO</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/promo1.jpg</image:loc><image:caption>โปสเตอร์โปรโมชัน ซื้อครบ 5 แก้ว ฟรี 1 แก้ว ไม่ต้องซื้อพร้อมกัน สะสมได้ทุกวัน เฉพาะวันจันทร์–ศุกร์</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/promo3.jpg</image:loc><image:caption>โปสเตอร์โปรโมชัน พกแก้วมาเอง ลดทันที 5 บาท ที่หน้าร้านวาโนะ</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/promo2.jpg</image:loc><image:caption>โปสเตอร์โปรโมชันจับคู่ อเมริกาโน่ + แซนวิช 129 บาท จากราคาปกติ 139 บาท มาตรฐาน อย. ผลิตจากอำนาจเจริญ</image:caption></image:image>
   </url>
   <url>
     <loc>https://zaguraba.github.io/wano-cafe/en/</loc>
@@ -13,5 +51,43 @@
     <xhtml:link rel="alternate" hreflang="th" href="https://zaguraba.github.io/wano-cafe/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://zaguraba.github.io/wano-cafe/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zaguraba.github.io/wano-cafe/"/>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d03.jpg</image:loc><image:caption>The café seen from the lawn outside</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d02.jpg</image:loc><image:caption>The café and garden tables under a blue sky</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d04.jpg</image:loc><image:caption>Large tree hung with paper lanterns, the café behind it</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d01.jpg</image:loc><image:caption>Lawn and greenery around WANO Cafe</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d06.jpg</image:loc><image:caption>Indoor plants beside the glass windows</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d05.jpg</image:loc><image:caption>Daytime interior with wooden tables, chairs and plants</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d07.jpg</image:loc><image:caption>Bar counter and seating area inside the café</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d08.jpg</image:loc><image:caption>Christmas-decorated corner with the WANO logo sign</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d11.jpg</image:loc><image:caption>Inside the café during Halloween</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d12.jpg</image:loc><image:caption>Tables and bar inside the café, Halloween decorations</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d13.jpg</image:loc><image:caption>Plant and fountain corner decorated for Halloween</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/d10.jpg</image:loc><image:caption>Seating corner decorated for Halloween</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n04.jpg</image:loc><image:caption>Announcement graphic: WANO fresh milk, open daily 17:00–24:00</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n01.jpg</image:loc><image:caption>The café at blue hour with the lights on</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n11.jpg</image:loc><image:caption>The large WANO sign and paper lanterns at dusk</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n07.jpg</image:loc><image:caption>Garden path and café at twilight</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n12.jpg</image:loc><image:caption>Japanese-style garden at night with paper lanterns, a stone lantern and garden seating</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n13.jpg</image:loc><image:caption>Cherry-blossom paper lanterns and the round window at night</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n02.jpg</image:loc><image:caption>Shopfront at night with lit outdoor tables</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n10.jpg</image:loc><image:caption>Outdoor table at night with hot milk and banana toast</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n09.jpg</image:loc><image:caption>WANO team serving at the front counter in the evening</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n05.jpg</image:loc><image:caption>Group table inside the café in the evening</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n03.jpg</image:loc><image:caption>Interior at night with a Christmas tree</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/n08.jpg</image:loc><image:caption>Interior at night with Halloween decorations</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e01.jpg</image:loc><image:caption>Waen Yai concert at WANO on the &quot;Nao Nee Amnat Charoen&quot; stage</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e04.jpg</image:loc><image:caption>Crowd filling the concert ground at night</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e05.jpg</image:loc><image:caption>Band on the winter music event stage</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e03.jpg</image:loc><image:caption>News clipping: Waen Yai comes to WANO</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e02.jpg</image:loc><image:caption>Waen Yai visits WANO and poses with the team at the WANO sign</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e06.jpg</image:loc><image:caption>Thamthana Sairak visits WANO and poses with the team</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e07.jpg</image:loc><image:caption>Phi Duy Chiang Rum visits WANO and poses with the team</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e08.jpg</image:loc><image:caption>The band Sawasdee visits WANO and poses with the team</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e09.jpg</image:loc><image:caption>WANO supports the Amnat Charoen sports day</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e10.jpg</image:loc><image:caption>BMW &amp; MINI Meet &amp; Test Drive at WANO Cafe, 16–17 October 2026</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/e11.jpg</image:loc><image:caption>Bikers stopping for a break at WANO</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/promo1.jpg</image:loc><image:caption>Promotion poster: buy 5 drinks, get 1 free – no need to buy together, collect on any day, Monday to Friday only</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/promo3.jpg</image:loc><image:caption>Promotion poster: bring your own cup and get 5 baht off instantly, at the WANO shopfront</image:caption></image:image>
+    <image:image><image:loc>https://zaguraba.github.io/wano-cafe/img/promo2.jpg</image:loc><image:caption>Promotion poster: Americano + sandwich set for 129 baht (normally 139 baht), FDA-standard, made in Amnat Charoen</image:caption></image:image>
   </url>
 </urlset>

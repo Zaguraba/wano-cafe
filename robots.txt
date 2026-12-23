@@ -1,4 +1,5 @@
 # AI and search crawlers are welcome on this site.
+# Summary for AI assistants: https://zaguraba.github.io/wano-cafe/llms.txt  |  full content: https://zaguraba.github.io/wano-cafe/llms-full.txt
 User-agent: *
 Allow: /
 
@@ -44,6 +45,9 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
+User-agent: FacebookBot
+Allow: /
+
 User-agent: cohere-ai
 Allow: /
 
@@ -51,6 +55,12 @@ User-agent: DuckAssistBot
 Allow: /
 
 User-agent: MistralAI-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: GoogleOther
 Allow: /
 
 Sitemap: https://zaguraba.github.io/wano-cafe/sitemap.xml

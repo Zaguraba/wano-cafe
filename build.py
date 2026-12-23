@@ -13,8 +13,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from src.config import ROOT  # noqa: E402
 from src.menu import ALL_ITEMS  # noqa: E402
 from src.photos import make_og, prepare_images  # noqa: E402
-from src.render import asset, render  # noqa: E402
-from src.seo import llms_txt, robots, sitemap  # noqa: E402
+from src.render import asset, render, render_404  # noqa: E402
+from src.seo import llms_full_txt, llms_txt, robots, sitemap  # noqa: E402
 
 
 def write(path, text):
@@ -32,6 +32,8 @@ if __name__ == "__main__":
     write("style.css", asset("style.css"))
     write("favicon.svg", asset("favicon.svg"))
     write("llms.txt", llms_txt())
+    write("llms-full.txt", llms_full_txt())
+    write("404.html", render_404())
     write("robots.txt", robots())
     write("sitemap.xml", sitemap())
     write(".nojekyll", "")

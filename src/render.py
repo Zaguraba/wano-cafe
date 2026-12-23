@@ -27,6 +27,59 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+HERO_SIZES = "(min-width:1200px) 1160px, 100vw"
+OG_IMAGE = f"{SITE_URL}/img/og.jpg"
+
+
+def head_tags(t, lang, root):
+    """SEO / social / AI-discovery tags for <head>, generated from one place so they stay consistent."""
+    title, desc = esc(t["title"]), esc(t["desc"])
+    og_alt = esc(alt("n01", lang))
+    url = page_url(lang)
+    meta = lambda k, n, v: f'<meta {k}="{n}" content="{v}">'  # noqa: E731
+    return "\n".join([
+        f'<link rel="canonical" href="{url}">',
+        *(f'<link rel="alternate" hreflang="{h}" href="{page_url(l)}">' for h, l in (("th", "th"), ("en", "en"), ("x-default", "th"))),
+        meta("name", "robots", "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"),
+        meta("name", "author", esc(NAME_EN)),
+        meta("name", "theme-color", "#0c0c0e"),
+        meta("name", "color-scheme", "dark"),
+        # Open Graph (Facebook, LINE, messengers, many AI link previews)
+        meta("property", "og:type", "business.business"),
+        meta("property", "og:site_name", esc(NAME_EN)),
+        meta("property", "og:title", title),
+        meta("property", "og:description", desc),
+        meta("property", "og:url", url),
+        meta("property", "og:locale", t["locale"]),
+        meta("property", "og:image", OG_IMAGE),
+        meta("property", "og:image:width", "1200"),
+        meta("property", "og:image:height", "630"),
+        meta("property", "og:image:alt", og_alt),
+        meta("property", "place:location:latitude", LAT),
+        meta("property", "place:location:longitude", LNG),
+        meta("property", "business:contact_data:phone_number", PHONE_E164),
+        meta("name", "twitter:card", "summary_large_image"),
+        meta("name", "twitter:title", title),
+        meta("name", "twitter:description", desc),
+        meta("name", "twitter:image", OG_IMAGE),
+        meta("name", "twitter:image:alt", og_alt),
+        # local-search hints
+        meta("name", "geo.region", "TH-37"),
+        meta("name", "geo.placename", "Amnat Charoen"),
+        meta("name", "geo.position", f"{LAT};{LNG}"),
+        meta("name", "ICBM", f"{LAT}, {LNG}"),
+        f'<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">',
+        # machine-readable summaries for AI assistants
+        f'<link rel="alternate" type="text/plain" href="{SITE_URL}/llms.txt" title="llms.txt">',
+        f'<link rel="alternate" type="text/plain" href="{SITE_URL}/llms-full.txt" title="llms-full.txt (complete content)">',
+        # fonts + LCP image
+        f'<link rel="preload" href="{root}fonts/CormorantGaramond-var-latin.woff2" as="font" type="font/woff2" crossorigin>',
+        f'<link rel="preload" href="{root}fonts/NotoSerifThai-normal-300_700-thai.woff2" as="font" type="font/woff2" crossorigin>',
+        f'<link rel="preload" as="image" href="{root}img/hero.webp" imagesrcset="{root}img/hero-800.webp 800w, {root}img/hero.webp 1800w" imagesizes="{HERO_SIZES}" fetchpriority="high">',
+        '<script>document.documentElement.classList.add("js")</script>',
+    ])
+
+
 def render(lang):
     t = COPY[lang]
     lightbox_js = LIGHTBOX.replace("__CLOSE__", t["lb_close"]).replace("__PREV__", t["lb_prev"]).replace("__NEXT__", t["lb_next"])
@@ -48,12 +101,12 @@ def render(lang):
         return "\n".join(out)
 
     def fig(n, caption, group):
-        w, h = size(f"img/t/{n}.jpg")
+        w, h = size(f"img/t/{n}.webp")
         a = esc(alt(n, lang))
         cap = f"<figcaption>{a}</figcaption>" if caption else ""
         cls = ' class="fit"' if n in FIT else ""
         return (f'<figure><a class="lb" data-g="{group}" data-cap="{a}" href="{root}img/{n}.jpg">'
-                f'<img src="{root}img/t/{n}.jpg" alt="{a}" width="{w}" height="{h}"{cls} loading="lazy"></a>{cap}</figure>')
+                f'<img src="{root}img/t/{n}.webp" alt="{a}" width="{w}" height="{h}"{cls} loading="lazy"></a>{cap}</figure>')
 
     atmo = "\n".join(
         f'<h3 id="p-{gid}">{esc(th if lang == "th" else en)}</h3>\n<p class="story">{esc(STORY[gid][0 if lang == "th" else 1])}</p>\n<div class="grid wide">\n'
@@ -68,8 +121,8 @@ def render(lang):
     route_steps = "".join(f"<li>{esc(s)}</li>" for s in t["route_steps"])
     amen = "".join(f"<li>{esc(a)}</li>" for a in t["amen"])
     def rec_card(img, title, desc):
-        w, h = size(f"img/{img}.jpg")
-        return (f'<article class="rec"><div class="rec-img" style="--bg:url({root}img/{img}.jpg)"><img src="{root}img/{img}.jpg" alt="{esc(alt(img, lang))}" width="{w}" height="{h}" loading="lazy"></div>'
+        w, h = size(f"img/t/{img}.webp")
+        return (f'<article class="rec"><div class="rec-img" style="--bg:url({root}img/t/{img}.webp)"><img src="{root}img/t/{img}.webp" alt="{esc(alt(img, lang))}" width="{w}" height="{h}" loading="lazy"></div>'
                 f'<h3>{esc(title)}</h3><p>{esc(desc)}</p></article>')
     rec = "\n".join(rec_card(*row) for row in t["rec"])
     def head(no, jp, key):
@@ -84,13 +137,13 @@ def render(lang):
         for l, d, tt, sz in ((6, 0, 17, 11), (17, 5, 21, 8), (28, 11, 19, 12), (39, 2, 23, 9), (51, 8, 18, 13),
                              (62, 14, 22, 8), (72, 4, 20, 11), (83, 10, 24, 9), (92, 16, 18, 12), (45, 19, 26, 7)))
     def promo_li(p, sub, img):
-        w, h = size(f"img/t/{img}.jpg")
+        w, h = size(f"img/t/{img}.webp")
         a = esc(alt(img, lang))
-        return (f'<li><a class="lb promo-img" data-g="promo" data-cap="{a}" href="{root}img/{img}.jpg" style="--bg:url({root}img/t/{img}.jpg)">'
-                f'<img src="{root}img/t/{img}.jpg" alt="{a}" width="{w}" height="{h}" loading="lazy"></a>'
+        return (f'<li><a class="lb promo-img" data-g="promo" data-cap="{a}" href="{root}img/{img}.jpg" style="--bg:url({root}img/t/{img}.webp)">'
+                f'<img src="{root}img/t/{img}.webp" alt="{a}" width="{w}" height="{h}" loading="lazy"></a>'
                 f'<div class="promo-t"><strong>{esc(p)}</strong><span>{esc(sub)}</span></div></li>')
     promos = "".join(promo_li(p, sub, img) for p, sub, img in zip(t["promos"], t["promo_sub"], PROMO_IMGS))
-    ld = json.dumps(jsonld(lang), ensure_ascii=False, indent=1)
+    ld = json.dumps(jsonld(lang), ensure_ascii=False, separators=(",", ":"))
 
     return f"""<!doctype html>
 <html lang="{t['lang']}">
@@ -99,33 +152,7 @@ def render(lang):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(t['title'])}</title>
 <meta name="description" content="{esc(t['desc'])}">
-<link rel="canonical" href="{page_url(lang)}">
-<link rel="alternate" hreflang="th" href="{page_url('th')}">
-<link rel="alternate" hreflang="en" href="{page_url('en')}">
-<link rel="alternate" hreflang="x-default" href="{page_url('th')}">
-<meta property="og:type" content="restaurant">
-<meta property="og:site_name" content="{esc(NAME_EN)}">
-<meta property="og:title" content="{esc(t['title'])}">
-<meta property="og:description" content="{esc(t['desc'])}">
-<meta property="og:url" content="{page_url(lang)}">
-<meta property="og:image" content="{SITE_URL}/img/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{esc(alt('n01', lang))}">
-<meta property="og:locale" content="{t['locale']}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c0c0e">
-<meta name="color-scheme" content="dark">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta name="author" content="{esc(NAME_EN)}">
-<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="text/plain" href="{SITE_URL}/llms.txt" title="llms.txt">
-<meta name="twitter:title" content="{esc(t['title'])}">
-<meta name="twitter:description" content="{esc(t['desc'])}">
-<meta name="twitter:image" content="{SITE_URL}/img/og.jpg">
-<link rel="preload" href="{root}fonts/CormorantGaramond-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{root}fonts/NotoSerifThai-normal-300_700-thai.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js")</script>
+{head_tags(t, lang, root)}
 <link rel="stylesheet" href="{root}style.css">
 <script type="application/ld+json">
 {ld}
@@ -151,7 +178,7 @@ def render(lang):
 <section class="hero" id="top">
   <div class="petals" aria-hidden="true">{petals}</div>
   <figure class="hero-frame">
-    <img src="{root}img/hero.jpg" srcset="{root}img/hero-800.jpg 800w, {root}img/hero.jpg 1800w" sizes="(min-width:1200px) 1160px, 100vw" width="1800" height="900" alt="{esc(hero_alt)}" fetchpriority="high">
+    <img src="{root}img/hero.webp" srcset="{root}img/hero-800.webp 800w, {root}img/hero.webp 1800w" sizes="{HERO_SIZES}" width="1800" height="900" alt="{esc(hero_alt)}" fetchpriority="high">
   </figure>
   <span class="vert" lang="ja" aria-hidden="true">ここの時間</span>
   <div class="hero-text">
@@ -166,7 +193,7 @@ def render(lang):
 <section id="info">
   <div class="split"><div class="split-h">{hd['info']}</div>
   <dl class="facts">
-    <dt>{esc(t['l_address'])}</dt><dd>{esc(t['address'])}</dd>
+    <dt>{esc(t['l_address'])}</dt><dd><address>{esc(t['address'])}</address></dd>
     <dt>{esc(t['l_hours'])}</dt><dd>{esc(t['hours_val'])}</dd>
     <dt>{esc(t['l_phone'])}</dt><dd><a href="tel:{PHONE_E164}">{PHONE_DISPLAY}</a></dd>
     <dt>{esc(t['l_parking'])}</dt><dd>{esc(t['parking_val'])}</dd>
@@ -236,6 +263,31 @@ def render(lang):
 <a class="totop" href="#top" aria-label="{esc(t['to_top'])}" title="{esc(t['to_top'])}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <script>
 {lightbox_js}{SITE_JS}</script>
+</body>
+</html>
+"""
+
+
+def render_404():
+    """Friendly not-found page for GitHub Pages (absolute URLs because it is served from any path)."""
+    th, en = COPY["th"], COPY["en"]
+    return f"""<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 | {esc(th['name'])}</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="{SITE_URL}/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{SITE_URL}/style.css">
+</head>
+<body>
+<main id="main"><section class="hero" style="min-height:70vh;display:grid;align-content:center">
+<p class="motto">404</p>
+<h1><span class="wm">WANO</span></h1>
+<p>{esc(th['name'])} &middot; ไม่พบหน้าที่คุณต้องการ / Page not found</p>
+<p class="cta"><a class="btn" href="{page_url('th')}">หน้าแรก</a> <a class="btn alt" href="{page_url('en')}">{esc(en['name'])} (English)</a></p>
+</section></main>
 </body>
 </html>
 """

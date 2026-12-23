@@ -24,5 +24,5 @@ def page_url(lang):
 AI_BOTS = [
     "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai",
     "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot", "Amazonbot",
-    "Meta-ExternalAgent", "cohere-ai", "DuckAssistBot", "MistralAI-User",
+    "Meta-ExternalAgent", "FacebookBot", "cohere-ai", "DuckAssistBot", "MistralAI-User", "Applebot", "GoogleOther",
 ]

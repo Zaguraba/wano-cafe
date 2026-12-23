@@ -1,22 +1,26 @@
 # WANO Cafe (WANO Cafe วาโนะ คาเฟ่)
 
-> Japanese-style café in Mueang Amnat Charoen, Thailand. WANO Cafe is a Japanese-style café in Mueang Amnat Charoen, Thailand, beside Momo Superstore on the bypass road. Open daily 07:00–24:00. Coffee, ceremonial-grade matcha, cakes and bakery by day; fresh milk, toasted and steamed bread by night. Free parking. Tel 083 085 0563
+> WANO Cafe is a Japanese-style café in Mueang Amnat Charoen, Thailand, beside Momo Superstore on the bypass road. Open daily 07:00–24:00. Coffee, ceremonial-grade matcha, cakes and bakery by day; fresh milk, toasted and steamed bread by night. Free parking. Tel 083 085 0563
 
 Slogan: To Work To Wine To Wano
 
 ## Key facts / ข้อมูลสำคัญ
 
 - Address: Inside the Momo Yaa & Superstore (Bypass) area, beside Momo Superstore & Yaa Bypass, Tambon Bung, Mueang Amnat Charoen, Amnat Charoen 37000, Thailand
-- ที่อยู่: บริเวณด้านใน โมโม่ ยา&ซุปเปอร์สโตร์ (บายพาส) ข้างโมโม่ ซุปเปอร์สโตร์&ยา บายพาส ต.บุ่ง อ.เมืองอำนาจเจริญ จ.อำนาจเจริญ 37000
-- Opening hours: Open daily 07:00–24:00 / เปิดทุกวัน 07.00–24.00 น.
+- Hours: Open daily 07:00–24:00
 - Phone: 083 085 0563 (+66830850563)
-- Location: 15.8601647, 104.6423797 - https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6
+- Parking: Plenty of free parking
+- Customer reviews: Rated 5.0 stars from 59 reviews on Google Maps (as of 23 Dec 2026)
+- GPS: 15.8601647, 104.6423797 (https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6)
 - Facebook: https://www.facebook.com/wano.corp/
+- ที่อยู่: บริเวณด้านใน โมโม่ ยา&ซุปเปอร์สโตร์ (บายพาส) ข้างโมโม่ ซุปเปอร์สโตร์&ยา บายพาส ต.บุ่ง อ.เมืองอำนาจเจริญ จ.อำนาจเจริญ 37000
+- เวลาเปิด: เปิดทุกวัน 07.00–24.00 น.
 
 ## Pages
 
-- [Thai / ภาษาไทย](https://zaguraba.github.io/wano-cafe/)
-- [English](https://zaguraba.github.io/wano-cafe/en/)
+- [Thai / ภาษาไทย](https://zaguraba.github.io/wano-cafe/): full website in Thai
+- [English](https://zaguraba.github.io/wano-cafe/en/): full website in English
+- [Complete content as plain text](https://zaguraba.github.io/wano-cafe/llms-full.txt): menu, promotions, amenities, directions and FAQ in both languages
 
 ## FAQ
 
@@ -117,5 +121,10 @@ Call 083 085 0563 or send a message on our Facebook page, WANO Cafe วาโน
 
 ### ติดต่อร้านได้อย่างไร
 โทร 083 085 0563 หรือส่งข้อความผ่านเพจ Facebook WANO Cafe วาโนะ คาเฟ่
+
+## Optional
+
+- [Facebook page](https://www.facebook.com/wano.corp/): news and events
+- [Google Maps](https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6): location and reviews
 
 Last updated / อัปเดตล่าสุด: 2026-12-23

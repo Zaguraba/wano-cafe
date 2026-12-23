@@ -6,6 +6,7 @@ import os
 from PIL import Image, ImageOps
 
 from .config import ROOT
+from .content import COPY
 
 PHOTO_SRC_A = r"E:\wanocorp\รูปร้าน-facebook"
 PHOTO_SRC_B = os.path.join(PHOTO_SRC_A, "เมนู")
@@ -15,11 +16,8 @@ PHOTO_SRC_B = os.path.join(PHOTO_SRC_A, "เมนู")
 PHOTOS = [
     ("latte", PHOTO_SRC_A, "14", 1000, "ลาเต้ร้อนในถ้วยสีแดง", "Hot latte in a red cup"),
     ("drinks", PHOTO_SRC_A, "15", 1000, "เครื่องดื่มเย็นสามแก้วท็อปด้วยวิปครีมและบิสคอฟฟ์", "Three iced drinks topped with whipped cream and Biscoff"),
-    ("bingsu", os.path.join(PHOTO_SRC_B), "A03", 1000, "บิงซูสตรอว์เบอร์รี่", "Strawberry bingsu"),
-    ("desserts", os.path.join(PHOTO_SRC_B), "C07", 1000, "ชุดเค้กและขนมบนถาดไม้", "Tray of cakes and desserts"),
     ("matcha", os.path.join(PHOTO_SRC_B), "D06", 1000, "มัทฉะลาเต้เย็น", "Iced matcha latte"),
     ("toast", os.path.join(PHOTO_SRC_B), "B01", 1000, "ปังปิ้งสตรอว์เบอร์รี่วิปครีม", "Toasted bread with strawberries and whipped cream"),
-    ("cake", os.path.join(PHOTO_SRC_B), "C01", 1000, "เค้กสตรอว์เบอร์รี่โบว์ชมพู", "Strawberry cake with a pink bow"),
     ("americano", os.path.join(PHOTO_SRC_B), "D04", 1000, "อเมริกาโนเย็นสามแก้ว", "Three iced Americanos"),
 ]
 PHOTO_SRC_E = r"E:\รูปร้าน"
@@ -95,7 +93,9 @@ STORY = {
     "events": ("วาโนะเป็นส่วนหนึ่งของงานหนาวนี้อำนาจเจริญ ตั้งแต่เวทีคอนเสิร์ตและผู้ชมเต็มลาน ศิลปินที่แวะมาถ่ายรูปกับทีมงานที่ป้าย WANO ไปจนถึงกิจกรรมอื่นๆ ที่จัดที่ร้าน",
                "WANO took part in the Nao Nee Amnat Charoen winter event, from the concert stage and packed crowd to artists posing with the team at the WANO sign, plus other events held at the café."),
 }
-THUMBS = {n for g in ATMO_GROUPS for n in g[3]} | {"promo1", "promo2", "promo3"}
+REC_IMGS = [row[0] for row in COPY["th"]["rec"]]  # photos on the "recommended" cards
+THUMBS = {n for g in ATMO_GROUPS for n in g[3]} | set(PROMO_IMGS) | set(REC_IMGS)
+HERO_ONLY = {"hero"}  # only used as the WebP cover, no full-size JPEG needed
 
 _BY_ID = {p[0]: p for p in PHOTOS}
 
@@ -109,35 +109,61 @@ def alt(name, lang):
     return _BY_ID[name][4 if lang == "th" else 5]
 
 
+def _webp(im, path, quality):
+    im.save(path, "WEBP", quality=quality, method=6)
+
+
 def prepare_images():
-    """Resize every source photo into img/ (and thumbnails into img/t/). No EXIF is kept."""
+    """Resize every source photo into img/ and drop files the registry no longer lists. No EXIF is kept.
+
+    Full-size JPEGs (img/<id>.jpg) are what the lightbox, JSON-LD and image search use; page thumbnails
+    (img/t/<id>.webp), the hero and its 800px variant are WebP (about a third smaller).
+    """
     out_dir = os.path.join(ROOT, "img")
     os.makedirs(os.path.join(out_dir, "t"), exist_ok=True)
+    keep = {"og.jpg", "hero-800.webp"}
     for out, folder, prefix, maxpx, _, _ in PHOTOS:
+        full = os.path.join(out_dir, out + ".jpg")
         matches = [m for m in glob.glob(os.path.join(folder, glob.escape(prefix) + "*")) if os.path.isfile(m)]
-        if not matches:
-            if os.path.exists(os.path.join(out_dir, out + ".jpg")):
-                continue  # source gone (e.g. temp folder cleaned), keep the image already in img/
+        if matches:
+            im = ImageOps.exif_transpose(Image.open(matches[0])).convert("RGB")
+            im.thumbnail((maxpx, maxpx))
+        elif out in HERO_ONLY and os.path.exists(os.path.join(out_dir, out + ".webp")):
+            im = None  # source gone (e.g. temp folder cleaned): keep the image already in img/
+        elif not os.path.exists(full):
             raise SystemExit(f"missing source photo {prefix} in {folder}")
-        im = ImageOps.exif_transpose(Image.open(matches[0])).convert("RGB")
-        im.thumbnail((maxpx, maxpx))
-        im.save(os.path.join(out_dir, out + ".jpg"), "JPEG", quality=82, optimize=True)
+        else:
+            im = Image.open(full).convert("RGB")  # source gone: rebuild derivatives from the kept JPEG
+        if out in HERO_ONLY:
+            if im is not None:
+                _webp(im, os.path.join(out_dir, out + ".webp"), 80)
+            keep.add(out + ".webp")
+            continue
+        if matches:
+            im.save(full, "JPEG", quality=82, optimize=True)
+        keep.add(out + ".jpg")
         if out in THUMBS:
             t = im.copy()
             t.thumbnail((640, 640))
-            t.save(os.path.join(out_dir, "t", out + ".jpg"), "JPEG", quality=78, optimize=True)
+            _webp(t, os.path.join(out_dir, "t", out + ".webp"), 74)
+            keep.add("t/" + out + ".webp")
+    for dirpath, _, files in os.walk(out_dir):
+        for f in files:
+            rel = os.path.relpath(os.path.join(dirpath, f), out_dir).replace(os.sep, "/")
+            if rel not in keep:
+                os.remove(os.path.join(dirpath, f))
 
 
 def make_og():
-    """Social-preview image (1200x630) and a small hero for narrow screens."""
+    """Social-preview image (1200x630, JPEG because social crawlers need it) and a small WebP hero for phones."""
     im = Image.open(os.path.join(ROOT, "img", "n01.jpg")).convert("RGB")  # blue-hour exterior
     w, h = im.size
     ch = int(w / 1.905)
     top = max(0, min(h - ch, int(h * 0.42 - ch / 2)))
     im.crop((0, top, w, top + ch)).resize((1200, 630)).save(os.path.join(ROOT, "img", "og.jpg"), "JPEG", quality=82, optimize=True)
-    c = Image.open(os.path.join(ROOT, "img", "hero.jpg")).convert("RGB")
+    c = Image.open(os.path.join(ROOT, "img", "hero.webp")).convert("RGB")
     c.thumbnail((800, 800))
-    c.save(os.path.join(ROOT, "img", "hero-800.jpg"), "JPEG", quality=80, optimize=True)
+    _webp(c, os.path.join(ROOT, "img", "hero-800.webp"), 78)
 
 
 @functools.lru_cache(maxsize=None)
