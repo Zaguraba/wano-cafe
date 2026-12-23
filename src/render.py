@@ -7,6 +7,7 @@ from .config import (DIRECTIONS, FACEBOOK, LAT, LNG, MAP_EMBED, MAPS_SHORT, NAME
                      SITE_URL, page_url)
 from .content import COPY
 from .menu import DAY, NIGHT
+from .menu_images import MENU_IMAGE_IDS
 from .photos import ATMO_GROUPS, FIT, PROMO_IMGS, PROMO_POS, STORY, alt, size
 from .seo import jsonld
 
@@ -95,7 +96,10 @@ def render(lang):
                 primary = it[0] if lang == "th" else it[1]
                 secondary = it[1] if lang == "th" else it[0]
                 sec = f'<small>{esc(secondary)}</small>' if sid not in ("pang-ping", "pang-nueng", "pang-yen", "milk") else ""
-                out.append(f'<li><span class="n">{esc(primary)}</span>{sec}</li>')
+                tid = MENU_IMAGE_IDS.get((sid, it[0]))
+                pic = (f'<img class="mi" src="{root}img/m/{tid}.webp" alt="" width="160" height="160" loading="lazy">' if tid
+                       else '<span class="mi ph" aria-hidden="true"></span>')
+                out.append(f'<li>{pic}<span class="t"><span class="n">{esc(primary)}</span>{sec}</span></li>')
             out.append('</ul></section>')
         out.append('</div>')
         return "\n".join(out)

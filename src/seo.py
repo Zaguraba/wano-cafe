@@ -5,18 +5,23 @@ from .config import (AI_BOTS, FACEBOOK, LAT, LNG, MAPS_SHORT, NAME_EN, NAME_TH, 
                      SITE_URL, UPDATED, page_url)
 from .content import COPY
 from .menu import DAY, NIGHT
+from .menu_images import MENU_IMAGE_IDS
 from .photos import ATMO_GROUPS, PROMO_IMGS, alt
 
 
 def menu_jsonld(lang):
+    def menu_item(section_id, it):
+        item = {"@type": "MenuItem", "name": it[0] if lang == "th" else it[1]}
+        tid = MENU_IMAGE_IDS.get((section_id, it[0]))
+        if tid:
+            item["image"] = f"{SITE_URL}/img/m/{tid}.webp"
+        return item
+
     def section(s):
         return {
             "@type": "MenuSection",
             "name": s[1] if lang == "th" else s[2],
-            "hasMenuItem": [
-                {"@type": "MenuItem", "name": it[0] if lang == "th" else it[1]}
-                for it in s[3]
-            ],
+            "hasMenuItem": [menu_item(s[0], it) for it in s[3]],
         }
     label_day = COPY[lang]["menu_day"]
     label_night = COPY[lang]["menu_night"]

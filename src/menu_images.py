@@ -1,0 +1,78 @@
+"""Which Odoo product photo goes with which menu item: (section id, Thai name) -> Odoo product.template id.
+
+Chosen by hand (names repeat across sections, e.g. "นมสด"). Items missing here show a neutral placeholder.
+Photos are fetched read-only from Odoo into SOURCE_DIR by E:\\wanocorp\\scripts\\fetch_odoo_menu_images.py.
+"""
+SOURCE_DIR = r"E:\รูปสินค้า-odoo"  # <template id>.<ext>, one file per template
+
+MENU_IMAGE_IDS = {
+    ('coffee', 'เอสเพรสโซ'): 209,  # Espresso เอสเพรสโซ
+    ('coffee', 'อเมริกาโน'): 428,  # Americano อเมริกาโน
+    ('coffee', 'ลาเต้'): 211,  # Latte ลาเต้
+    ('coffee', 'คาปูชิโน'): 405,  # Cappuccino คาปูชิโน
+    ('coffee', 'ลาเต้มะลิ'): 593,  # Jasmine Latte ลาเต้มะลิ
+    ('coffee', 'มอคค่า'): 406,  # Mocha มอคค่า
+    ('coffee', 'กาแฟน้ำผึ้ง'): 409,  # Black Honey กาแฟน้ำผึ้ง
+    ('coffee', 'กาแฟเลม่อนน้ำผึ้ง'): 640,  # Black Honey Lemon กาแฟเลม่อนน้ำผึ้ง
+    ('coffee', 'คาราเมลแมคคิอาโต'): 407,  # Caramel Macchiato คาราเมลแมคคิอาโต
+    ('coffee', 'โคลด์บริว'): 214,  # Cold Brew โคลด์บริว
+    ('coffee', 'โคลด์บริวผลไม้'): 216,  # Cold Brew Fruit โคลด์บริวผลไม้
+    ('coffee', 'อเมริกาโนผลไม้'): 217,  # Fruit Americano อเมริกาโนผลไม้
+    ('matcha', 'มัทฉะเพียว'): 243,  # Pure Matcha มัทฉะเพียว
+    ('matcha', 'มัทฉะลาเต้'): 240,  # Matcha Latte มัทฉะลาเต้
+    ('matcha', 'มัทฉะสตรอว์เบอร์รี'): 521,  # Strawberry Matcha Latte มัทฉะสตรอว์เบอร์รี
+    ('matcha', 'มัทฉะมะพร้าว'): 544,  # Coconut Matcha มัทฉะมะพร้าว
+    ('matcha', 'มัทฉะนูเทลล่า'): 579,  # Matcha Nutella มัทฉะนูเทลล่า
+    ('non-coffee', 'ชาไทย'): 47,  # Thai Tea ชาไทย
+    ('non-coffee', 'ชาเขียว'): 411,  # Green Tea ชาเขียว
+    ('non-coffee', 'ชาไทยนูเทลล่า'): 573,  # Nutella Thai Tea ชาไทยนูเทลล่า
+    ('non-coffee', 'นมสด'): 659,  # นมสด
+    ('non-coffee', 'โกโก้'): 252,  # Cocoa โกโก้
+    ('non-coffee', 'โกโก้มินท์'): 251,  # Mint Cocoa โกโก้มินท์
+    ('non-coffee', 'โกโก้สตรอว์เบอร์รี'): 410,  # Strawberry Cocoa โกโก้สตรอว์เบอร์รี
+    ('tea', 'ชาเอิร์ลเกรย์'): 269,  # Earl Grey Tea ชาเอิร์ลเกรย์
+    ('tea', 'ชาเขียวจัสมิน (มะลิ)'): 268,  # Jasmine Green Tea ชาเขียวจัสมิน (มะลิ)
+    ('tea', 'ชาเขียวเลมอน'): 278,  # Lemon Green Tea ชาเขียวเลมอน
+    ('tea', 'ชาไทยเลมอน'): 277,  # Lemon Thai Tea ชาไทยเลมอน
+    ('tea', 'ชาพีช'): 267,  # Peach Tea ชาพีช
+    ('tea', 'ชาพีช & เสาวรส'): 595,  # Peach & Passion Fruit Tea ชาพีช & เสาวรส
+    ('tea', 'ชาไวลด์ เบอร์รี'): 594,  # Wild Berry Tea ชาไวลด์ เบอร์รี
+    ('soda', 'น้ำผึ้งเลมอนโซดา'): 261,  # Honey Lemon Soda น้ำผึ้งเลมอน
+    ('soda', 'พีชเลมอนโซดา'): 262,  # Peach Lemon Soda พีชเลมอน
+    ('soda', 'สตรอว์เบอร์รีเลมอนโซดา'): 265,  # Strawberry Lemon Soda สตรอว์เบอร์รีเลมอน
+    ('biscoff', 'ชาไทยบิสคอฟฟ์'): 636,  # Thai Tea Biscoff ชาไทยบิสคอฟฟ์
+    ('biscoff', 'ชาเขียวบิสคอฟฟ์'): 641,  # Green Tea Biscoff ชาเขียวบิสคอฟฟ์
+    ('biscoff', 'โกโก้บิสคอฟฟ์'): 642,  # Cocoa Biscoff โกโก้บิสคอฟฟ์
+    ('biscoff', 'กาแฟบิสคอฟฟ์'): 643,  # Coffee Biscoff กาแฟบิสคอฟฟ์
+    ('bakery', 'ครัวซองต์เนยฝรั่งเศส'): 604,  # ครัวซองต์เนยฝรั่งเศษ (French Butter Croissant)
+    ('bakery', 'ครัวซองต์อัลมอนด์'): 605,  # ครัวซองต์อัลมอนด์ (French Almond Croissant)
+    ('bakery', 'ครัวซองต์แฮมชีส'): 646,  # ครัวซองต์แฮมชีส (Ham Cheese Croissant)
+    ('bakery', 'มัฟฟินดาร์กช็อกโกแลต'): 645,  # มัฟฟินดาร์กช็อกโกแลต
+    ('bakery', 'เค้กชิฟฟอนบลูเบอร์รี'): 546,  # เค้กชิฟฟอนบลูเบอร์รี (Blueberry Chiffon Cake)
+    ('bakery', 'แซนด์วิช'): 534,  # แซนด์วิช (Sandwich)
+    ('bakery', 'พายกะหรี่ไก่'): 779,  # ขนมพายกะหรี่ไก่ (Chicken Curry Pie)
+    ('milk', 'นมสด'): 659,  # นมสด
+    ('milk', 'ชาไทยนมสด'): 690,  # ชาไทยนมสด
+    ('milk', 'ชาเขียวนมสด'): 691,  # ชาเขียวนมสด
+    ('milk', 'โกโก้นมสด'): 689,  # โกโก้นมสด
+    ('milk', 'นมสดชมพู'): 688,  # นมสดชมพู
+    ('milk', 'น้ำผึ้งนมสด'): 692,  # น้ำผึ้งนมสด
+    ('pang-ping', 'เนยนมน้ำตาล'): 663,  # ปังปิ้งรอยัล เนยนมน้ำตาล
+    ('pang-ping', 'คลุกฝุ่น'): 674,  # ปังปิ้งรอยัล คลุกฝุ่น
+    ('pang-ping', 'นูเทลล่า'): 681,  # ปังปิ้งรอยัล นูเทลล่า
+    ('pang-ping', 'สังขยาไข่'): 679,  # ปังปิ้งรอยัล สังขยาไข่
+    ('pang-ping', 'สังขยาใบเตย'): 678,  # ปังปิ้งรอยัล สังขยาใบเตย
+    ('pang-ping', 'แยมสตรอว์เบอร์รี่'): 680,  # ปังปิ้งรอยัล แยมสตรอว์เบอร์รี
+    ('pang-ping', 'นูเทลล่า + กล้วย'): 682,  # ปังปิ้งรอยัล นูเทลล่า + กล้วย
+    ('pang-ping', 'นูเทลล่า + สตรอว์เบอร์รี่'): 683,  # ปังปิ้งรอยัล นูเทลล่า + สตรอว์เบอรี่
+    ('pang-ping', 'วิป + กล้วย'): 685,  # ปังปิ้งรอยัล วิป + กล้วย
+    ('pang-ping', 'วิป + มาร์ชแมลโลว์'): 686,  # ปังปิ้งรอยัล วิป + มาร์ชแมลโลว์
+    ('pang-ping', 'วิป + สตรอว์เบอร์รี่'): 720,  # ปังปิ้งรอยัล วิป + สตรอว์เบอร์รี
+    ('pang-ping', 'วิป + โอริโอ้'): 684,  # ปังปิ้งรอยัล วิป + โอริโอ้
+    ('pang-nueng', 'นมข้นสูตรวาโนะ'): 716,  # ปังนึ่งรอยัล นมข้นสูตรวาโนะ
+    ('pang-nueng', 'สังขยาไข่'): 715,  # ปังนึ่งรอยัล สังขยาไข่
+    ('pang-nueng', 'สังขยาใบเตย'): 714,  # ปังนึ่งรอยัล สังขยาใบเตย
+    ('pang-yen', 'คลุกฝุ่น'): 719,  # ปังเย็น รอยัล คลุกฝุ่น
+    ('pang-yen', 'นมสด'): 717,  # ปังเย็น รอยัล นมสด
+    ('pang-yen', 'สตรอว์เบอร์รี่'): 718,  # ปังเย็น รอยัล สตรอว์เบอร์รี
+}

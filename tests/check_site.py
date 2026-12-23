@@ -15,6 +15,7 @@ sys.path.insert(0, ROOT)
 from src.config import LAT, LNG, PHONE_E164, SITE_URL  # noqa: E402
 from src.content import COPY  # noqa: E402
 from src.menu import ALL_ITEMS  # noqa: E402
+from src.menu_images import MENU_IMAGE_IDS  # noqa: E402
 
 PAGES = {"th": "index.html", "en": "en/index.html"}
 VOID = {"meta", "link", "img", "br", "hr", "input", "source", "path"}
@@ -152,7 +153,10 @@ def main():
             check(lp and os.path.exists(os.path.join(ROOT, lp)), f"[{lang}] missing css background {css_url}")
 
         # --- images: alt + intrinsic size + lazy below the fold ---
-        check(all(i.get("alt") for i in p.imgs), f"[{lang}] every <img> has non-empty alt")
+        check(all(i.get("alt") for i in p.imgs if i.get("class") != "mi"), f"[{lang}] every content <img> has non-empty alt")
+        mi = [i for i in p.imgs if i.get("class") == "mi"]
+        check(len(mi) == len(MENU_IMAGE_IDS) and all(i.get("alt") == "" for i in mi), f"[{lang}] one decorative (alt=\"\") thumbnail per mapped menu item ({len(mi)})")
+        check(raw.count('class="mi ph"') == len(ALL_ITEMS) - len(MENU_IMAGE_IDS), f"[{lang}] unmapped items get a placeholder")
         check(all(i.get("width") and i.get("height") for i in p.imgs), f"[{lang}] every <img> has width/height")
         eager = [i for i in p.imgs if i.get("loading") != "lazy"]
         check(len(eager) == 1 and eager[0].get("fetchpriority") == "high", f"[{lang}] only the hero image loads eagerly")
@@ -184,7 +188,12 @@ def main():
         for img in biz["image"]:
             lp = local_path(img["url"], rel)
             check(os.path.exists(os.path.join(ROOT, lp)), f"[{lang}] JSON-LD image missing {img['url']}")
-        items = [m["name"] for sec in biz["hasMenu"]["hasMenuSection"] for s in sec["hasMenuSection"] for m in s["hasMenuItem"]]
+        menu_items = [m for sec in biz["hasMenu"]["hasMenuSection"] for s in sec["hasMenuSection"] for m in s["hasMenuItem"]]
+        items = [m["name"] for m in menu_items]
+        for m in menu_items:
+            if "image" in m:
+                check(os.path.exists(os.path.join(ROOT, local_path(m["image"], rel))), f"[{lang}] menu image missing {m['image']}")
+        check(sum("image" in m for m in menu_items) == len(MENU_IMAGE_IDS), f"[{lang}] every mapped item has an image in JSON-LD")
         check(len(items) == len(ALL_ITEMS) == len(set(map(str, items))) or len(items) == len(ALL_ITEMS), f"[{lang}] JSON-LD lists every menu item ({len(items)})")
         # FAQ in JSON-LD must match the visible FAQ word for word
         visible = re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", raw, re.S)

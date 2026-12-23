@@ -7,6 +7,7 @@ from PIL import Image, ImageOps
 
 from .config import ROOT
 from .content import COPY
+from .menu_images import MENU_IMAGE_IDS, SOURCE_DIR as MENU_SRC
 
 PHOTO_SRC_A = r"E:\wanocorp\รูปร้าน-facebook"
 PHOTO_SRC_B = os.path.join(PHOTO_SRC_A, "เมนู")
@@ -97,6 +98,7 @@ STORY = {
 }
 REC_IMGS = [row[0] for row in COPY["th"]["rec"]]  # photos on the "recommended" cards
 THUMBS = {n for g in ATMO_GROUPS for n in g[3]} | set(PROMO_IMGS) | set(REC_IMGS)
+MENU_THUMB = 160  # px; menu photos are square thumbnails shown at ~56px (2.5x for sharp screens)
 HERO_ONLY = {"hero"}  # only used as the WebP cover, no full-size JPEG needed
 
 _BY_ID = {p[0]: p for p in PHOTOS}
@@ -149,6 +151,16 @@ def prepare_images():
             t.thumbnail((900, 900) if out in PROMO_IMGS else (640, 640))
             _webp(t, os.path.join(out_dir, "t", out + ".webp"), 74)
             keep.add("t/" + out + ".webp")
+    os.makedirs(os.path.join(out_dir, "m"), exist_ok=True)
+    for tid in sorted(set(MENU_IMAGE_IDS.values())):
+        dest = os.path.join(out_dir, "m", f"{tid}.webp")
+        src = glob.glob(os.path.join(glob.escape(MENU_SRC), f"{tid}.*"))
+        if src:
+            im = ImageOps.fit(ImageOps.exif_transpose(Image.open(src[0])).convert("RGB"), (MENU_THUMB, MENU_THUMB))
+            _webp(im, dest, 72)
+        elif not os.path.exists(dest):
+            raise SystemExit(f"missing menu photo for Odoo template {tid} in {MENU_SRC}")
+        keep.add(f"m/{tid}.webp")
     for dirpath, _, files in os.walk(out_dir):
         for f in files:
             rel = os.path.relpath(os.path.join(dirpath, f), out_dir).replace(os.sep, "/")
