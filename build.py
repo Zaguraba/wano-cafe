@@ -41,6 +41,7 @@ PHOTOS = [
     ("americano", os.path.join(PHOTO_SRC_B), "D04", 1000, "อเมริกาโนเย็นสามแก้ว", "Three iced Americanos"),
 ]
 PHOTO_SRC_E = r"E:\รูปร้าน"
+_D4 = r"E:\รูปร้าน-เพิ่ม"
 _D1, _D2, _D3 = (os.path.join(PHOTO_SRC_E, s) for s in ("07.00-17.00", "17.00-24.00", "งานและกิจกรรม"))
 # photos the owner picked, one folder per group: (out, folder, exact file name, alt TH, alt EN)
 _ATMO = [
@@ -64,6 +65,10 @@ _ATMO = [
     ("n07", _D2, "G104.jpg", "ทางเดินในสวนและตัวร้านยามพลบค่ำ", "Garden path and café at twilight"),
     ("n08", _D2, "ดีไซน์ที่ยังไม่ได้ตั้งชื่อ(82).png", "ภายในร้านยามค่ำคืนประดับฮาโลวีน", "Interior at night with Halloween decorations"),
     ("n09", _D2, "ดีไซน์ที่ยังไม่ได้ตั้งชื่อ(87).png", "ทีมงานวาโนะให้บริการที่เคาน์เตอร์หน้าร้านยามเย็น", "WANO team serving at the front counter in the evening"),
+    ("n10", _D4, "night-20.jpg", "โต๊ะริมทางเดินหน้าร้านยามค่ำ พร้อมนมร้อนและขนมปังกล้วยหอมราดซอส", "Outdoor table at night with hot milk and banana toast"),
+    ("n11", _D4, "night-21.jpg", "ป้าย WANO ขนาดใหญ่และโคมไฟกระดาษยามพลบค่ำ", "The large WANO sign and paper lanterns at dusk"),
+    ("n12", _D4, "night-22.jpg", "สวนญี่ปุ่นยามค่ำคืน โคมไฟกระดาษ โคมหินและโต๊ะนั่งริมสวน", "Japanese-style garden at night with paper lanterns, a stone lantern and garden seating"),
+    ("n13", _D4, "night-23.jpg", "โคมไฟกระดาษลายซากุระและหน้าต่างวงกลมยามค่ำคืน", "Cherry-blossom paper lanterns and the round window at night"),
     ("e01", _D3, "งานคอนแว่นใหญ่ที่วาโนะ.png", "คอนเสิร์ตแว่นใหญ่ที่วาโนะ บนเวทีงานหนาวนี้อำนาจเจริญ", "Waen Yai concert at WANO on the \"Nao Nee Amnat Charoen\" stage"),
     ("e02", _D3, "แว่นใหญ่มาวาโนะ.jpg", "แว่นใหญ่มาวาโนะ ถ่ายรูปกับทีมงานที่ป้าย WANO", "Waen Yai visits WANO and poses with the team at the WANO sign"),
     ("e03", _D3, "ข่าวแว่นใหญ่มาวาโนะ.png", "ข่าวประชาสัมพันธ์: แว่นใหญ่มาวาโนะ", "News clipping: Waen Yai comes to WANO"),
@@ -87,7 +92,7 @@ ATMO_GROUPS = [
     ("day", "ช่วงกลางวัน 07.00–17.00 น.", "Daytime 07:00–17:00",
      ["d02", "d03", "d01", "d04", "d05", "d06", "d07", "d08", "d10", "d11", "d12", "d13"]),
     ("night", "ช่วงกลางคืน 17.00–24.00 น.", "Night 17:00–24:00",
-     ["n04", "n01", "n07", "n02", "n09", "n03", "n05", "n08"]),
+     ["n04", "n01", "n11", "n12", "n07", "n13", "n02", "n10", "n09", "n03", "n05", "n08"]),
     ("events", "งานและกิจกรรม", "Events & activities",
      ["e01", "e05", "e04", "e02", "e03", "e06", "e07", "e08", "e09", "e10", "e11"]),
 ]
