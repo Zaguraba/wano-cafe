@@ -8,7 +8,7 @@ from .config import (DIRECTIONS, FACEBOOK, LAT, LNG, MAP_EMBED, MAPS_SHORT, NAME
 from .content import COPY
 from .menu import DAY, NIGHT
 from .menu_images import MENU_IMAGE_IDS
-from .photos import ATMO_GROUPS, FIT, PROMO_IMGS, PROMO_POS, STORY, alt, size
+from .photos import ATMO_GROUPS, FIT, PROMO_IMGS, PROMO_POS, REC_POS, STORY, alt, size
 from .seo import jsonld
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
@@ -126,7 +126,7 @@ def render(lang):
     amen = "".join(f"<li>{esc(a)}</li>" for a in t["amen"])
     def rec_card(img, title, desc):
         w, h = size(f"img/t/{img}.webp")
-        return (f'<article class="rec"><div class="rec-img" style="--bg:url({root}img/t/{img}.webp)"><img src="{root}img/t/{img}.webp" alt="{esc(alt(img, lang))}" width="{w}" height="{h}" loading="lazy"></div>'
+        return (f'<article class="rec"><div class="rec-img"><img src="{root}img/t/{img}.webp" alt="{esc(alt(img, lang))}" width="{w}" height="{h}" loading="lazy" style="object-position:{REC_POS[img]}"></div>'
                 f'<h4>{esc(title)}</h4><p>{esc(desc)}</p></article>')
     rec = "\n".join(
         f'<h3 class="rec-h">{esc(heading)}</h3>\n<div class="recs">\n' + "\n".join(rec_card(*row) for row in rows) + '\n</div>'

@@ -80,6 +80,9 @@ PHOTOS += [
 PROMO_IMGS = ["promo1", "promo3", "promo2"]  # same order as the promos list
 # promo cards are equal squares cropped to fill; this is the focal point (x y) so key text stays inside the crop
 PROMO_POS = {"promo1": "50% 50%", "promo2": "50% 10%", "promo3": "50% 12%"}
+# recommended cards are equal squares cropped to fill; focal point (x y) keeps the drink or dish inside the crop
+REC_POS = {"americano": "50% 50%", "matcha": "50% 62%", "soda-pop": "50% 50%", "drinks": "50% 50%",
+           "fresh-milk": "50% 55%", "butter-toast": "50% 60%", "pandan-toast": "50% 50%", "strawberry-pang-yen": "50% 72%"}
 FIT = {"n04", "e03", "e10"}  # posters / banners: show whole image in the equal-size tile
 # (id, TH title, EN title, [photo names])
 ATMO_GROUPS = [
