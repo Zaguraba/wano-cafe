@@ -29,13 +29,8 @@ MENU_IMAGE_IDS = {
     ('non-coffee', 'โกโก้'): 252,  # Cocoa โกโก้
     ('non-coffee', 'โกโก้มินท์'): 251,  # Mint Cocoa โกโก้มินท์
     ('non-coffee', 'โกโก้สตรอว์เบอร์รี'): 410,  # Strawberry Cocoa โกโก้สตรอว์เบอร์รี
-    ('tea', 'ชาเอิร์ลเกรย์'): 269,  # Earl Grey Tea ชาเอิร์ลเกรย์
-    ('tea', 'ชาเขียวจัสมิน (มะลิ)'): 268,  # Jasmine Green Tea ชาเขียวจัสมิน (มะลิ)
     ('tea', 'ชาเขียวเลมอน'): 278,  # Lemon Green Tea ชาเขียวเลมอน
     ('tea', 'ชาไทยเลมอน'): 277,  # Lemon Thai Tea ชาไทยเลมอน
-    ('tea', 'ชาพีช'): 267,  # Peach Tea ชาพีช
-    ('tea', 'ชาพีช & เสาวรส'): 595,  # Peach & Passion Fruit Tea ชาพีช & เสาวรส
-    ('tea', 'ชาไวลด์ เบอร์รี'): 594,  # Wild Berry Tea ชาไวลด์ เบอร์รี
     ('soda', 'น้ำผึ้งเลมอนโซดา'): 261,  # Honey Lemon Soda น้ำผึ้งเลมอน
     ('soda', 'พีชเลมอนโซดา'): 262,  # Peach Lemon Soda พีชเลมอน
     ('soda', 'สตรอว์เบอร์รีเลมอนโซดา'): 265,  # Strawberry Lemon Soda สตรอว์เบอร์รีเลมอน
