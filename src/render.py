@@ -127,8 +127,10 @@ def render(lang):
     def rec_card(img, title, desc):
         w, h = size(f"img/t/{img}.webp")
         return (f'<article class="rec"><div class="rec-img" style="--bg:url({root}img/t/{img}.webp)"><img src="{root}img/t/{img}.webp" alt="{esc(alt(img, lang))}" width="{w}" height="{h}" loading="lazy"></div>'
-                f'<h3>{esc(title)}</h3><p>{esc(desc)}</p></article>')
-    rec = "\n".join(rec_card(*row) for row in t["rec"])
+                f'<h4>{esc(title)}</h4><p>{esc(desc)}</p></article>')
+    rec = "\n".join(
+        f'<h3 class="rec-h">{esc(heading)}</h3>\n<div class="recs">\n' + "\n".join(rec_card(*row) for row in rows) + '\n</div>'
+        for heading, rows in t["rec_groups"])
     def head(no, jp, key):
         return (f'<p class="eyebrow"><span class="no">{no}</span><span class="jp" lang="ja" aria-hidden="true">{jp}</span></p>'
                 f'<h2>{esc(t[key])}</h2>')
@@ -218,9 +220,7 @@ def render(lang):
 <section id="recommended">
   {hd['rec']}
   <p class="note">{esc(t['rec_note'])}</p>
-  <div class="recs">
 {rec}
-  </div>
 </section>
 
 <section id="promotions">

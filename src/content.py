@@ -24,13 +24,20 @@ COPY = {
             "ห้องน้ำ", "เหมาะกับเด็ก", "พาสัตว์เลี้ยงเข้าได้ (โซนด้านนอก)", "ห้องประชุม แนะนำไม่เกิน 15 คน",
             "ชำระด้วยเงินสดหรือ QR", "ทานที่ร้านและสั่งกลับบ้าน",
         ],
-        "h_rec": "เมนูแนะนำ", "rec_note": "จัดอันดับจากยอดขายจริงของร้านในช่วง 90 วันที่ผ่านมา",
-        "rec": [
-            ("americano", "อเมริกาโน", "เมนูขายดีที่สุดของร้าน ใช้กาแฟนอกคัดสรร เบลนด์สูตรเฉพาะของร้าน"),
-            ("matcha", "มัทฉะลาเต้", "ใช้มัทฉะเกรดพิธีการ (Ceremonial Grade) มีหลายรสชาติ เช่น มัทฉะสตรอว์เบอร์รี มัทฉะนูเทลล่า"),
-            ("latte", "ลาเต้ คาปูชิโน เอสเพรสโซ", "กาแฟยอดนิยมรองจากอเมริกาโน ทั้งร้อนและเย็น"),
-            ("drinks", "เมนูโซดาป๊อป และบิสคอฟ", "เมนูนอนคอฟฟี่ที่ขายดีไม่แพ้กาแฟ มีแบบท็อปบิสคอฟฟ์ให้เลือก"),
-            ("toast", "นมสด และปังปิ้งรอยัล", "เมนูช่วงกลางคืน 17.00–24.00 น. มีทั้งปังปิ้งและปังนึ่ง"),
+        "h_rec": "เมนูแนะนำ", "rec_note": "เมนูที่ร้านอยากแนะนำ แบ่งตามช่วงเวลาที่เปิดขาย",
+        "rec_groups": [
+            ("เมนูแนะนำช่วงกลางวัน 07.00–17.00 น.", [
+                ("americano", "อเมริกาโน", "เมนูขายดีที่สุดของร้าน ใช้กาแฟนอกคัดสรร เบลนด์สูตรเฉพาะของร้าน"),
+                ("matcha", "มัทฉะลาเต้", "ใช้มัทฉะเกรดพิธีการ (Ceremonial Grade) มีหลายรสชาติ เช่น มัทฉะสตรอว์เบอร์รี มัทฉะนูเทลล่า"),
+                ("soda-pop", "โซดาป๊อป", "โซดาซ่าสุดฮิต เด็ก ๆ ชอบ ผู้ใหญ่ก็สุดเลิฟ"),
+                ("drinks", "ซีรีส์บิสคอฟฟ์", "เครื่องดื่มท็อปบิสคอฟฟ์ มีชาไทย ชาเขียว โกโก้ และกาแฟให้เลือก"),
+            ]),
+            ("เมนูแนะนำช่วงกลางคืน 17.00–24.00 น.", [
+                ("fresh-milk", "นมสด", "นมสดจากฟาร์มของแท้ 100%"),
+                ("butter-toast", "ปังปิ้งเนยนมน้ำตาล", "ขนมปังพรีเมียม ใช้เนยแท้ 100%"),
+                ("pandan-toast", "สังขยาใบเตย", "สูตรเด็ด คนมาซ้ำเพราะสิ่งนี้"),
+                ("strawberry-pang-yen", "ปังเย็นสตรอว์เบอร์รี", "ปังเย็นรอยัล รสสตรอว์เบอร์รี"),
+            ]),
         ],
         "h_promo": "โปรโมชัน",
         "promos": [
@@ -115,13 +122,20 @@ COPY = {
             "Restrooms", "Child-friendly", "Pets welcome (outdoor area only)", "Meeting room, recommended up to 15 people",
             "Pay by cash or QR code", "Dine-in and takeaway",
         ],
-        "h_rec": "Recommended", "rec_note": "Ranked by the shop's real sales over the last 90 days",
-        "rec": [
-            ("americano", "Americano", "Our best seller. Selected imported coffee in the shop's own blend."),
-            ("matcha", "Matcha Latte", "Made with ceremonial-grade matcha, in several flavours such as strawberry matcha and matcha Nutella."),
-            ("latte", "Latte, Cappuccino, Espresso", "Our most popular coffees after the Americano, hot or iced."),
-            ("drinks", "Pop soda and Biscoff menu", "Non-coffee favourites that sell as well as coffee, also with a Biscoff topping."),
-            ("toast", "Fresh milk & Royal toasted bread", "Night menu, 17:00–24:00, with toasted and steamed bread."),
+        "h_rec": "Recommended", "rec_note": "Dishes we like to recommend, split by opening period",
+        "rec_groups": [
+            ("Recommended for daytime, 07:00–17:00", [
+                ("americano", "Americano", "Our best seller. Selected imported coffee in the shop's own blend."),
+                ("matcha", "Matcha Latte", "Made with ceremonial-grade matcha, in several flavours such as strawberry matcha and matcha Nutella."),
+                ("soda-pop", "Soda Pop", "Our fizzy hit: kids love it and grown-ups adore it."),
+                ("drinks", "Biscoff series", "Drinks topped with Biscoff: Thai tea, green tea, cocoa and coffee."),
+            ]),
+            ("Recommended for the evening, 17:00–24:00", [
+                ("fresh-milk", "Fresh milk", "100% genuine farm milk."),
+                ("butter-toast", "Toasted bread with butter, milk and sugar", "Premium bread made with 100% real butter."),
+                ("pandan-toast", "Pandan custard (sangkhaya) toast", "Our signature recipe: people come back for this."),
+                ("strawberry-pang-yen", "Strawberry chilled bread", "Royal chilled bread, strawberry flavour."),
+            ]),
         ],
         "h_promo": "Promotions",
         "promos": [

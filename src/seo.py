@@ -46,7 +46,7 @@ def jsonld(lang):
     t = COPY[lang]
     base = page_url("th")
     imgs = [{"@type": "ImageObject", "url": f"{SITE_URL}/img/{n}.jpg", "caption": alt(n, lang)}
-            for n in ("n01", "d02", "d05", "n07", "e01", "latte", "drinks", "matcha", "toast", "americano")]
+            for n in ("n01", "d02", "d05", "n07", "e01", "soda-pop", "drinks", "matcha", "pandan-toast", "americano", "fresh-milk", "butter-toast", "strawberry-pang-yen")]
     biz = {
         "@type": "CafeOrCoffeeShop",
         "@id": base + "#business",
@@ -162,7 +162,9 @@ def llms_full_txt():
                 f"## {t['h_info']}", ""] + _facts(lang) + [""]
         out += [f"## {t['h_about']}", ""] + [f"{p}\n" for p in t["about"]]
         out += [f"## {t['h_amen']}", ""] + [f"- {a}" for a in t["amen"]] + [""]
-        out += [f"## {t['h_rec']}", "", t["rec_note"], ""] + [f"- **{ttl}**: {desc}" for _, ttl, desc in t["rec"]] + [""]
+        out += [f"## {t['h_rec']}", "", t["rec_note"], ""]
+        for heading, rows in t["rec_groups"]:
+            out += [f"### {heading}", ""] + [f"- **{ttl}**: {desc}" for _, ttl, desc in rows] + [""]
         out += [f"## {t['h_promo']}", ""] + [f"- **{p}**: {sub}" for p, sub in zip(t["promos"], t["promo_sub"])]
         out += ["", t["promo_note"], "", f"### {t['h_news']}", "", t["news"], ""]
         out += [f"## {t['h_menu']}", "", t["menu_note"], ""]

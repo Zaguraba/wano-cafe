@@ -15,10 +15,13 @@ PHOTO_SRC_B = os.path.join(PHOTO_SRC_A, "เมนู")
 # ---- photos -------------------------------------------------------------------
 # (output name, source folder, file prefix, max px, alt TH, alt EN)
 PHOTOS = [
-    ("latte", PHOTO_SRC_A, "14", 1000, "ลาเต้ร้อนในถ้วยสีแดง", "Hot latte in a red cup"),
     ("drinks", PHOTO_SRC_A, "15", 1000, "เครื่องดื่มเย็นสามแก้วท็อปด้วยวิปครีมและบิสคอฟฟ์", "Three iced drinks topped with whipped cream and Biscoff"),
     ("matcha", os.path.join(PHOTO_SRC_B), "D06", 1000, "มัทฉะลาเต้เย็น", "Iced matcha latte"),
-    ("toast", os.path.join(PHOTO_SRC_B), "B01", 1000, "ปังปิ้งสตรอว์เบอร์รี่วิปครีม", "Toasted bread with strawberries and whipped cream"),
+    ("soda-pop", r"E:\รูปร้าน-เพิ่ม", "rec-soda-pop", 1000, "โซดาป๊อปสีส้มอ่อนพร้อมเม็ดไข่มุกหลากสี ในแก้วโลโก้ WANO", "Light-orange Soda Pop with coloured pearls in a WANO-logo cup"),
+    ("fresh-milk", MENU_SRC, "659.", 1000, "นมสดในแก้วเซรามิกสีขาวบนโต๊ะไม้", "Fresh milk in a white ceramic cup on a wooden table"),
+    ("butter-toast", MENU_SRC, "663.", 1000, "ปังปิ้งเนยนมน้ำตาลบนจานสีขาว", "Butter, milk and sugar toast on a white plate"),
+    ("pandan-toast", PHOTO_SRC_B, "B02", 1000, "ปังปิ้งสังขยาใบเตยสีเขียวบนจานสีดำ", "Toast covered in green pandan custard on a dark plate"),
+    ("strawberry-pang-yen", MENU_SRC, "718.", 1000, "ปังเย็นสตรอว์เบอร์รีราดวิปครีมในถ้วยสีเขียวเข้ม", "Chilled bread with strawberries and whipped cream in a dark green bowl"),
     ("americano", os.path.join(PHOTO_SRC_B), "D04", 1000, "อเมริกาโนเย็นสามแก้ว", "Three iced Americanos"),
 ]
 PHOTO_SRC_E = r"E:\รูปร้าน"
@@ -96,7 +99,7 @@ STORY = {
     "events": ("วาโนะเป็นส่วนหนึ่งของงานหนาวนี้อำนาจเจริญ ตั้งแต่เวทีคอนเสิร์ตและผู้ชมเต็มลาน ศิลปินที่แวะมาถ่ายรูปกับทีมงานที่ป้าย WANO ไปจนถึงกิจกรรมอื่นๆ ที่จัดที่ร้าน",
                "WANO took part in the Nao Nee Amnat Charoen winter event, from the concert stage and packed crowd to artists posing with the team at the WANO sign, plus other events held at the café."),
 }
-REC_IMGS = [row[0] for row in COPY["th"]["rec"]]  # photos on the "recommended" cards
+REC_IMGS = [row[0] for _, rows in COPY["th"]["rec_groups"] for row in rows]  # photos on the "recommended" cards
 THUMBS = {n for g in ATMO_GROUPS for n in g[3]} | set(PROMO_IMGS) | set(REC_IMGS)
 MENU_THUMB = 160  # px; menu photos are square thumbnails shown at ~56px (2.5x for sharp screens)
 HERO_ONLY = {"hero"}  # only used as the WebP cover, no full-size JPEG needed
