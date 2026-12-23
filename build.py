@@ -85,6 +85,15 @@ PHOTOS += [(o, f, name, 1600, th, en) for o, f, name, th, en in _ATMO]
 PHOTOS.append(("hero", _D4, "cover-wide.jpg", 1800,
                "ป้าย KOKO NO JIKAN (ここの時間) A Moment of Your Own บนภาพภายในร้านวาโนะ คาเฟ่ ห้องกระจกโปร่ง โต๊ะไม้ และมุมประดับคริสต์มาส",
                "KOKO NO JIKAN (ここの時間) \u2013 A Moment of Your Own: inside WANO Cafe, a bright glass-walled room with wooden tables and Christmas decorations"))
+PHOTOS += [
+    ("promo1", _D4, "promo-1", 1200, "โปสเตอร์โปรโมชัน ซื้อครบ 5 แก้ว ฟรี 1 แก้ว ไม่ต้องซื้อพร้อมกัน สะสมได้ทุกวัน เฉพาะวันจันทร์–ศุกร์",
+     "Promotion poster: buy 5 drinks, get 1 free \u2013 no need to buy together, collect on any day, Monday to Friday only"),
+    ("promo2", _D4, "promo-2", 1200, "โปสเตอร์โปรโมชันจับคู่ อเมริกาโน่ + แซนวิช 129 บาท จากราคาปกติ 139 บาท มาตรฐาน อย. ผลิตจากอำนาจเจริญ",
+     "Promotion poster: Americano + sandwich set for 129 baht (normally 139 baht), FDA-standard, made in Amnat Charoen"),
+    ("promo3", _D4, "promo-3", 1200, "โปสเตอร์โปรโมชัน พกแก้วมาเอง ลดทันที 5 บาท ที่หน้าร้านวาโนะ",
+     "Promotion poster: bring your own cup and get 5 baht off instantly, at the WANO shopfront"),
+]
+PROMO_IMGS = ["promo1", "promo3", "promo2"]  # same order as the promos list
 FIT = {"n04", "e03", "e10"}  # posters / banners: show whole image in the equal-size tile
 # (id, TH title, EN title, [photo names])
 ATMO_GROUPS = [
@@ -104,7 +113,7 @@ STORY = {
     "events": ("วาโนะเป็นส่วนหนึ่งของงานหนาวนี้อำนาจเจริญ ตั้งแต่เวทีคอนเสิร์ตและผู้ชมเต็มลาน ศิลปินที่แวะมาถ่ายรูปกับทีมงานที่ป้าย WANO ไปจนถึงกิจกรรมอื่นๆ ที่จัดที่ร้าน",
                "WANO took part in the Nao Nee Amnat Charoen winter event, from the concert stage and packed crowd to artists posing with the team at the WANO sign, plus other events held at the café."),
 }
-THUMBS = {n for g in ATMO_GROUPS for n in g[3]}
+THUMBS = {n for g in ATMO_GROUPS for n in g[3]} | {"promo1", "promo2", "promo3"}
 
 # ---- menu (menu items from the shop POS) ----------------------------------
 # section: (id, TH title, EN title, [(TH name, EN name), ...])
@@ -210,6 +219,7 @@ L = {
             "นำแก้วมาเองลด 5 บาท",
             "โปรอเมริกาโน + แซนด์วิช 129 บาท",
         ],
+        "promo_sub": ["ไม่ต้องซื้อพร้อมกัน สะสมได้ทุกวัน · เฉพาะวันจันทร์–ศุกร์", "พกแก้วมาเอง ลดทันที", "ราคาปกติ 139 บาท · มาตรฐาน อย. · ผลิตจากอำนาจเจริญ"],
         "promo_note": "โปรโมชันอาจเปลี่ยนแปลง สอบถามรายละเอียดที่ร้านหรือติดตามที่เพจ Facebook",
         "h_news": "ข่าวและกิจกรรม",
         "news": "ช่วงนี้มีงานคอนเสิร์ต “หนาวนี้อำนาจเจริญ” ติดตามข่าวสารและกิจกรรมของร้านได้ที่เพจ Facebook WANO Cafe วาโนะ คาเฟ่",
@@ -251,7 +261,7 @@ L = {
             ("รับชำระเงินแบบไหน",
              "รับเงินสดและสแกน QR"),
             ("มีโปรโมชันอะไรบ้าง",
-             "ซื้อครบ 5 แก้ว ฟรี 1 แก้ว, นำแก้วมาเองลด 5 บาท และโปรอเมริกาโน + แซนด์วิช 129 บาท โปรโมชันอาจเปลี่ยนแปลง สอบถามที่ร้านหรือติดตามที่เพจ Facebook"),
+             "ซื้อครบ 5 แก้ว ฟรี 1 แก้ว (ไม่ต้องซื้อพร้อมกัน สะสมได้ทุกวัน เฉพาะวันจันทร์–ศุกร์), นำแก้วมาเองลด 5 บาท และโปรอเมริกาโน + แซนด์วิช 129 บาท (ปกติ 139 บาท) โปรโมชันอาจเปลี่ยนแปลง สอบถามที่ร้านหรือติดตามที่เพจ Facebook"),
             ("มีห้องประชุมไหม",
              "มี แนะนำไม่เกิน 15 คน สอบถามรายละเอียดได้ที่โทร " + PHONE_DISPLAY),
             ("พาสัตว์เลี้ยงเข้าร้านได้ไหม",
@@ -300,6 +310,7 @@ L = {
             "Bring your own cup and get 5 baht off",
             "Americano + sandwich set for 129 baht",
         ],
+        "promo_sub": ["No need to buy together, collect on any day \u00b7 Monday to Friday only", "Bring your own cup, instant discount", "Normally 139 baht \u00b7 FDA-standard \u00b7 made in Amnat Charoen"],
         "promo_note": "Promotions may change. Ask at the shop or check our Facebook page.",
         "h_news": "News & events",
         "news": "The \"Nao Nee Amnat Charoen\" (This Winter in Amnat Charoen) concert event is on at the moment. Follow the shop's news and activities on our Facebook page, WANO Cafe วาโนะ คาเฟ่.",
@@ -341,7 +352,7 @@ L = {
             ("How can I pay?",
              "We accept cash and QR code payment."),
             ("Do you have any promotions?",
-             "Buy 5 drinks, get 1 free; bring your own cup for 5 baht off; and an Americano + sandwich set for 129 baht. Promotions may change, so ask at the shop or check our Facebook page."),
+             "Buy 5 drinks, get 1 free (no need to buy together, collect on any day, Monday to Friday only); bring your own cup for 5 baht off; and an Americano + sandwich set for 129 baht (normally 139 baht). Promotions may change, so ask at the shop or check our Facebook page."),
             ("Is there a meeting room?",
              "Yes, recommended for up to 15 people. For details call " + PHONE_DISPLAY + "."),
             ("Are pets allowed?",
@@ -589,7 +600,13 @@ def render(lang):
         f'<i class="petal" style="--l:{l}%;--d:{d}s;--t:{tt}s;--s:{sz}px"></i>'
         for l, d, tt, sz in ((6, 0, 17, 11), (17, 5, 21, 8), (28, 11, 19, 12), (39, 2, 23, 9), (51, 8, 18, 13),
                              (62, 14, 22, 8), (72, 4, 20, 11), (83, 10, 24, 9), (92, 16, 18, 12), (45, 19, 26, 7)))
-    promos = "".join(f"<li>{esc(p)}</li>" for p in t["promos"])
+    def promo_li(p, sub, img):
+        w, h = Image.open(os.path.join(HERE, "img", "t", img + ".jpg")).size
+        alt = esc(photo(img)[4 if lang == "th" else 5])
+        return (f'<li><a class="lb promo-img" data-g="promo" data-cap="{alt}" href="{root}img/{img}.jpg" style="--bg:url({root}img/t/{img}.jpg)">'
+                f'<img src="{root}img/t/{img}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy"></a>'
+                f'<div class="promo-t"><strong>{esc(p)}</strong><span>{esc(sub)}</span></div></li>')
+    promos = "".join(promo_li(p, sub, img) for p, sub, img in zip(t["promos"], t["promo_sub"], PROMO_IMGS))
     ld = json.dumps(jsonld(lang), ensure_ascii=False, indent=1)
 
     return f"""<!doctype html>
@@ -827,12 +844,15 @@ h4{margin:0}
 .rec:hover img{transform:scale(1.04);filter:saturate(1.1) contrast(1.05)}
 .rec h3{margin:.9rem 1rem .3rem;font-size:1.15rem}
 .rec p{margin:0 1rem 1.1rem;font-size:.88rem;color:var(--muted);line-height:1.65}
-.promos{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}
-.promos li{position:relative;padding:2rem 1.6rem;border:1px solid #cfb28340;font-family:var(--serif);font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.5;color:#fff;background:linear-gradient(160deg,#cfb2830f,transparent 60%);transition:border-color .4s,background .4s}
-.promos li::before,.promos li::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold)}
-.promos li::before{top:6px;left:6px;border-right:0;border-bottom:0}
-.promos li::after{right:6px;bottom:6px;border-left:0;border-top:0}
-.promos li:hover{border-color:var(--gold);background:linear-gradient(160deg,#cfb28324,transparent 70%)}
+.promos{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.2rem}
+.promos li{position:relative;border:1px solid #cfb28340;background:linear-gradient(160deg,#cfb2830f,transparent 60%);transition:border-color .4s,transform .5s var(--ease);display:flex;flex-direction:column}
+.promos li:hover{border-color:var(--gold);transform:translateY(-4px)}
+.promo-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000;border:0;border-bottom:1px solid #cfb28333}
+.promo-img::before{content:"";position:absolute;inset:-12%;background:var(--bg) center/cover;filter:blur(22px) brightness(.45)}
+.promo-img img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.promo-t{padding:1.1rem 1.3rem 1.4rem}
+.promo-t strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(1.2rem,2vw,1.45rem);line-height:1.45;color:#fff}
+.promo-t span{display:block;margin-top:.35rem;font-size:.88rem;color:var(--muted);line-height:1.6}
 #menu{background:var(--cream);color:var(--ink);border-top:0}
 #menu h2{color:var(--ink)}
 #menu .eyebrow{color:var(--gold-d)}

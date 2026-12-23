@@ -84,12 +84,15 @@ h4{margin:0}
 .rec:hover img{transform:scale(1.04);filter:saturate(1.1) contrast(1.05)}
 .rec h3{margin:.9rem 1rem .3rem;font-size:1.15rem}
 .rec p{margin:0 1rem 1.1rem;font-size:.88rem;color:var(--muted);line-height:1.65}
-.promos{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}
-.promos li{position:relative;padding:2rem 1.6rem;border:1px solid #cfb28340;font-family:var(--serif);font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.5;color:#fff;background:linear-gradient(160deg,#cfb2830f,transparent 60%);transition:border-color .4s,background .4s}
-.promos li::before,.promos li::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold)}
-.promos li::before{top:6px;left:6px;border-right:0;border-bottom:0}
-.promos li::after{right:6px;bottom:6px;border-left:0;border-top:0}
-.promos li:hover{border-color:var(--gold);background:linear-gradient(160deg,#cfb28324,transparent 70%)}
+.promos{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.2rem}
+.promos li{position:relative;border:1px solid #cfb28340;background:linear-gradient(160deg,#cfb2830f,transparent 60%);transition:border-color .4s,transform .5s var(--ease);display:flex;flex-direction:column}
+.promos li:hover{border-color:var(--gold);transform:translateY(-4px)}
+.promo-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000;border:0;border-bottom:1px solid #cfb28333}
+.promo-img::before{content:"";position:absolute;inset:-12%;background:var(--bg) center/cover;filter:blur(22px) brightness(.45)}
+.promo-img img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.promo-t{padding:1.1rem 1.3rem 1.4rem}
+.promo-t strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(1.2rem,2vw,1.45rem);line-height:1.45;color:#fff}
+.promo-t span{display:block;margin-top:.35rem;font-size:.88rem;color:var(--muted);line-height:1.6}
 #menu{background:var(--cream);color:var(--ink);border-top:0}
 #menu h2{color:var(--ink)}
 #menu .eyebrow{color:var(--gold-d)}
