@@ -82,9 +82,13 @@ _ATMO = [
 PHOTOS += [(o, f, name, 1200, th, en) for o, f, name, th, en in _ATMO]
 # (id, TH title, EN title, [photo names])
 ATMO_GROUPS = [
-    ("day", "ช่วงกลางวัน 07.00–17.00 น.", "Daytime 07:00–17:00", [f"d{i:02d}" for i in range(1, 14)]),
-    ("night", "ช่วงกลางคืน 17.00–24.00 น.", "Night 17:00–24:00", [f"n{i:02d}" for i in range(1, 10)]),
-    ("events", "งานและกิจกรรม", "Events & activities", [f"e{i:02d}" for i in range(1, 12)]),
+    # first photo of each group is shown large as its opening image; off-theme or seasonal photos go last
+    ("day", "ช่วงกลางวัน 07.00–17.00 น.", "Daytime 07:00–17:00",
+     ["d02", "d03", "d01", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12", "d13"]),
+    ("night", "ช่วงกลางคืน 17.00–24.00 น.", "Night 17:00–24:00",
+     ["n04", "n01", "n07", "n06", "n02", "n09", "n03", "n05", "n08"]),
+    ("events", "งานและกิจกรรม", "Events & activities",
+     ["e01", "e05", "e04", "e02", "e03", "e06", "e07", "e08", "e09", "e10", "e11"]),
 ]
 GALLERY = ["latte", "drinks", "bingsu", "desserts", "matcha", "toast", "cake"]
 
@@ -486,8 +490,10 @@ def render(lang):
         return f'<figure><img src="{root}img/{n}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy">{cap}</figure>'
 
     atmo = "\n".join(
-        f'<h3 id="p-{gid}">{esc(th if lang == "th" else en)}</h3>\n<div class="masonry">\n'
-        + "\n".join(fig(n, gid == "events") for n in names)
+        f'<h3 id="p-{gid}">{esc(th if lang == "th" else en)}</h3>\n'
+        + fig(names[0], gid == "events").replace("<figure>", '<figure class="opening">', 1)
+        + '\n<div class="masonry">\n'
+        + "\n".join(fig(n, gid == "events") for n in names[1:])
         + "\n</div>"
         for gid, th, en, names in ATMO_GROUPS
     )
@@ -678,6 +684,9 @@ h4{margin:1rem 0 .3rem;color:var(--red)}
 .p{font-weight:700;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.opening{margin:0 0 .6rem;text-align:center}
+.opening img{width:auto;max-width:100%;max-height:70vh;height:auto;border-radius:10px;margin:0 auto;display:block}
+.opening figcaption{text-align:center}
 .masonry{column-width:260px;column-gap:.6rem}
 .masonry figure{break-inside:avoid;margin:0 0 .6rem}
 .masonry img{width:100%;height:auto;border-radius:10px;display:block}
