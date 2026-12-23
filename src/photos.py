@@ -16,9 +16,9 @@ PHOTO_SRC_B = os.path.join(PHOTO_SRC_A, "เมนู")
 # (output name, source folder, file prefix, max px, alt TH, alt EN)
 PHOTOS = [
     ("drinks", PHOTO_SRC_A, "15", 1000, "เครื่องดื่มเย็นสามแก้วท็อปด้วยวิปครีมและบิสคอฟฟ์", "Three iced drinks topped with whipped cream and Biscoff"),
-    ("matcha", os.path.join(PHOTO_SRC_B), "D06", 1000, "มัทฉะลาเต้เย็น", "Iced matcha latte"),
+    ("matcha", r"E:\รูปร้าน-เพิ่ม", "rec-matcha-latte", 1000, "มัทฉะลาเต้เย็นสองชั้น วางบนถาดไม้ไผ่", "Iced layered matcha latte on a bamboo tray"),
     ("soda-pop", r"E:\รูปร้าน-เพิ่ม", "rec-soda-pop", 1000, "โซดาป๊อปสีส้มอ่อนพร้อมเม็ดไข่มุกหลากสี ในแก้วโลโก้ WANO", "Light-orange Soda Pop with coloured pearls in a WANO-logo cup"),
-    ("fresh-milk", MENU_SRC, "659.", 1000, "นมสดในแก้วเซรามิกสีขาวบนโต๊ะไม้", "Fresh milk in a white ceramic cup on a wooden table"),
+    ("fresh-milk", r"E:\รูปร้าน-เพิ่ม", "rec-fresh-milk", 1000, "นมสดในแก้วเซรามิกสีขาวบนโต๊ะไม้", "Fresh milk in a white ceramic cup on a wooden table"),
     ("butter-toast", MENU_SRC, "663.", 1000, "ปังปิ้งเนยนมน้ำตาลบนจานสีขาว", "Butter, milk and sugar toast on a white plate"),
     ("pandan-toast", PHOTO_SRC_B, "B02", 1000, "ปังปิ้งสังขยาใบเตยสีเขียวบนจานสีดำ", "Toast covered in green pandan custard on a dark plate"),
     ("strawberry-pang-yen", MENU_SRC, "718.", 1000, "ปังเย็นสตรอว์เบอร์รีราดวิปครีมในถ้วยสีเขียวเข้ม", "Chilled bread with strawberries and whipped cream in a dark green bowl"),
@@ -81,8 +81,8 @@ PROMO_IMGS = ["promo1", "promo3", "promo2"]  # same order as the promos list
 # promo cards are equal squares cropped to fill; this is the focal point (x y) so key text stays inside the crop
 PROMO_POS = {"promo1": "50% 50%", "promo2": "50% 10%", "promo3": "50% 12%"}
 # recommended cards are equal squares cropped to fill; focal point (x y) keeps the drink or dish inside the crop
-REC_POS = {"americano": "50% 50%", "matcha": "50% 62%", "soda-pop": "50% 50%", "drinks": "50% 50%",
-           "fresh-milk": "50% 55%", "butter-toast": "50% 60%", "pandan-toast": "50% 50%", "strawberry-pang-yen": "50% 72%"}
+REC_POS = {"americano": "50% 50%", "matcha": "50% 50%", "soda-pop": "50% 50%", "drinks": "50% 50%",
+           "fresh-milk": "50% 50%", "butter-toast": "50% 60%", "pandan-toast": "50% 50%", "strawberry-pang-yen": "50% 72%"}
 FIT = {"n04", "e03", "e10"}  # posters / banners: show whole image in the equal-size tile
 # (id, TH title, EN title, [photo names])
 ATMO_GROUPS = [
