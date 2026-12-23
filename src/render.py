@@ -1,0 +1,241 @@
+"""Renders one language of the page (Thai at /, English at /en/) from the copy, menu and photo registry."""
+import html
+import json
+import os
+
+from .config import (DIRECTIONS, FACEBOOK, LAT, LNG, MAP_EMBED, MAPS_SHORT, NAME_EN, PHONE_DISPLAY, PHONE_E164,
+                     SITE_URL, page_url)
+from .content import COPY
+from .menu import DAY, NIGHT
+from .photos import FIT, PROMO_IMGS, ATMO_GROUPS, STORY, alt, size
+from .seo import jsonld
+
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
+
+
+def asset(name):
+    with open(os.path.join(ASSETS, name), encoding="utf-8", newline="") as f:
+        return f.read()
+
+
+MASCOT = asset("mascot.html")  # decorative glider drawn from the WANO logo idea
+SITE_JS = asset("site.js")
+LIGHTBOX = asset("lightbox.js")
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def render(lang):
+    t = COPY[lang]
+    lightbox_js = LIGHTBOX.replace("__CLOSE__", t["lb_close"]).replace("__PREV__", t["lb_prev"]).replace("__NEXT__", t["lb_next"])
+    root = "" if lang == "th" else "../"
+    other = "en" if lang == "th" else "th"
+    hero_alt = alt("hero", lang)
+
+    def menu_block(title, sections):
+        out = [f'<h3 class="menu-part">{esc(title)}</h3>', '<div class="menu-grid">']
+        for sid, th, en, items in sections:
+            out.append(f'<section class="menu-card" id="m-{esc(sid)}"><h4><span>{esc(th if lang == "th" else en)}</span><span class="cnt">{len(items)}</span></h4><ul>')
+            for it in items:
+                primary = it[0] if lang == "th" else it[1]
+                secondary = it[1] if lang == "th" else it[0]
+                sec = f'<small>{esc(secondary)}</small>' if sid not in ("pang-ping", "pang-nueng", "pang-yen", "milk") else ""
+                out.append(f'<li><span class="n">{esc(primary)}</span>{sec}</li>')
+            out.append('</ul></section>')
+        out.append('</div>')
+        return "\n".join(out)
+
+    def fig(n, caption, group):
+        w, h = size(f"img/t/{n}.jpg")
+        a = esc(alt(n, lang))
+        cap = f"<figcaption>{a}</figcaption>" if caption else ""
+        cls = ' class="fit"' if n in FIT else ""
+        return (f'<figure><a class="lb" data-g="{group}" data-cap="{a}" href="{root}img/{n}.jpg">'
+                f'<img src="{root}img/t/{n}.jpg" alt="{a}" width="{w}" height="{h}"{cls} loading="lazy"></a>{cap}</figure>')
+
+    atmo = "\n".join(
+        f'<h3 id="p-{gid}">{esc(th if lang == "th" else en)}</h3>\n<p class="story">{esc(STORY[gid][0 if lang == "th" else 1])}</p>\n<div class="grid wide">\n'
+        + "\n".join(fig(n, gid == "events", gid) for n in names)
+        + "\n</div>"
+        for gid, th, en, names in ATMO_GROUPS
+    )
+    faq = "\n".join(
+        f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in t["faq"]
+    )
+    about = "\n".join(f"<p>{esc(p)}</p>" for p in t["about"])
+    route_steps = "".join(f"<li>{esc(s)}</li>" for s in t["route_steps"])
+    amen = "".join(f"<li>{esc(a)}</li>" for a in t["amen"])
+    def rec_card(img, title, desc):
+        w, h = size(f"img/{img}.jpg")
+        return (f'<article class="rec"><div class="rec-img" style="--bg:url({root}img/{img}.jpg)"><img src="{root}img/{img}.jpg" alt="{esc(alt(img, lang))}" width="{w}" height="{h}" loading="lazy"></div>'
+                f'<h3>{esc(title)}</h3><p>{esc(desc)}</p></article>')
+    rec = "\n".join(rec_card(*row) for row in t["rec"])
+    def head(no, jp, key):
+        return (f'<p class="eyebrow"><span class="no">{no}</span><span class="jp" lang="ja" aria-hidden="true">{jp}</span></p>'
+                f'<h2>{esc(t[key])}</h2>')
+    hd = {k: head(no, jp, key) for k, no, jp, key in (
+        ("info", "01", "店舗情報", "h_info"), ("about", "02", "私たちについて", "h_about"), ("amen", "03", "設備", "h_amen"),
+        ("rec", "04", "おすすめ", "h_rec"), ("promo", "05", "特典", "h_promo"), ("menu", "06", "メニュー", "h_menu"),
+        ("atmo", "07", "雰囲気", "h_atmo"), ("faq", "08", "よくある質問", "h_faq"), ("map", "09", "アクセス", "h_map"))}
+    petals = "".join(
+        f'<i class="petal" style="--l:{l}%;--d:{d}s;--t:{tt}s;--s:{sz}px"></i>'
+        for l, d, tt, sz in ((6, 0, 17, 11), (17, 5, 21, 8), (28, 11, 19, 12), (39, 2, 23, 9), (51, 8, 18, 13),
+                             (62, 14, 22, 8), (72, 4, 20, 11), (83, 10, 24, 9), (92, 16, 18, 12), (45, 19, 26, 7)))
+    def promo_li(p, sub, img):
+        w, h = size(f"img/t/{img}.jpg")
+        a = esc(alt(img, lang))
+        return (f'<li><a class="lb promo-img" data-g="promo" data-cap="{a}" href="{root}img/{img}.jpg" style="--bg:url({root}img/t/{img}.jpg)">'
+                f'<img src="{root}img/t/{img}.jpg" alt="{a}" width="{w}" height="{h}" loading="lazy"></a>'
+                f'<div class="promo-t"><strong>{esc(p)}</strong><span>{esc(sub)}</span></div></li>')
+    promos = "".join(promo_li(p, sub, img) for p, sub, img in zip(t["promos"], t["promo_sub"], PROMO_IMGS))
+    ld = json.dumps(jsonld(lang), ensure_ascii=False, indent=1)
+
+    return f"""<!doctype html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(t['title'])}</title>
+<meta name="description" content="{esc(t['desc'])}">
+<link rel="canonical" href="{page_url(lang)}">
+<link rel="alternate" hreflang="th" href="{page_url('th')}">
+<link rel="alternate" hreflang="en" href="{page_url('en')}">
+<link rel="alternate" hreflang="x-default" href="{page_url('th')}">
+<meta property="og:type" content="restaurant">
+<meta property="og:site_name" content="{esc(NAME_EN)}">
+<meta property="og:title" content="{esc(t['title'])}">
+<meta property="og:description" content="{esc(t['desc'])}">
+<meta property="og:url" content="{page_url(lang)}">
+<meta property="og:image" content="{SITE_URL}/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(alt('n01', lang))}">
+<meta property="og:locale" content="{t['locale']}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="{esc(NAME_EN)}">
+<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="{SITE_URL}/llms.txt" title="llms.txt">
+<meta name="twitter:title" content="{esc(t['title'])}">
+<meta name="twitter:description" content="{esc(t['desc'])}">
+<meta name="twitter:image" content="{SITE_URL}/img/og.jpg">
+<link rel="preload" href="{root}fonts/CormorantGaramond-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}fonts/NotoSerifThai-normal-300_700-thai.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="{root}style.css">
+<script type="application/ld+json">
+{ld}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">{esc(t['skip'])}</a>
+<div class="progress" aria-hidden="true"></div>
+{MASCOT}
+<header class="top">
+  <a class="brand" href="{page_url(lang)}">{esc(t['name'])}</a>
+  <nav aria-label="{esc(t['nav_label'])}">
+    <a href="#recommended">{esc(t['h_rec'])}</a>
+    <a href="#promotions">{esc(t['h_promo'])}</a>
+    <a href="#menu">{esc(t['menu_label'])}</a>
+    <a href="#atmosphere">{esc(t['nav_atmo'])}</a>
+    <a href="#faq">FAQ</a>
+    <a href="#map">{esc(t['h_map'])}</a>
+  </nav>
+  <a class="lang" href="{t['other_href']}" hreflang="{other}" lang="{other}">{esc(t['other_lang'])}</a>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="petals" aria-hidden="true">{petals}</div>
+  <figure class="hero-frame">
+    <img src="{root}img/hero.jpg" srcset="{root}img/hero-800.jpg 800w, {root}img/hero.jpg 1800w" sizes="(min-width:1200px) 1160px, 100vw" width="1800" height="900" alt="{esc(hero_alt)}" fetchpriority="high">
+  </figure>
+  <span class="vert" lang="ja" aria-hidden="true">ここの時間</span>
+  <div class="hero-text">
+    <p class="motto">To Work <i>·</i> To Wine <i>·</i> To Wano</p>
+    <h1><span class="wm">WANO</span> <span class="wm-sub">Cafe วาโนะ คาเฟ่</span></h1>
+    <p class="hero-tag">{esc(t['tagline'])}</p>
+    <p class="hero-hours"><span>{esc(t['hours_val'])}</span><span class="mono" aria-label="coordinates">N {LAT:.4f}° · E {LNG:.4f}°</span></p>
+    <p class="cta"><a class="btn" href="{DIRECTIONS}">{esc(t['btn_dir'])}</a> <a class="btn alt" href="tel:{PHONE_E164}">{esc(t['btn_call'])}</a></p>
+  </div>
+</section>
+
+<section id="info">
+  <div class="split"><div class="split-h">{hd['info']}</div>
+  <dl class="facts">
+    <dt>{esc(t['l_address'])}</dt><dd>{esc(t['address'])}</dd>
+    <dt>{esc(t['l_hours'])}</dt><dd>{esc(t['hours_val'])}</dd>
+    <dt>{esc(t['l_phone'])}</dt><dd><a href="tel:{PHONE_E164}">{PHONE_DISPLAY}</a></dd>
+    <dt>{esc(t['l_parking'])}</dt><dd>{esc(t['parking_val'])}</dd>
+    <dt>{esc(t['h_reviews'])}</dt><dd>{esc(t['reviews'])} · <a href="{MAPS_SHORT}" rel="noopener">{esc(t['reviews_link'])}</a></dd>
+  </dl></div>
+</section>
+
+<section id="about">
+  <div class="split"><div class="split-h">{hd['about']}</div>
+  <div class="split-b about">{about}</div></div>
+</section>
+
+<section id="amenities">
+  {hd['amen']}
+  <ul class="chips">{amen}</ul>
+</section>
+
+<section id="recommended">
+  {hd['rec']}
+  <p class="note">{esc(t['rec_note'])}</p>
+  <div class="recs">
+{rec}
+  </div>
+</section>
+
+<section id="promotions">
+  {hd['promo']}
+  <ul class="promos">{promos}</ul>
+  <p class="note">{esc(t['promo_note'])}</p>
+  <h3>{esc(t['h_news'])}</h3>
+  <p>{esc(t['news'])}</p>
+</section>
+
+<section id="menu">
+  {hd['menu']}
+  <p class="note">{esc(t['menu_note'])}</p>
+  {menu_block(t['menu_day'], DAY)}
+  {menu_block(t['menu_night'], NIGHT)}
+</section>
+
+<section id="atmosphere">
+  {hd['atmo']}
+{atmo}
+</section>
+
+<section id="faq">
+  {hd['faq']}
+  {faq}
+</section>
+
+<section id="map">
+  {hd['map']}
+  <h3>{esc(t['route_h'])}</h3>
+  <ol class="route">{route_steps}</ol>
+  <iframe title="{esc(t['map_title'])}" src="{MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <p class="cta"><a class="btn" href="{DIRECTIONS}">{esc(t['btn_dir'])}</a></p>
+</section>
+</main>
+<footer>
+  <p class="foot-wm" aria-hidden="true">WANO</p>
+  <p class="foot-motto">To Work <i>·</i> To Wine <i>·</i> To Wano</p>
+  <p>{esc(t['follow'])}: <a href="{FACEBOOK}" rel="noopener">Facebook</a> · <a href="{MAPS_SHORT}" rel="noopener">Google Maps</a> · <a href="tel:{PHONE_E164}">{PHONE_DISPLAY}</a></p>
+  <p class="mono">N {LAT:.4f}° · E {LNG:.4f}°</p>
+  <p><a href="#top">↑ {esc(t['to_top'])}</a></p>
+  <p class="foot-small">{esc(t['updated'])} · {esc(t['footer'])}</p>
+</footer>
+<a class="totop" href="#top" aria-label="{esc(t['to_top'])}" title="{esc(t['to_top'])}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<script>
+{lightbox_js}{SITE_JS}</script>
+</body>
+</html>
+"""
