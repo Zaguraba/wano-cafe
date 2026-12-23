@@ -86,7 +86,7 @@ FIT = {"n04", "e03", "e10"}  # posters / banners: show whole image in the equal-
 ATMO_GROUPS = [
     # first photo of each group is shown large as its opening image; off-theme or seasonal photos go last
     ("day", "ช่วงกลางวัน 07.00–17.00 น.", "Daytime 07:00–17:00",
-     ["d02", "d03", "d01", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12", "d13"]),
+     ["d02", "d03", "d01", "d04", "d05", "d06", "d07", "d08", "d10", "d11", "d12", "d13"]),
     ("night", "ช่วงกลางคืน 17.00–24.00 น.", "Night 17:00–24:00",
      ["n04", "n01", "n07", "n06", "n02", "n09", "n03", "n05", "n08"]),
     ("events", "งานและกิจกรรม", "Events & activities",
