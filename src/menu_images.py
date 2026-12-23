@@ -10,10 +10,11 @@ SOURCE_DIR = r"E:\รูปสินค้า-odoo"  # <template id>.<ext>, one 
 # Use the key (a string) instead of a template id in MENU_IMAGE_IDS below.
 CUSTOM_SOURCES = {
     "matcha-nutella": (r"E:\รูปร้าน-เพิ่ม\menu-matcha-nutella.jpg", (650, 880, 1450, 1680)),  # cup on the tray
-    # cups 2, 3 and 4 cut out of the buy-5-get-1 poster (white panel behind them)
-    "green-tea": (r"E:\รูปร้าน-เพิ่ม\menu-5cups.jpg", (238, 485, 412, 820), "#ffffff"),
-    "milky-milk": (r"E:\รูปร้าน-เพิ่ม\menu-5cups.jpg", (416, 485, 588, 820), "#ffffff"),
-    "thai-tea": (r"E:\รูปร้าน-เพิ่ม\menu-5cups.jpg", (590, 485, 766, 820), "#ffffff"),
+    # cups 2, 3 and 4 cut out of the buy-5-get-1 poster and placed on the garden/table scene by
+    # E:\\wanocorp\\scripts\\compose_menu_cups.py (square PNGs, no further crop)
+    "green-tea": (r"E:\รูปร้าน-เพิ่ม\menu-green-tea.png", None),
+    "milky-milk": (r"E:\รูปร้าน-เพิ่ม\menu-milky-milk.png", None),
+    "thai-tea": (r"E:\รูปร้าน-เพิ่ม\menu-thai-tea.png", None),
     "soda-pop": (r"E:\รูปร้าน-เพิ่ม\menu-soda-pop.jpg", (170, 410, 890, 1130)),  # cup only, no poster text
 }
 
