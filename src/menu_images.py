@@ -26,7 +26,6 @@ MENU_IMAGE_IDS = {
     ('non-coffee', 'ชาไทย'): 47,  # Thai Tea ชาไทย
     ('non-coffee', 'ชาเขียว'): 411,  # Green Tea ชาเขียว
     ('non-coffee', 'ชาไทยนูเทลล่า'): 573,  # Nutella Thai Tea ชาไทยนูเทลล่า
-    ('non-coffee', 'นมสด'): 659,  # นมสด
     ('non-coffee', 'โกโก้'): 252,  # Cocoa โกโก้
     ('non-coffee', 'โกโก้มินท์'): 251,  # Mint Cocoa โกโก้มินท์
     ('non-coffee', 'โกโก้สตรอว์เบอร์รี'): 410,  # Strawberry Cocoa โกโก้สตรอว์เบอร์รี
