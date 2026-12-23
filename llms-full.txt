@@ -68,6 +68,7 @@ Items may change with the season and ingredients. For prices, ask at the shop or
 ### Daytime menu 07:00–17:00
 
 - **Coffee**: Espresso, Americano, Latte, Cappuccino, Jasmine Latte, Mocha, Black Honey, Black Honey Lemon, Caramel Macchiato, Cold Brew, Cold Brew Fruit, Fruit Americano
+- **Signature**: ZAGURABA, ZAGURATTE, YOKAI Tea, YOKAI Blood
 - **Matcha**: Pure Matcha, Matcha Latte, Strawberry Matcha Latte, Coconut Matcha, Matcha Nutella, MOMOxCha
 - **Non-coffee**: Thai Tea, Green Tea, Nutella Thai Tea, Milky Milk, Cocoa, Mint Cocoa, Strawberry Cocoa
 - **Tea**: Earl Grey Tea, Jasmine Green Tea, Lemon Green Tea, Lemon Thai Tea, Peach Tea, Peach & Passion Fruit Tea, Wild Berry Tea
@@ -250,6 +251,7 @@ Call 083 085 0563 or send a message on our Facebook page, WANO Cafe วาโน
 ### เมนูช่วงกลางวัน 07.00–17.00 น.
 
 - **กาแฟ**: เอสเพรสโซ, อเมริกาโน, ลาเต้, คาปูชิโน, ลาเต้มะลิ, มอคค่า, กาแฟน้ำผึ้ง, กาแฟเลม่อนน้ำผึ้ง, คาราเมลแมคคิอาโต, โคลด์บริว, โคลด์บริวผลไม้, อเมริกาโนผลไม้
+- **ซิกเนเจอร์**: ZAGURABA, ZAGURATTE, ชาไทยโยไค, สตรอว์เบอร์รีโยไค
 - **มัทฉะ**: มัทฉะเพียว, มัทฉะลาเต้, มัทฉะสตรอว์เบอร์รี, มัทฉะมะพร้าว, มัทฉะนูเทลล่า, โมโม่ x ชา
 - **นอนคอฟฟี่**: ชาไทย, ชาเขียว, ชาไทยนูเทลล่า, นมสด, โกโก้, โกโก้มินท์, โกโก้สตรอว์เบอร์รี
 - **ชา**: ชาเอิร์ลเกรย์, ชาเขียวจัสมิน (มะลิ), ชาเขียวเลมอน, ชาไทยเลมอน, ชาพีช, ชาพีช & เสาวรส, ชาไวลด์ เบอร์รี

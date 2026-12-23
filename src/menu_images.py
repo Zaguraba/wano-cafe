@@ -19,6 +19,11 @@ CUSTOM_SOURCES = {
     "americano": (r"E:\รูปร้าน-เพิ่ม\menu-americano.jpg", (235, 380, 935, 1080)),  # cup held up in the shop doorway
     # Odoo template 585 is a price poster: keep only the cup, centred on a square of the poster's pale background
     "momo-x-cha": (r"E:\รูปสินค้า-odoo\585.png", (205, 52, 425, 372), "#efece2"),
+    # signature drinks: Odoo photos 255/259 are tall scenes (cup low in the frame); 656/670 are Halloween price posters
+    "zaguraba": (r"E:\รูปสินค้า-odoo\255.png", (0, 380, 1440, 1820)),
+    "zaguratte": (r"E:\รูปสินค้า-odoo\259.png", (0, 420, 1440, 1860)),
+    "yokai-tea": (r"E:\รูปสินค้า-odoo\656.png", (88, 178, 240, 462), "#d9c4a0"),
+    "yokai-blood": (r"E:\รูปสินค้า-odoo\670.png", (430, 690, 960, 1710), "#2a1214"),
     "soda-pop": (r"E:\รูปร้าน-เพิ่ม\menu-soda-pop.jpg", (170, 410, 890, 1130)),  # cup only, no poster text
 }
 
@@ -35,6 +40,10 @@ MENU_IMAGE_IDS = {
     ('coffee', 'โคลด์บริว'): 214,  # Cold Brew โคลด์บริว
     ('coffee', 'โคลด์บริวผลไม้'): 216,  # Cold Brew Fruit โคลด์บริวผลไม้
     ('coffee', 'อเมริกาโนผลไม้'): 217,  # Fruit Americano อเมริกาโนผลไม้
+    ('signature', 'ZAGURABA'): 'zaguraba',  # Odoo template 255, cropped square
+    ('signature', 'ZAGURATTE'): 'zaguratte',  # Odoo template 259, cropped square
+    ('signature', 'ชาไทยโยไค'): 'yokai-tea',  # Odoo template 656 (YOKAI TEA), cropped to the cup
+    ('signature', 'สตรอว์เบอร์รีโยไค'): 'yokai-blood',  # Odoo template 670 (YOKAI Blood), cropped to the cup
     ('matcha', 'มัทฉะเพียว'): 243,  # Pure Matcha มัทฉะเพียว
     ('matcha', 'มัทฉะลาเต้'): 'matcha-latte',  # owner's photo (Odoo template 240 replaced)
     ('matcha', 'มัทฉะสตรอว์เบอร์รี'): 521,  # Strawberry Matcha Latte มัทฉะสตรอว์เบอร์รี

@@ -10,6 +10,10 @@ DAY = [
         ("คาราเมลแมคคิอาโต", "Caramel Macchiato"), ("โคลด์บริว", "Cold Brew"),
         ("โคลด์บริวผลไม้", "Cold Brew Fruit"), ("อเมริกาโนผลไม้", "Fruit Americano"),
     ]),
+    ("signature", "ซิกเนเจอร์", "Signature", [
+        ("ZAGURABA", "ZAGURABA"), ("ZAGURATTE", "ZAGURATTE"),
+        ("ชาไทยโยไค", "YOKAI Tea"), ("สตรอว์เบอร์รีโยไค", "YOKAI Blood"),
+    ]),
     ("matcha", "มัทฉะ", "Matcha", [
         ("มัทฉะเพียว", "Pure Matcha"), ("มัทฉะลาเต้", "Matcha Latte"),
         ("มัทฉะสตรอว์เบอร์รี", "Strawberry Matcha Latte"), ("มัทฉะมะพร้าว", "Coconut Matcha"),
