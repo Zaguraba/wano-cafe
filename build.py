@@ -31,7 +31,6 @@ MAP_EMBED = f"https://www.google.com/maps?q={LAT},{LNG}&z=17&output=embed"
 # ---- photos -------------------------------------------------------------------
 # (output name, source folder, file prefix, max px, alt TH, alt EN)
 PHOTOS = [
-    ("hero", PHOTO_SRC_A, "01", 1600, "บรรยากาศด้านนอกร้านวาโนะ คาเฟ่ สนามหญ้าและโต๊ะนั่งริมสวน", "Outdoor garden seating at WANO Cafe"),
     ("latte", PHOTO_SRC_A, "14", 1000, "ลาเต้ร้อนในถ้วยสีแดง", "Hot latte in a red cup"),
     ("drinks", PHOTO_SRC_A, "15", 1000, "เครื่องดื่มเย็นสามแก้วท็อปด้วยวิปครีมและบิสคอฟฟ์", "Three iced drinks topped with whipped cream and Biscoff"),
     ("bingsu", os.path.join(PHOTO_SRC_B), "A03", 1000, "บิงซูสตรอว์เบอร์รี่", "Strawberry bingsu"),
@@ -79,7 +78,11 @@ _ATMO = [
     ("e10", _D3, "ตามรูป.png", "งาน BMW & MINI Meet & Test Drive ที่ WANO Cafe 16–17 ตุลาคม 2569", "BMW & MINI Meet & Test Drive at WANO Cafe, 16–17 October 2026"),
     ("e11", _D3, "793352239_1108844532087286_3692192002216450215_n.jpeg", "กลุ่มรถมอเตอร์ไซค์แวะที่หน้าร้านวาโนะ", "A group of motorcyclists stopping at the front of WANO"),
 ]
-PHOTOS += [(o, f, name, 1200, th, en) for o, f, name, th, en in _ATMO]
+PHOTOS += [(o, f, name, 1600, th, en) for o, f, name, th, en in _ATMO]
+PHOTOS.append(("hero", _D2, "20261114_174639.jpg", 1800,
+               "ร้านวาโนะ คาเฟ่ยามฟ้าสีน้ำเงิน ไฟในร้านสว่างอบอุ่นเหนือสนามหญ้า",
+               "WANO Cafe at blue hour with warm lights glowing over the lawn"))
+FIT = {"n04", "e03", "e10"}  # posters / banners: show whole image in the equal-size tile
 # (id, TH title, EN title, [photo names])
 ATMO_GROUPS = [
     # first photo of each group is shown large as its opening image; off-theme or seasonal photos go last
@@ -90,6 +93,7 @@ ATMO_GROUPS = [
     ("events", "งานและกิจกรรม", "Events & activities",
      ["e01", "e05", "e04", "e02", "e03", "e06", "e07", "e08", "e09", "e10", "e11"]),
 ]
+THUMBS = {n for g in ATMO_GROUPS for n in g[3]}
 GALLERY = ["latte", "drinks", "bingsu", "desserts", "matcha", "toast", "cake"]
 
 # ---- menu (menu items from the shop POS) ----------------------------------
@@ -176,7 +180,7 @@ L = {
             "ช่วงกลางคืน (17.00–24.00 น.): นมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย ในบรรยากาศอบอุ่นหรูหรา",
             "นั่งได้ทั้งโซนในและนอกร้าน ที่จอดรถฟรี เปิดทุกวัน",
         ],
-        "h_atmo": "บรรยากาศร้านทุกช่วงเวลา",
+        "h_atmo": "บรรยากาศร้านทุกช่วงเวลา", "lb_close": "ปิด", "lb_prev": "รูปก่อนหน้า", "lb_next": "รูปถัดไป", "skip": "ข้ามไปยังเนื้อหา",
         "h_amen": "สิ่งอำนวยความสะดวก",
         "amen": [
             "Wi-Fi", "ปลั๊กไฟ", "เครื่องปรับอากาศ", "นั่งทำงานได้", "นั่งได้ทั้งโซนในและนอกร้าน", "ที่จอดรถฟรี",
@@ -270,7 +274,7 @@ L = {
             "Night (17:00–24:00): fresh milk drinks, Royal toasted bread, Royal steamed bread and a wide range of beverages in a warm, elegant atmosphere.",
             "Seating indoors and outdoors, free parking, open every day.",
         ],
-        "h_atmo": "The café at every time of day",
+        "h_atmo": "The café at every time of day", "lb_close": "Close", "lb_prev": "Previous photo", "lb_next": "Next photo", "skip": "Skip to content",
         "h_amen": "Facilities & services",
         "amen": [
             "Wi-Fi", "Power outlets", "Air-conditioned", "Good for working", "Indoor and outdoor seating", "Free parking",
@@ -356,7 +360,7 @@ def esc(s):
 
 def prepare_images():
     out_dir = os.path.join(HERE, "img")
-    os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(os.path.join(out_dir, "t"), exist_ok=True)
     import glob
     for out, folder, prefix, maxpx, _, _ in PHOTOS:
         matches = glob.glob(os.path.join(folder, glob.escape(prefix) + "*"))
@@ -368,6 +372,9 @@ def prepare_images():
         im = ImageOps.exif_transpose(Image.open(matches[0])).convert("RGB")
         im.thumbnail((maxpx, maxpx))
         im.save(os.path.join(out_dir, out + ".jpg"), "JPEG", quality=82, optimize=True)  # no EXIF kept
+        if out in THUMBS:
+            t = im.copy(); t.thumbnail((640, 640))
+            t.save(os.path.join(out_dir, "t", out + ".jpg"), "JPEG", quality=78, optimize=True)
 
 
 def photo(name):
@@ -458,11 +465,41 @@ def jsonld(lang):
         ],
     }
     site = {"@type": "WebSite", "@id": base + "#website", "name": NAME_EN, "url": base, "inLanguage": ["th", "en"]}
-    return {"@context": "https://schema.org", "@graph": [biz, faq, site]}
+    page = {
+        "@type": "WebPage", "@id": page_url(lang) + "#webpage", "url": page_url(lang),
+        "name": t["title"], "description": t["desc"], "inLanguage": lang,
+        "isPartOf": {"@id": base + "#website"}, "about": {"@id": base + "#business"},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": f"{SITE_URL}/img/og.jpg", "width": 1200, "height": 630},
+        "dateModified": UPDATED,
+    }
+    return {"@context": "https://schema.org", "@graph": [biz, page, faq, site]}
+
+
+LIGHTBOX = """(function(){
+var links=[].slice.call(document.querySelectorAll('a.lb'));
+if(!links.length||typeof HTMLDialogElement==='undefined')return;
+var d=document.createElement('dialog');d.className='lbx';
+d.innerHTML='<button type="button" class="lbx-x" aria-label="__CLOSE__">&times;</button><button type="button" class="lbx-p" aria-label="__PREV__">&#8249;</button><button type="button" class="lbx-n" aria-label="__NEXT__">&#8250;</button><figure><img alt=""><figcaption></figcaption></figure>';
+document.body.appendChild(d);
+var img=d.querySelector('img'),cap=d.querySelector('figcaption'),group=[],cur=0;
+function show(i){cur=(i+group.length)%group.length;var a=group[cur];img.src=a.href;img.alt=a.getAttribute('data-cap')||'';cap.textContent=img.alt;}
+links.forEach(function(a){a.addEventListener('click',function(e){
+e.preventDefault();var g=a.getAttribute('data-g');
+group=links.filter(function(x){return x.getAttribute('data-g')===g;});
+show(group.indexOf(a));d.showModal();});});
+d.querySelector('.lbx-x').onclick=function(){d.close();};
+d.querySelector('.lbx-p').onclick=function(){show(cur-1);};
+d.querySelector('.lbx-n').onclick=function(){show(cur+1);};
+d.addEventListener('click',function(e){if(e.target===d)d.close();});
+d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);});
+d.addEventListener('close',function(){img.removeAttribute('src');});
+})();
+"""
 
 
 def render(lang):
     t = L[lang]
+    LIGHTBOX_JS = LIGHTBOX.replace("__CLOSE__", t["lb_close"]).replace("__PREV__", t["lb_prev"]).replace("__NEXT__", t["lb_next"])
     root = "" if lang == "th" else "../"
     other = "en" if lang == "th" else "th"
     hero_alt = photo("hero")[4 if lang == "th" else 5]
@@ -480,20 +517,21 @@ def render(lang):
         return "\n".join(out)
 
     gallery = "\n".join(
-        f'<figure><img src="{root}img/{n}.jpg" alt="{esc(photo(n)[4 if lang == "th" else 5])}" loading="lazy"></figure>'
+        f'<figure><a class="lb" data-g="food" data-cap="{esc(photo(n)[4 if lang == "th" else 5])}" href="{root}img/{n}.jpg">'
+        f'<img src="{root}img/{n}.jpg" alt="{esc(photo(n)[4 if lang == "th" else 5])}" loading="lazy"></a></figure>'
         for n in GALLERY
     )
-    def fig(n, caption):
-        w, h = Image.open(os.path.join(HERE, "img", n + ".jpg")).size
+    def fig(n, caption, group):
+        w, h = Image.open(os.path.join(HERE, "img", "t", n + ".jpg")).size
         alt = esc(photo(n)[4 if lang == "th" else 5])
         cap = f"<figcaption>{alt}</figcaption>" if caption else ""
-        return f'<figure><img src="{root}img/{n}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy">{cap}</figure>'
+        cls = ' class="fit"' if n in FIT else ""
+        return (f'<figure><a class="lb" data-g="{group}" data-cap="{alt}" href="{root}img/{n}.jpg">'
+                f'<img src="{root}img/t/{n}.jpg" alt="{alt}" width="{w}" height="{h}"{cls} loading="lazy"></a>{cap}</figure>')
 
     atmo = "\n".join(
-        f'<h3 id="p-{gid}">{esc(th if lang == "th" else en)}</h3>\n'
-        + fig(names[0], gid == "events").replace("<figure>", '<figure class="opening">', 1)
-        + '\n<div class="masonry">\n'
-        + "\n".join(fig(n, gid == "events") for n in names[1:])
+        f'<h3 id="p-{gid}">{esc(th if lang == "th" else en)}</h3>\n<div class="grid wide">\n'
+        + "\n".join(fig(n, gid == "events", gid) for n in names)
         + "\n</div>"
         for gid, th, en, names in ATMO_GROUPS
     )
@@ -527,16 +565,27 @@ def render(lang):
 <meta property="og:title" content="{esc(t['title'])}">
 <meta property="og:description" content="{esc(t['desc'])}">
 <meta property="og:url" content="{page_url(lang)}">
-<meta property="og:image" content="{SITE_URL}/img/hero.jpg">
+<meta property="og:image" content="{SITE_URL}/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(hero_alt)}">
 <meta property="og:locale" content="{t['locale']}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2b2522">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="{esc(NAME_EN)}">
+<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="{SITE_URL}/llms.txt" title="llms.txt">
+<meta name="twitter:title" content="{esc(t['title'])}">
+<meta name="twitter:description" content="{esc(t['desc'])}">
+<meta name="twitter:image" content="{SITE_URL}/img/og.jpg">
 <link rel="stylesheet" href="{root}style.css">
 <script type="application/ld+json">
 {ld}
 </script>
 </head>
 <body>
+<a class="skip" href="#main">{esc(t['skip'])}</a>
 <header class="top">
   <a class="brand" href="{page_url(lang)}">{esc(t['name'])}</a>
   <nav aria-label="{esc(t['nav_label'])}">
@@ -545,12 +594,12 @@ def render(lang):
     <a href="#promotions">{esc(t['h_promo'])}</a>
     <a href="#faq">FAQ</a>
     <a href="#map">{esc(t['h_map'])}</a>
-    <a class="lang" href="{t['other_href']}" hreflang="{other}" lang="{other}">{esc(t['other_lang'])}</a>
   </nav>
+  <a class="lang" href="{t['other_href']}" hreflang="{other}" lang="{other}">{esc(t['other_lang'])}</a>
 </header>
-<main>
+<main id="main">
 <section class="hero">
-  <img src="{root}img/hero.jpg" alt="{esc(hero_alt)}" fetchpriority="high">
+  <img src="{root}img/hero.jpg" srcset="{root}img/hero-800.jpg 800w, {root}img/hero.jpg 1800w" sizes="100vw" width="1800" height="1350" alt="{esc(hero_alt)}" fetchpriority="high">
   <div class="hero-text">
     <h1>{esc(t['name'])}</h1>
     <p>{esc(t['tagline'])}</p>
@@ -645,6 +694,8 @@ def render(lang):
   <p>{esc(t['updated'])}</p>
   <p>{esc(t['footer'])}</p>
 </footer>
+<script>
+{LIGHTBOX_JS}</script>
 </body>
 </html>
 """
@@ -652,29 +703,34 @@ def render(lang):
 
 CSS = """:root{--ink:#2b2522;--wood:#8a5a3b;--red:#c8372d;--paper:#faf6f0;--line:#e6dccd}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:"Sarabun","Noto Sans Thai","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:4.5rem}
+body{margin:0;font-family:"Sarabun","Noto Sans Thai","Segoe UI",system-ui,-apple-system,sans-serif;font-size:clamp(1rem,.95rem + .25vw,1.125rem);color:var(--ink);background:var(--paper);line-height:1.65;overflow-wrap:anywhere;overflow-x:clip}
+img{max-width:100%;height:auto}
 a{color:var(--red)}
-.top{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center;justify-content:space-between;padding:.75rem 1rem;background:var(--ink);position:sticky;top:0;z-index:5}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--ink);padding:.6rem 1rem;z-index:20;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+.top{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;align-items:center;justify-content:space-between;padding:.5rem max(1rem,env(safe-area-inset-right)) .5rem max(1rem,env(safe-area-inset-left));background:var(--ink);position:sticky;top:0;z-index:5}
 .top a{color:#fff;text-decoration:none}
 .brand{font-weight:700;font-size:1.1rem}
-.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.95rem}
-.top .lang{border:1px solid #fff8;border-radius:999px;padding:0 .7rem}
-main{max-width:960px;margin:0 auto;padding:0 1rem 2rem}
-.hero{position:relative;margin:0 -1rem;color:#fff;background:#000}
-.hero img{display:block;width:100%;height:min(62vh,520px);object-fit:cover;opacity:.7}
-.hero-text{position:absolute;inset:auto 0 0 0;padding:1.5rem 1rem;background:linear-gradient(transparent,#000a)}
-.hero h1{margin:0;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.2}
+.top nav{display:flex;flex-wrap:wrap;gap:.1rem .25rem;font-size:.95rem;align-items:center}
+.top nav a{padding:.55rem .6rem;min-height:44px;display:inline-flex;align-items:center}
+.top .lang{border:1px solid #fff8;border-radius:999px;padding:.35rem .9rem;min-height:40px}
+main{max-width:1040px;margin:0 auto;padding:0 max(1rem,env(safe-area-inset-right)) 2rem max(1rem,env(safe-area-inset-left))}
+.hero{position:relative;margin:0 calc(50% - 50vw);color:#fff;background:#000}
+.hero img{display:block;width:100%;height:clamp(280px,60vh,560px);object-fit:cover;object-position:50% 62%;opacity:.8}
+.hero-text{position:absolute;inset:auto 0 0 0;padding:1.5rem max(1rem,calc(50vw - 520px));background:linear-gradient(transparent,#000b)}
+.hero h1{margin:0;font-size:clamp(1.8rem,5vw,3rem);line-height:1.2}
 .hero p{margin:.3rem 0}
-.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:.55rem 1.1rem;border-radius:8px;font-weight:600;margin:.3rem .3rem 0 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:#fff;text-decoration:none;padding:.55rem 1.1rem;border-radius:8px;font-weight:600;margin:.3rem .3rem 0 0}
 .btn.alt{background:#fff;color:var(--ink)}
 section{padding:1.5rem 0;border-bottom:1px solid var(--line)}
-h2{font-size:1.5rem;margin:0 0 .75rem;color:var(--wood)}
-h3{margin:1.2rem 0 .4rem}
+h2{font-size:clamp(1.35rem,1.2rem + .8vw,1.75rem);margin:0 0 .75rem;color:var(--wood);line-height:1.3}
+h3{margin:1.2rem 0 .4rem;line-height:1.35}
 h4{margin:1rem 0 .3rem;color:var(--red)}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0}
 .facts dt{font-weight:700}.facts dd{margin:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.5rem 1rem}
 .card h3{margin:.4rem 0}
 .note{font-size:.9rem;color:#6b5d52}
@@ -682,33 +738,83 @@ h4{margin:1rem 0 .3rem;color:var(--red)}
 .menu-sec li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px dotted var(--line)}
 .menu-sec small{color:#7a6c60;margin-left:.3rem}
 .p{font-weight:700;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:.6rem}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
-.opening{margin:0 0 .6rem;text-align:center}
-.opening img{width:auto;max-width:100%;max-height:70vh;height:auto;border-radius:10px;margin:0 auto;display:block}
-.opening figcaption{text-align:center}
-.masonry{column-width:260px;column-gap:.6rem}
-.masonry figure{break-inside:avoid;margin:0 0 .6rem}
-.masonry img{width:100%;height:auto;border-radius:10px;display:block}
-.masonry figcaption{font-size:.85rem;color:#5d5047;padding:.2rem .2rem 0}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.grid.wide img{aspect-ratio:4/3}
+.grid img.fit{object-fit:contain;background:#efe7da}
+.grid figcaption{font-size:.85rem;color:#5d5047;padding:.25rem .15rem 0}
+a.lb{display:block;cursor:zoom-in;border-radius:10px;overflow:hidden}
+a.lb img{transition:transform .2s}
+a.lb:hover img{transform:scale(1.03)}
 figure{margin:0}
-details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.6rem 1rem;margin:.5rem 0}
-summary{cursor:pointer;font-weight:600}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.2rem 1rem;margin:.5rem 0}
+summary{cursor:pointer;font-weight:600;padding:.5rem 0;min-height:44px}
 .route{padding-left:1.3rem}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
 .chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.2rem .9rem;font-size:.95rem}
-.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:1rem}
 .rec{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .rec img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .rec h3{margin:.6rem .9rem .2rem;font-size:1.05rem}
 .rec p{margin:0 .9rem .9rem;font-size:.92rem;color:#5d5047}
 .promos{margin:0 0 .5rem;padding-left:1.3rem}
 .promos li{font-weight:600}
-iframe{width:100%;height:380px;border:0;border-radius:12px;margin:.5rem 0}
+iframe{width:100%;aspect-ratio:16/9;min-height:280px;max-height:480px;border:0;border-radius:12px;margin:.5rem 0}
 footer{text-align:center;padding:1.5rem 1rem;background:var(--ink);color:#ddd;font-size:.9rem}
-footer a{color:#fff}
-@media (max-width:520px){.facts{grid-template-columns:1fr}.facts dt{margin-top:.5rem}}
+footer a{color:#fff;padding:.4rem .2rem}
+dialog.lbx{border:0;padding:0;margin:0;inset:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;background:transparent;color:#fff}
+dialog.lbx::backdrop{background:#000e}
+.lbx figure{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3.2rem .5rem 1rem}
+.lbx img{max-width:100%;max-height:calc(100dvh - 8rem);object-fit:contain}
+.lbx figcaption{margin-top:.6rem;text-align:center;font-size:.95rem;padding:0 1rem}
+.lbx button{position:fixed;background:#000a;color:#fff;border:1px solid #fff5;font-size:1.8rem;line-height:1;width:48px;height:48px;border-radius:50%;cursor:pointer}
+.lbx-x{top:.7rem;right:.7rem}.lbx-p{left:.5rem;top:50%}.lbx-n{right:.5rem;top:50%}
+@media (max-width:760px){.top{display:grid;grid-template-columns:1fr auto;grid-template-areas:'brand lang' 'nav nav';padding-top:.4rem;padding-bottom:.4rem}.brand{grid-area:brand}.top .lang{grid-area:lang}.top nav{grid-area:nav;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}.top nav a{white-space:nowrap}.hero-text{padding:1rem}}
+@media (max-width:640px){.grid.wide,.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.facts{grid-template-columns:1fr}.facts dt{margin-top:.5rem}.menu-sec li{flex-direction:column;gap:0}}
+@media (min-width:1100px){.grid.wide{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.lb img{transition:none}}
+@media print{.top,iframe,.skip{display:none}body{background:#fff}}
 """
+
+
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#c8372d"/>'
+           '<text x="32" y="45" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#fff" text-anchor="middle">W</text></svg>')
+
+
+def llms_txt():
+    th, en = L["th"], L["en"]
+    out = [f"# {NAME_EN} ({NAME_TH})", "",
+           f"> {en['tagline']}. {en['desc']}", "",
+           "## Key facts / ข้อมูลสำคัญ", "",
+           f"- Address: {en['address']}",
+           f"- ที่อยู่: {th['address']}",
+           f"- Opening hours: {en['hours_val']} / {th['hours_val']}",
+           f"- Phone: {PHONE_DISPLAY} ({PHONE_E164})",
+           f"- Location: {LAT}, {LNG} - {MAPS_SHORT}",
+           f"- Facebook: {FACEBOOK}", "",
+           "## Pages", "",
+           f"- [Thai / ภาษาไทย]({page_url('th')})",
+           f"- [English]({page_url('en')})", "",
+           "## FAQ", ""]
+    for q, a in en["faq"]:
+        out += [f"### {q}", a, ""]
+    out += ["## คำถามที่พบบ่อย", ""]
+    for q, a in th["faq"]:
+        out += [f"### {q}", a, ""]
+    out.append(f"Last updated / อัปเดตล่าสุด: {UPDATED}")
+    return "\n".join(out) + "\n"
+
+
+def make_og():
+    im = Image.open(os.path.join(HERE, "img", "hero.jpg")).convert("RGB")
+    w, h = im.size
+    ch = int(w / 1.905)
+    top = max(0, min(h - ch, int(h * 0.42 - ch / 2)))
+    im.crop((0, top, w, top + ch)).resize((1200, 630)).save(os.path.join(HERE, "img", "og.jpg"), "JPEG", quality=82, optimize=True)
+    h8 = im.copy(); h8.thumbnail((800, 800))
+    h8.save(os.path.join(HERE, "img", "hero-800.jpg"), "JPEG", quality=80, optimize=True)
 
 
 def write(path, text):
@@ -749,6 +855,9 @@ if __name__ == "__main__":
     write("index.html", render("th"))
     write("en/index.html", render("en"))
     write("style.css", CSS)
+    make_og()
+    write("favicon.svg", FAVICON)
+    write("llms.txt", llms_txt())
     write("robots.txt", robots())
     write("sitemap.xml", sitemap())
     write(".nojekyll", "")
