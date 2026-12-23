@@ -82,9 +82,9 @@ _ATMO = [
     ("e11", _D3, "793352239_1108844532087286_3692192002216450215_n.jpeg", "กลุ่มรถมอเตอร์ไซค์แวะที่หน้าร้านวาโนะ", "A group of motorcyclists stopping at the front of WANO"),
 ]
 PHOTOS += [(o, f, name, 1600, th, en) for o, f, name, th, en in _ATMO]
-PHOTOS.append(("hero", _D2, "20261114_174639.jpg", 1800,
-               "ร้านวาโนะ คาเฟ่ยามฟ้าสีน้ำเงิน ไฟในร้านสว่างอบอุ่นเหนือสนามหญ้า",
-               "WANO Cafe at blue hour with warm lights glowing over the lawn"))
+PHOTOS.append(("hero", _D4, "cover.jpg", 1080,
+               "ภาพปกวาโนะ คาเฟ่: ช่วงกลางวัน 07.00–17.00 น. กาแฟ มัทฉะ เค้ก และเบเกอรี ช่วงกลางคืน 17.00–24.00 น. นมสดแท้ ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย คุณเป็นสายไหน?",
+               "WANO Cafe cover: daytime 07:00–17:00 with coffee, matcha, cake and bakery; night 17:00–24:00 with fresh milk, toast, steamed bread and many drinks. Which one are you?"))
 FIT = {"n04", "e03", "e10"}  # posters / banners: show whole image in the equal-size tile
 # (id, TH title, EN title, [photo names])
 ATMO_GROUPS = [
@@ -420,7 +420,7 @@ def page_url(lang):
 def jsonld(lang):
     t = L[lang]
     base = page_url("th")
-    imgs = [f"{SITE_URL}/img/{n}.jpg" for n in ("hero", "d02", "d05", "n01", "n07", "e01", "latte", "drinks", "bingsu", "desserts", "matcha")]
+    imgs = [f"{SITE_URL}/img/{n}.jpg" for n in ("n01", "d02", "d05", "n07", "e01", "latte", "drinks", "bingsu", "desserts", "matcha")]
     biz = {
         "@type": "CafeOrCoffeeShop",
         "@id": base + "#business",
@@ -579,7 +579,7 @@ def render(lang):
 <meta property="og:image" content="{SITE_URL}/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{esc(hero_alt)}">
+<meta property="og:image:alt" content="{esc(photo('n01')[4 if lang == 'th' else 5])}">
 <meta property="og:locale" content="{t['locale']}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2b2522">
@@ -610,12 +610,13 @@ def render(lang):
 </header>
 <main id="main">
 <section class="hero">
-  <img src="{root}img/hero.jpg" srcset="{root}img/hero-800.jpg 800w, {root}img/hero.jpg 1800w" sizes="100vw" width="1800" height="1350" alt="{esc(hero_alt)}" fetchpriority="high">
   <div class="hero-text">
     <h1>{esc(t['name'])}</h1>
     <p>{esc(t['tagline'])}</p>
+    <p class="hero-hours">{esc(t['hours_val'])}</p>
     <p class="cta"><a class="btn" href="{DIRECTIONS}">{esc(t['btn_dir'])}</a> <a class="btn alt" href="tel:{PHONE_E164}">{esc(t['btn_call'])}</a></p>
   </div>
+  <img src="{root}img/hero.jpg" srcset="{root}img/hero-640.jpg 640w, {root}img/hero.jpg 1080w" sizes="(min-width:800px) 400px, 92vw" width="1080" height="1350" alt="{esc(hero_alt)}" fetchpriority="high">
 </section>
 
 <section id="info">
@@ -728,11 +729,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1a
 .top nav a{padding:.55rem .6rem;min-height:44px;display:inline-flex;align-items:center}
 .top .lang{border:1px solid #fff8;border-radius:999px;padding:.35rem .9rem;min-height:40px}
 main{max-width:1040px;margin:0 auto;padding:0 max(1rem,env(safe-area-inset-right)) 2rem max(1rem,env(safe-area-inset-left))}
-.hero{position:relative;margin:0 calc(50% - 50vw);color:#fff;background:#000}
-.hero img{display:block;width:100%;height:clamp(280px,60vh,560px);object-fit:cover;object-position:50% 62%;opacity:.8}
-.hero-text{position:absolute;inset:auto 0 0 0;padding:1.5rem max(1rem,calc(50vw - 520px));background:linear-gradient(transparent,#000b)}
-.hero h1{margin:0;font-size:clamp(1.8rem,5vw,3rem);line-height:1.2}
-.hero p{margin:.3rem 0}
+.hero{margin:0 calc(50% - 50vw);padding:1.5rem max(1rem,calc(50vw - 520px));background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr minmax(0,400px);gap:1.5rem 2.5rem;align-items:center}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:14px;box-shadow:0 8px 30px #0008}
+.hero h1{margin:0;font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.15}
+.hero p{margin:.4rem 0}
+.hero-hours{font-size:1.1rem;opacity:.9}
 .btn{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:#fff;text-decoration:none;padding:.55rem 1.1rem;border-radius:8px;font-weight:600;margin:.3rem .3rem 0 0}
 .btn.alt{background:#fff;color:var(--ink)}
 section{padding:1.5rem 0;border-bottom:1px solid var(--line)}
@@ -782,7 +783,7 @@ dialog.lbx::backdrop{background:#000e}
 .lbx figcaption{margin-top:.6rem;text-align:center;font-size:.95rem;padding:0 1rem}
 .lbx button{position:fixed;background:#000a;color:#fff;border:1px solid #fff5;font-size:1.8rem;line-height:1;width:48px;height:48px;border-radius:50%;cursor:pointer}
 .lbx-x{top:.7rem;right:.7rem}.lbx-p{left:.5rem;top:50%}.lbx-n{right:.5rem;top:50%}
-@media (max-width:760px){.top{display:grid;grid-template-columns:1fr auto;grid-template-areas:'brand lang' 'nav nav';padding-top:.4rem;padding-bottom:.4rem}.brand{grid-area:brand}.top .lang{grid-area:lang}.top nav{grid-area:nav;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}.top nav a{white-space:nowrap}.hero-text{padding:1rem}}
+@media (max-width:760px){.top{display:grid;grid-template-columns:1fr auto;grid-template-areas:'brand lang' 'nav nav';padding-top:.4rem;padding-bottom:.4rem}.brand{grid-area:brand}.top .lang{grid-area:lang}.top nav{grid-area:nav;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}.top nav a{white-space:nowrap}.hero{grid-template-columns:1fr;padding-top:1.2rem}.hero img{max-width:440px;margin:0 auto}}
 @media (max-width:640px){.grid.wide,.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.facts{grid-template-columns:1fr}.facts dt{margin-top:.5rem}.menu-sec li{flex-direction:column;gap:0}}
 @media (min-width:1100px){.grid.wide{grid-template-columns:repeat(4,1fr)}}
@@ -820,13 +821,14 @@ def llms_txt():
 
 
 def make_og():
-    im = Image.open(os.path.join(HERE, "img", "hero.jpg")).convert("RGB")
+    im = Image.open(os.path.join(HERE, "img", "n01.jpg")).convert("RGB")  # blue-hour exterior photo for social previews
     w, h = im.size
     ch = int(w / 1.905)
     top = max(0, min(h - ch, int(h * 0.42 - ch / 2)))
     im.crop((0, top, w, top + ch)).resize((1200, 630)).save(os.path.join(HERE, "img", "og.jpg"), "JPEG", quality=82, optimize=True)
-    h8 = im.copy(); h8.thumbnail((800, 800))
-    h8.save(os.path.join(HERE, "img", "hero-800.jpg"), "JPEG", quality=80, optimize=True)
+    c = Image.open(os.path.join(HERE, "img", "hero.jpg")).convert("RGB")
+    c.thumbnail((640, 800))
+    c.save(os.path.join(HERE, "img", "hero-640.jpg"), "JPEG", quality=80, optimize=True)
 
 
 def write(path, text):
