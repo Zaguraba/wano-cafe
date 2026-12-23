@@ -71,7 +71,7 @@ Items may change with the season and ingredients. For prices, ask at the shop or
 - **Matcha**: Pure Matcha, Matcha Latte, Strawberry Matcha Latte, Coconut Matcha, Matcha Nutella
 - **Non-coffee**: Thai Tea, Green Tea, Nutella Thai Tea, Milky Milk, Cocoa, Mint Cocoa, Strawberry Cocoa
 - **Tea**: Earl Grey Tea, Jasmine Green Tea, Lemon Green Tea, Lemon Thai Tea, Peach Tea, Peach & Passion Fruit Tea, Wild Berry Tea
-- **Soda**: Honey Lemon Soda, Peach Lemon Soda, Strawberry Lemon Soda
+- **Soda**: Soda Pop, Honey Lemon Soda, Peach Lemon Soda, Strawberry Lemon Soda
 - **Biscoff series**: Thai Tea Biscoff, Green Tea Biscoff, Cocoa Biscoff, Coffee Biscoff
 - **Bakery & sweets**: French Butter Croissant, French Almond Croissant, Ham Cheese Croissant, Dark Chocolate Muffin, Blueberry Chiffon Cake, Shine Muscat Grape Cake, Sandwich, Chicken Curry Pie
 
@@ -253,7 +253,7 @@ Call 083 085 0563 or send a message on our Facebook page, WANO Cafe วาโน
 - **มัทฉะ**: มัทฉะเพียว, มัทฉะลาเต้, มัทฉะสตรอว์เบอร์รี, มัทฉะมะพร้าว, มัทฉะนูเทลล่า
 - **นอนคอฟฟี่**: ชาไทย, ชาเขียว, ชาไทยนูเทลล่า, นมสด, โกโก้, โกโก้มินท์, โกโก้สตรอว์เบอร์รี
 - **ชา**: ชาเอิร์ลเกรย์, ชาเขียวจัสมิน (มะลิ), ชาเขียวเลมอน, ชาไทยเลมอน, ชาพีช, ชาพีช & เสาวรส, ชาไวลด์ เบอร์รี
-- **โซดา**: น้ำผึ้งเลมอนโซดา, พีชเลมอนโซดา, สตรอว์เบอร์รีเลมอนโซดา
+- **โซดา**: โซดาป๊อป, น้ำผึ้งเลมอนโซดา, พีชเลมอนโซดา, สตรอว์เบอร์รีเลมอนโซดา
 - **ซีรีส์บิสคอฟฟ์**: ชาไทยบิสคอฟฟ์, ชาเขียวบิสคอฟฟ์, โกโก้บิสคอฟฟ์, กาแฟบิสคอฟฟ์
 - **เบเกอรีและขนม**: ครัวซองต์เนยฝรั่งเศส, ครัวซองต์อัลมอนด์, ครัวซองต์แฮมชีส, มัฟฟินดาร์กช็อกโกแลต, เค้กชิฟฟอนบลูเบอร์รี, เค้กองุ่นไชน์มัสแคท, แซนด์วิช, พายกะหรี่ไก่
 

@@ -27,7 +27,7 @@ DAY = [
         ("ชาไวลด์ เบอร์รี", "Wild Berry Tea"),
     ]),
     ("soda", "โซดา", "Soda", [
-        ("น้ำผึ้งเลมอนโซดา", "Honey Lemon Soda"), ("พีชเลมอนโซดา", "Peach Lemon Soda"),
+        ("โซดาป๊อป", "Soda Pop"), ("น้ำผึ้งเลมอนโซดา", "Honey Lemon Soda"), ("พีชเลมอนโซดา", "Peach Lemon Soda"),
         ("สตรอว์เบอร์รีเลมอนโซดา", "Strawberry Lemon Soda"),
     ]),
     ("biscoff", "ซีรีส์บิสคอฟฟ์", "Biscoff series", [
