@@ -17,6 +17,8 @@ CUSTOM_SOURCES = {
     "thai-tea": (r"E:\รูปร้าน-เพิ่ม\menu-thai-tea.png", None),
     "matcha-latte": (r"E:\รูปร้าน-เพิ่ม\menu-matcha-latte.jpg", (540, 680, 1500, 1640)),  # cup on the bamboo tray
     "americano": (r"E:\รูปร้าน-เพิ่ม\menu-americano.jpg", (235, 380, 935, 1080)),  # cup held up in the shop doorway
+    # Odoo template 585 is a price poster: keep only the cup, centred on a square of the poster's pale background
+    "momo-x-cha": (r"E:\รูปสินค้า-odoo\585.png", (205, 52, 425, 372), "#efece2"),
     "soda-pop": (r"E:\รูปร้าน-เพิ่ม\menu-soda-pop.jpg", (170, 410, 890, 1130)),  # cup only, no poster text
 }
 
@@ -37,6 +39,7 @@ MENU_IMAGE_IDS = {
     ('matcha', 'มัทฉะลาเต้'): 'matcha-latte',  # owner's photo (Odoo template 240 replaced)
     ('matcha', 'มัทฉะสตรอว์เบอร์รี'): 521,  # Strawberry Matcha Latte มัทฉะสตรอว์เบอร์รี
     ('matcha', 'มัทฉะมะพร้าว'): 544,  # Coconut Matcha มัทฉะมะพร้าว
+    ('matcha', 'โมโม่ x ชา'): 'momo-x-cha',  # Odoo template 585 (MOMOxCha), cropped to the cup
     ('matcha', 'มัทฉะนูเทลล่า'): 'matcha-nutella',  # owner's photo (Odoo template 579 had a price poster)
     ('non-coffee', 'ชาไทย'): 'thai-tea',  # cup 4 of the poster
     ('non-coffee', 'ชาเขียว'): 'green-tea',  # cup 2 of the poster

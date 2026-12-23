@@ -13,7 +13,7 @@ DAY = [
     ("matcha", "มัทฉะ", "Matcha", [
         ("มัทฉะเพียว", "Pure Matcha"), ("มัทฉะลาเต้", "Matcha Latte"),
         ("มัทฉะสตรอว์เบอร์รี", "Strawberry Matcha Latte"), ("มัทฉะมะพร้าว", "Coconut Matcha"),
-        ("มัทฉะนูเทลล่า", "Matcha Nutella"),
+        ("มัทฉะนูเทลล่า", "Matcha Nutella"), ("โมโม่ x ชา", "MOMOxCha"),
     ]),
     ("non-coffee", "นอนคอฟฟี่", "Non-coffee", [
         ("ชาไทย", "Thai Tea"), ("ชาเขียว", "Green Tea"), ("ชาไทยนูเทลล่า", "Nutella Thai Tea"),
