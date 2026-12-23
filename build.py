@@ -79,7 +79,7 @@ _ATMO = [
     ("e08", _D3, "วงสวัสดีมาวาโนะ.jpeg", "วงสวัสดีมาวาโนะ ถ่ายรูปกับทีมงาน", "The band Sawasdee visits WANO and poses with the team"),
     ("e09", _D3, "สนับสนุนกีฬาสีอำนาจเจริญ.jpeg", "วาโนะสนับสนุนกีฬาสีอำนาจเจริญ", "WANO supports the Amnat Charoen sports day"),
     ("e10", _D3, "ตามรูป.png", "งาน BMW & MINI Meet & Test Drive ที่ WANO Cafe 16–17 ตุลาคม 2569", "BMW & MINI Meet & Test Drive at WANO Cafe, 16–17 October 2026"),
-    ("e11", _D3, "793352239_1108844532087286_3692192002216450215_n.jpeg", "กลุ่มรถมอเตอร์ไซค์แวะที่หน้าร้านวาโนะ", "A group of motorcyclists stopping at the front of WANO"),
+    ("e11", _D3, "793352239_1108844532087286_3692192002216450215_n.jpeg", "เหล่าไบเกอร์แวะพักที่ WANO", "Bikers stopping for a break at WANO"),
 ]
 PHOTOS += [(o, f, name, 1600, th, en) for o, f, name, th, en in _ATMO]
 PHOTOS.append(("hero", _D4, "cover-wide.jpg", 1800,
