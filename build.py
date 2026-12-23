@@ -1,0 +1,533 @@
+"""Builds the WANO Cafe static site (Thai at /, English at /en/).
+
+Run:  python build.py
+All content lives in this file so Thai and English pages never drift apart.
+Change SITE_URL when the site gets its own domain, then rebuild.
+"""
+import html
+import json
+import os
+
+from PIL import Image
+
+SITE_URL = "https://zaguraba.github.io/wano-cafe"  # no trailing slash
+UPDATED = "2026-12-23"
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PHOTO_SRC_A = r"E:\wanocorp\รูปร้าน-facebook"
+PHOTO_SRC_B = os.path.join(PHOTO_SRC_A, "เมนู")
+
+# ---- facts (sources: shop's Facebook page + Google Maps listing) -------------
+NAME_TH = "WANO Cafe วาโนะ คาเฟ่"
+NAME_EN = "WANO Cafe"
+PHONE_DISPLAY = "083 085 0563"
+PHONE_E164 = "+66830850563"
+LAT, LNG = 15.8601647, 104.6423797
+MAPS_SHORT = "https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6"
+FACEBOOK = "https://www.facebook.com/wano.corp/"
+DIRECTIONS = f"https://www.google.com/maps/dir/?api=1&destination={LAT},{LNG}"
+MAP_EMBED = f"https://www.google.com/maps?q={LAT},{LNG}&z=17&output=embed"
+
+# ---- photos -------------------------------------------------------------------
+# (output name, source folder, file prefix, max px, alt TH, alt EN)
+PHOTOS = [
+    ("hero", PHOTO_SRC_A, "01", 1600, "บรรยากาศด้านนอกร้านวาโนะ คาเฟ่ สนามหญ้าและโต๊ะนั่งริมสวน", "Outdoor garden seating at WANO Cafe"),
+    ("latte", PHOTO_SRC_A, "14", 1000, "ลาเต้ร้อนในถ้วยสีแดง", "Hot latte in a red cup"),
+    ("drinks", PHOTO_SRC_A, "15", 1000, "เครื่องดื่มเย็นสามแก้วท็อปด้วยวิปครีมและบิสคอฟฟ์", "Three iced drinks topped with whipped cream and Biscoff"),
+    ("bingsu", os.path.join(PHOTO_SRC_B), "A03", 1000, "บิงซูสตรอว์เบอร์รี่", "Strawberry bingsu"),
+    ("desserts", os.path.join(PHOTO_SRC_B), "C07", 1000, "ชุดเค้กและขนมบนถาดไม้", "Tray of cakes and desserts"),
+    ("matcha", os.path.join(PHOTO_SRC_B), "D06", 1000, "มัทฉะลาเต้เย็น", "Iced matcha latte"),
+    ("toast", os.path.join(PHOTO_SRC_B), "B01", 1000, "ปังปิ้งสตรอว์เบอร์รี่วิปครีม", "Toasted bread with strawberries and whipped cream"),
+    ("cake", os.path.join(PHOTO_SRC_B), "C01", 1000, "เค้กสตรอว์เบอร์รี่โบว์ชมพู", "Strawberry cake with a pink bow"),
+]
+GALLERY = ["latte", "drinks", "bingsu", "desserts", "matcha", "toast", "cake"]
+
+# ---- menu (menu items from the shop POS) ----------------------------------
+# section: (id, TH title, EN title, [(TH name, EN name), ...])
+DAY = [
+    ("coffee", "กาแฟ", "Coffee", [
+        ("เอสเพรสโซ", "Espresso"), ("อเมริกาโน", "Americano"), ("ลาเต้", "Latte"),
+        ("คาปูชิโน", "Cappuccino"), ("ลาเต้มะลิ", "Jasmine Latte"), ("มอคค่า", "Mocha"),
+        ("กาแฟน้ำผึ้ง", "Black Honey"), ("กาแฟเลม่อนน้ำผึ้ง", "Black Honey Lemon"),
+        ("คาราเมลแมคคิอาโต", "Caramel Macchiato"), ("โคลด์บริว", "Cold Brew"),
+        ("โคลด์บริวผลไม้", "Cold Brew Fruit"), ("อเมริกาโนผลไม้", "Fruit Americano"),
+    ]),
+    ("matcha", "มัทฉะ", "Matcha", [
+        ("มัทฉะเพียว", "Pure Matcha"), ("มัทฉะลาเต้", "Matcha Latte"),
+        ("มัทฉะสตรอว์เบอร์รี", "Strawberry Matcha Latte"), ("มัทฉะมะพร้าว", "Coconut Matcha"),
+        ("มัทฉะนูเทลล่า", "Matcha Nutella"),
+    ]),
+    ("non-coffee", "นอนคอฟฟี่", "Non-coffee", [
+        ("ชาไทย", "Thai Tea"), ("ชาเขียว", "Green Tea"), ("ชาไทยนูเทลล่า", "Nutella Thai Tea"),
+        ("นมสด", "Milky Milk"), ("โกโก้", "Cocoa"), ("โกโก้มินท์", "Mint Cocoa"),
+        ("โกโก้สตรอว์เบอร์รี", "Strawberry Cocoa"),
+    ]),
+    ("tea", "ชา", "Tea", [
+        ("ชาเอิร์ลเกรย์", "Earl Grey Tea"), ("ชาเขียวจัสมิน (มะลิ)", "Jasmine Green Tea"),
+        ("ชาเขียวเลมอน", "Lemon Green Tea"), ("ชาไทยเลมอน", "Lemon Thai Tea"),
+        ("ชาพีช", "Peach Tea"), ("ชาพีช & เสาวรส", "Peach & Passion Fruit Tea"),
+        ("ชาไวลด์ เบอร์รี", "Wild Berry Tea"),
+    ]),
+    ("soda", "โซดา", "Soda", [
+        ("น้ำผึ้งเลมอนโซดา", "Honey Lemon Soda"), ("พีชเลมอนโซดา", "Peach Lemon Soda"),
+        ("สตรอว์เบอร์รีเลมอนโซดา", "Strawberry Lemon Soda"),
+    ]),
+    ("biscoff", "ซีรีส์บิสคอฟฟ์", "Biscoff series", [
+        ("ชาไทยบิสคอฟฟ์", "Thai Tea Biscoff"), ("ชาเขียวบิสคอฟฟ์", "Green Tea Biscoff"),
+        ("โกโก้บิสคอฟฟ์", "Cocoa Biscoff"), ("กาแฟบิสคอฟฟ์", "Coffee Biscoff"),
+    ]),
+    ("bakery", "เบเกอรีและขนม", "Bakery & sweets", [
+        ("ครัวซองต์เนยฝรั่งเศส", "French Butter Croissant"), ("ครัวซองต์อัลมอนด์", "French Almond Croissant"),
+        ("ครัวซองต์แฮมชีส", "Ham Cheese Croissant"), ("มัฟฟินดาร์กช็อกโกแลต", "Dark Chocolate Muffin"),
+        ("เค้กชิฟฟอนบลูเบอร์รี", "Blueberry Chiffon Cake"), ("เค้กองุ่นไชน์มัสแคท", "Shine Muscat Grape Cake"),
+        ("แซนด์วิช", "Sandwich"), ("พายกะหรี่ไก่", "Chicken Curry Pie"),
+    ]),
+]
+NIGHT = [
+    ("milk", "นมสด", "Fresh milk", [
+        ("นมสด", "Fresh Milk"), ("ชาไทยนมสด", "Thai Tea with Fresh Milk"),
+        ("ชาเขียวนมสด", "Green Tea with Fresh Milk"), ("โกโก้นมสด", "Cocoa with Fresh Milk"),
+        ("นมสดชมพู", "Pink Fresh Milk"), ("น้ำผึ้งนมสด", "Honey Fresh Milk"),
+    ]),
+    ("pang-ping", "ปังปิ้งรอยัล", "Royal toasted bread", [
+        ("เนยนมน้ำตาล", "Butter, milk & sugar"), ("คลุกฝุ่น", "Khluk Fun (dusted)"),
+        ("นูเทลล่า", "Nutella"), ("สังขยาไข่", "Egg custard (sangkhaya)"),
+        ("สังขยาใบเตย", "Pandan custard (sangkhaya)"), ("แยมสตรอว์เบอร์รี่", "Strawberry jam"),
+        ("นูเทลล่า + กล้วย", "Nutella + banana"), ("นูเทลล่า + สตรอว์เบอร์รี่", "Nutella + strawberry"),
+        ("วิป + กล้วย", "Whipped cream + banana"), ("วิป + มาร์ชแมลโลว์", "Whipped cream + marshmallow"),
+        ("วิป + สตรอว์เบอร์รี่", "Whipped cream + strawberry"), ("วิป + โอริโอ้", "Whipped cream + Oreo"),
+    ]),
+    ("pang-nueng", "ปังนึ่งรอยัล", "Royal steamed bread", [
+        ("นมข้นสูตรวาโนะ", "WANO-recipe condensed milk"), ("สังขยาไข่", "Egg custard (sangkhaya)"),
+        ("สังขยาใบเตย", "Pandan custard (sangkhaya)"),
+    ]),
+    ("pang-yen", "ปังเย็นรอยัล", "Royal chilled bread", [
+        ("คลุกฝุ่น", "Khluk Fun (dusted)"), ("นมสด", "Fresh milk"), ("สตรอว์เบอร์รี่", "Strawberry"),
+    ]),
+]
+
+ALL_ITEMS = [it for grp in (DAY, NIGHT) for s in grp for it in s[3]]  # the site shows no prices
+
+# ---- page copy ----------------------------------------------------------------
+L = {
+    "th": {
+        "lang": "th", "locale": "th_TH", "name": NAME_TH,
+        "title": "WANO Cafe วาโนะ คาเฟ่ | คาเฟ่ กาแฟ มัทฉะ ปังปิ้ง นมสด อำนาจเจริญ เปิดทุกวัน 07.00–24.00",
+        "desc": "WANO Cafe วาโนะ คาเฟ่ คาเฟ่สไตล์ญี่ปุ่นในอำเภอเมืองอำนาจเจริญ ข้างโมโม่ ซุปเปอร์สโตร์ ถนนบายพาส เปิดทุกวัน 07.00–24.00 น. กาแฟ มัทฉะ เค้ก เบเกอรี นมสด ปังปิ้ง ปังนึ่ง มีที่จอดรถ โทร " + PHONE_DISPLAY,
+        "tagline": "คาเฟ่สไตล์ญี่ปุ่น อำเภอเมืองอำนาจเจริญ",
+        "address": "บริเวณด้านใน โมโม่ ยา&ซุปเปอร์สโตร์ (บายพาส) ข้างโมโม่ ซุปเปอร์สโตร์&ยา บายพาส ต.บุ่ง อ.เมืองอำนาจเจริญ จ.อำนาจเจริญ 37000",
+        "h_info": "ข้อมูลร้าน", "l_address": "ที่อยู่", "l_hours": "เวลาเปิด", "l_phone": "โทร", "l_parking": "ที่จอดรถ",
+        "hours_val": "เปิดทุกวัน 07.00–24.00 น.", "parking_val": "มีที่จอดรถจำนวนมาก จอดฟรี",
+        "btn_dir": "นำทางด้วย Google Maps", "btn_call": "โทร " + PHONE_DISPLAY,
+        "h_about": "เกี่ยวกับร้าน",
+        "about": [
+            "วาโนะ คาเฟ่ เป็นคาเฟ่สไตล์ญี่ปุ่นในอำเภอเมืองอำนาจเจริญ ตั้งอยู่ข้างโมโม่ ซุปเปอร์สโตร์ ถนนบายพาส เปิดทุกวัน 07.00–24.00 น. นั่งทานที่ร้านหรือสั่งกลับบ้านได้",
+            "ช่วงกลางวัน (07.00–17.00 น.) เสิร์ฟกาแฟเมล็ดนำเข้าเบลนด์สูตรของร้าน มัทฉะเกรดพิธีการ เค้ก และเบเกอรี ช่วงกลางคืน (17.00–24.00 น.) เสิร์ฟนมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย",
+        ],
+        "h_hours": "เวลาเปิด-ปิด",
+        "day_t": "☀️ กลางวัน 07.00–17.00 น.", "day_d": "กาแฟ มัทฉะ เค้ก และเบเกอรี",
+        "night_t": "🌙 กลางคืน 17.00–24.00 น.", "night_d": "นมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย",
+        "h_menu": "เมนู", "menu_note": "รายการอาจเปลี่ยนแปลงตามฤดูกาลและวัตถุดิบ สอบถามราคาได้ที่ร้านหรือโทร " + PHONE_DISPLAY,
+        "menu_day": "เมนูช่วงกลางวัน 07.00–17.00 น.", "menu_night": "เมนูช่วงกลางคืน 17.00–24.00 น.",
+        "h_gallery": "ภาพจากร้าน", "h_faq": "คำถามที่พบบ่อย", "h_map": "แผนที่และการเดินทาง",
+        "map_title": "แผนที่ร้านวาโนะ คาเฟ่", "other_lang": "English", "other_href": "en/",
+        "route_h": "เดินทางจากหอนาฬิกากลางเมือง (2.4 กม.)",
+        "route_steps": [
+            "จากสี่แยกหอนาฬิกา ไปตามถนนอรุณประเสริฐ ทางไปปทุมราชวงศา ตรงไป 1.2 กม.",
+            "ถึงสี่แยกบายพาส เลี้ยวขวา ตรงไปอีก 1.1 กม.",
+            "ร้านอยู่ซ้ายมือ ข้างโมโม่ ซุปเปอร์สโตร์ เปิดทุกวัน 07.00–24.00 น.",
+        ],        "follow": "ติดตามเรา", "menu_label": "เมนู", "nav_label": "เมนูนำทาง",
+        "faq": [
+            ("ร้านอยู่ตรงไหน",
+             "ร้านอยู่ข้างโมโม่ ซุปเปอร์สโตร์&ยา ถนนบายพาส ในบริเวณด้านในของโมโม่ ต.บุ่ง อ.เมืองอำนาจเจริญ จ.อำนาจเจริญ 37000 ห่างจากหอนาฬิกากลางเมือง 2.4 กม. จากสี่แยกหอนาฬิกาไปตามถนนอรุณประเสริฐ 1.2 กม. เลี้ยวขวาที่สี่แยกบายพาส ตรงไปอีก 1.1 กม. ร้านอยู่ซ้ายมือ หรือกดปุ่ม \"นำทางด้วย Google Maps\" ด้านบน"),
+            ("มีที่จอดรถไหม",
+             "มีครับ/ค่ะ ที่จอดรถมีจำนวนมากและจอดฟรี ทั้งในลานจอดและริมถนน"),
+            ("ร้านเปิดกี่โมง",
+             "เปิดทุกวัน ตั้งแต่ 07.00 ถึง 24.00 น."),
+            ("ช่วงกลางวันกับกลางคืนมีเมนูต่างกันอย่างไร",
+             "ช่วงกลางวัน 07.00–17.00 น. เป็นกาแฟ มัทฉะ เค้ก และเบเกอรี ช่วงกลางคืน 17.00–24.00 น. เป็นนมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย"),
+            ("ที่ร้านมีมัทฉะไหม",
+             "มี ใช้มัทฉะเกรดพิธีการ มีทั้งมัทฉะเพียว มัทฉะลาเต้ มัทฉะสตรอว์เบอร์รี มัทฉะมะพร้าว และมัทฉะนูเทลล่า"),
+            ("นั่งทานที่ร้านหรือสั่งกลับบ้านได้ไหม",
+             "ได้ทั้งสองแบบ ทานที่ร้านหรือสั่งกลับบ้าน"),
+            ("พาเด็กมาได้ไหม",
+             "ได้ ร้านเหมาะสำหรับเด็ก และมีห้องน้ำให้บริการ"),
+            ("ติดต่อร้านได้อย่างไร",
+             "โทร " + PHONE_DISPLAY + " หรือส่งข้อความผ่านเพจ Facebook WANO Cafe วาโนะ คาเฟ่"),
+        ],
+        "footer": "© 2026 WANO Cafe วาโนะ คาเฟ่ · บริษัท วาโนะ จำกัด",
+        "img_alt_idx": 4,
+    },
+    "en": {
+        "lang": "en", "locale": "en_US", "name": NAME_EN,
+        "title": "WANO Cafe | Japanese-style café in Amnat Charoen – coffee, matcha, toast & fresh milk | Open daily 7:00–24:00",
+        "desc": "WANO Cafe is a Japanese-style café in Mueang Amnat Charoen, Thailand, beside Momo Superstore on the bypass road. Open daily 07:00–24:00. Coffee, ceremonial-grade matcha, cakes and bakery by day; fresh milk, toasted and steamed bread by night. Free parking. Tel " + PHONE_DISPLAY,
+        "tagline": "Japanese-style café in Mueang Amnat Charoen, Thailand",
+        "address": "Inside the Momo Yaa & Superstore (Bypass) area, beside Momo Superstore & Yaa Bypass, Tambon Bung, Mueang Amnat Charoen, Amnat Charoen 37000, Thailand",
+        "h_info": "Shop info", "l_address": "Address", "l_hours": "Hours", "l_phone": "Phone", "l_parking": "Parking",
+        "hours_val": "Open daily 07:00–24:00", "parking_val": "Plenty of free parking",
+        "btn_dir": "Get directions on Google Maps", "btn_call": "Call " + PHONE_DISPLAY,
+        "h_about": "About us",
+        "about": [
+            "WANO Cafe is a Japanese-style café in Mueang Amnat Charoen, Thailand, beside Momo Superstore on the bypass road. Open every day from 07:00 to 24:00, with dine-in and takeaway.",
+            "By day (07:00–17:00) we serve imported coffee in the shop's own blend, ceremonial-grade matcha, cakes and bakery. By night (17:00–24:00) we serve fresh milk drinks, Royal toasted and steamed bread, and a wide range of beverages.",
+        ],
+        "h_hours": "Opening hours",
+        "day_t": "☀️ Daytime 07:00–17:00", "day_d": "Coffee, matcha, cakes and bakery",
+        "night_t": "🌙 Night 17:00–24:00", "night_d": "Fresh milk, toasted and steamed bread, and a wide range of drinks",
+        "h_menu": "Menu", "menu_note": "Items may change with the season and ingredients. For prices, ask at the shop or call " + PHONE_DISPLAY + ".",
+        "menu_day": "Daytime menu 07:00–17:00", "menu_night": "Night menu 17:00–24:00",
+        "h_gallery": "Photos", "h_faq": "Frequently asked questions", "h_map": "Map & directions",
+        "map_title": "Map of WANO Cafe", "other_lang": "ภาษาไทย", "other_href": "../",
+        "route_h": "Directions from the central clock tower (2.4 km)",
+        "route_steps": [
+            "From the clock tower intersection, follow Arunprasert Road toward Pathum Ratchawongsa, straight ahead for 1.2 km.",
+            "At the bypass junction, turn right and continue 1.1 km.",
+            "The shop is on the left, beside Momo Superstore. Open daily 07:00–24:00.",
+        ],        "follow": "Follow us", "menu_label": "Menu", "nav_label": "Navigation",
+        "faq": [
+            ("Where is WANO Cafe?",
+             "WANO Cafe is beside Momo Superstore & Yaa on the bypass road, inside the Momo area, Tambon Bung, Mueang Amnat Charoen, Amnat Charoen 37000, Thailand. It is 2.4 km from the central clock tower: follow Arunprasert Road for 1.2 km, turn right at the bypass junction and continue 1.1 km; the shop is on the left. Or use the \"Get directions on Google Maps\" button above."),
+            ("Is there parking?",
+             "Yes. There is plenty of free parking, both in the parking area and along the road."),
+            ("What are your opening hours?",
+             "We are open every day from 07:00 to 24:00."),
+            ("What is the difference between the day and night menu?",
+             "From 07:00 to 17:00 we serve coffee, matcha, cakes and bakery. From 17:00 to 24:00 we serve fresh milk drinks, Royal toasted bread, steamed bread and a wide range of beverages."),
+            ("Do you serve matcha?",
+             "Yes, we use ceremonial-grade matcha: Pure Matcha, Matcha Latte, Strawberry Matcha Latte, Coconut Matcha and Matcha Nutella."),
+            ("Can I dine in or order takeaway?",
+             "Both are available."),
+            ("Is the café suitable for children?",
+             "Yes, it is child-friendly and restrooms are available."),
+            ("How can I contact the shop?",
+             "Call " + PHONE_DISPLAY + " or send a message on our Facebook page, WANO Cafe วาโนะ คาเฟ่."),
+        ],
+        "footer": "© 2026 WANO Cafe · Wano Co., Ltd.",
+    },
+}
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def prepare_images():
+    out_dir = os.path.join(HERE, "img")
+    os.makedirs(out_dir, exist_ok=True)
+    import glob
+    for out, folder, prefix, maxpx, _, _ in PHOTOS:
+        matches = glob.glob(os.path.join(folder, prefix + "*"))
+        matches = [m for m in matches if os.path.isfile(m)]
+        if not matches:
+            if os.path.exists(os.path.join(out_dir, out + ".jpg")):
+                continue  # source gone (e.g. temp folder cleaned), keep the image already in img/
+            raise SystemExit(f"missing source photo {prefix} in {folder}")
+        im = Image.open(matches[0]).convert("RGB")
+        im.thumbnail((maxpx, maxpx))
+        im.save(os.path.join(out_dir, out + ".jpg"), "JPEG", quality=82, optimize=True)  # no EXIF kept
+
+
+def photo(name):
+    return next(p for p in PHOTOS if p[0] == name)
+
+
+def menu_jsonld(lang):
+    def section(s):
+        return {
+            "@type": "MenuSection",
+            "name": s[1] if lang == "th" else s[2],
+            "hasMenuItem": [
+                {"@type": "MenuItem", "name": it[0] if lang == "th" else it[1]}
+                for it in s[3]
+            ],
+        }
+    label_day = L[lang]["menu_day"]
+    label_night = L[lang]["menu_night"]
+    return {
+        "@type": "Menu", "name": L[lang]["h_menu"], "inLanguage": lang,
+        "hasMenuSection": [
+            {"@type": "MenuSection", "name": label_day, "hasMenuSection": [section(s) for s in DAY]},
+            {"@type": "MenuSection", "name": label_night, "hasMenuSection": [section(s) for s in NIGHT]},
+        ],
+    }
+
+
+def page_url(lang):
+    return SITE_URL + "/" if lang == "th" else SITE_URL + "/en/"
+
+
+def jsonld(lang):
+    t = L[lang]
+    base = page_url("th")
+    imgs = [f"{SITE_URL}/img/{n}.jpg" for n in ("hero", "latte", "drinks", "bingsu", "desserts", "matcha")]
+    biz = {
+        "@type": "CafeOrCoffeeShop",
+        "@id": base + "#business",
+        "name": t["name"],
+        "alternateName": ["WANO Cafe", "วาโนะ คาเฟ่", "วาโนะ (WANO) บายพาส"],
+        "description": t["desc"],
+        "url": page_url(lang),
+        "image": imgs,
+        "telephone": PHONE_E164,
+        "servesCuisine": ["Coffee", "Matcha", "Tea", "Bakery", "Thai toast and milk desserts"],
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "ข้าง โมโม่ ซุปเปอร์สโตร์&ยา บายพาส" if lang == "th" else "Beside Momo Superstore & Yaa Bypass",
+            "addressLocality": "ต.บุ่ง อ.เมืองอำนาจเจริญ" if lang == "th" else "Tambon Bung, Mueang Amnat Charoen",
+            "addressRegion": "อำนาจเจริญ" if lang == "th" else "Amnat Charoen",
+            "postalCode": "37000",
+            "addressCountry": "TH",
+        },
+        "geo": {"@type": "GeoCoordinates", "latitude": LAT, "longitude": LNG},
+        "hasMap": MAPS_SHORT,
+        "openingHoursSpecification": [{
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "07:00", "closes": "00:00",
+        }],
+        "amenityFeature": [
+            {"@type": "LocationFeatureSpecification", "name": "Free parking", "value": True},
+            {"@type": "LocationFeatureSpecification", "name": "Restrooms", "value": True},
+            {"@type": "LocationFeatureSpecification", "name": "Dine-in", "value": True},
+            {"@type": "LocationFeatureSpecification", "name": "Takeaway", "value": True},
+        ],
+        "sameAs": [FACEBOOK, MAPS_SHORT],
+        "hasMenu": menu_jsonld(lang),
+        "inLanguage": lang,
+    }
+    faq = {
+        "@type": "FAQPage",
+        "@id": page_url(lang) + "#faq",
+        "inLanguage": lang,
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in t["faq"]
+        ],
+    }
+    site = {"@type": "WebSite", "@id": base + "#website", "name": NAME_EN, "url": base, "inLanguage": ["th", "en"]}
+    return {"@context": "https://schema.org", "@graph": [biz, faq, site]}
+
+
+def render(lang):
+    t = L[lang]
+    root = "" if lang == "th" else "../"
+    other = "en" if lang == "th" else "th"
+    hero_alt = photo("hero")[4 if lang == "th" else 5]
+
+    def menu_block(title, sections):
+        out = [f'<h3>{esc(title)}</h3>']
+        for sid, th, en, items in sections:
+            out.append(f'<section class="menu-sec" id="m-{esc(sid)}"><h4>{esc(th if lang == "th" else en)}</h4><ul>')
+            for it in items:
+                primary = it[0] if lang == "th" else it[1]
+                secondary = it[1] if lang == "th" else it[0]
+                sec = f'<small>{esc(secondary)}</small>' if sid not in ("pang-ping", "pang-nueng", "pang-yen", "milk") else ""
+                out.append(f'<li><span class="n">{esc(primary)} {sec}</span></li>')
+            out.append('</ul></section>')
+        return "\n".join(out)
+
+    gallery = "\n".join(
+        f'<figure><img src="{root}img/{n}.jpg" alt="{esc(photo(n)[4 if lang == "th" else 5])}" loading="lazy"></figure>'
+        for n in GALLERY
+    )
+    faq = "\n".join(
+        f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in t["faq"]
+    )
+    about = "\n".join(f"<p>{esc(p)}</p>" for p in t["about"])
+    route_steps = "".join(f"<li>{esc(s)}</li>" for s in t["route_steps"])
+    ld = json.dumps(jsonld(lang), ensure_ascii=False, indent=1)
+
+    return f"""<!doctype html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(t['title'])}</title>
+<meta name="description" content="{esc(t['desc'])}">
+<link rel="canonical" href="{page_url(lang)}">
+<link rel="alternate" hreflang="th" href="{page_url('th')}">
+<link rel="alternate" hreflang="en" href="{page_url('en')}">
+<link rel="alternate" hreflang="x-default" href="{page_url('th')}">
+<meta property="og:type" content="restaurant">
+<meta property="og:site_name" content="{esc(NAME_EN)}">
+<meta property="og:title" content="{esc(t['title'])}">
+<meta property="og:description" content="{esc(t['desc'])}">
+<meta property="og:url" content="{page_url(lang)}">
+<meta property="og:image" content="{SITE_URL}/img/hero.jpg">
+<meta property="og:locale" content="{t['locale']}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b2522">
+<link rel="stylesheet" href="{root}style.css">
+<script type="application/ld+json">
+{ld}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{page_url(lang)}">{esc(t['name'])}</a>
+  <nav aria-label="{esc(t['nav_label'])}">
+    <a href="#menu">{esc(t['menu_label'])}</a>
+    <a href="#faq">FAQ</a>
+    <a href="#map">{esc(t['h_map'])}</a>
+    <a class="lang" href="{t['other_href']}" hreflang="{other}" lang="{other}">{esc(t['other_lang'])}</a>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <img src="{root}img/hero.jpg" alt="{esc(hero_alt)}" fetchpriority="high">
+  <div class="hero-text">
+    <h1>{esc(t['name'])}</h1>
+    <p>{esc(t['tagline'])}</p>
+    <p class="cta"><a class="btn" href="{DIRECTIONS}">{esc(t['btn_dir'])}</a> <a class="btn alt" href="tel:{PHONE_E164}">{esc(t['btn_call'])}</a></p>
+  </div>
+</section>
+
+<section id="info">
+  <h2>{esc(t['h_info'])}</h2>
+  <dl class="facts">
+    <dt>{esc(t['l_address'])}</dt><dd>{esc(t['address'])}</dd>
+    <dt>{esc(t['l_hours'])}</dt><dd>{esc(t['hours_val'])}</dd>
+    <dt>{esc(t['l_phone'])}</dt><dd><a href="tel:{PHONE_E164}">{PHONE_DISPLAY}</a></dd>
+    <dt>{esc(t['l_parking'])}</dt><dd>{esc(t['parking_val'])}</dd>
+  </dl>
+</section>
+
+<section id="about">
+  <h2>{esc(t['h_about'])}</h2>
+  {about}
+</section>
+
+<section id="hours">
+  <h2>{esc(t['h_hours'])}</h2>
+  <div class="cards">
+    <div class="card"><h3>{esc(t['day_t'])}</h3><p>{esc(t['day_d'])}</p></div>
+    <div class="card"><h3>{esc(t['night_t'])}</h3><p>{esc(t['night_d'])}</p></div>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>{esc(t['h_menu'])}</h2>
+  <p class="note">{esc(t['menu_note'])}</p>
+  {menu_block(t['menu_day'], DAY)}
+  {menu_block(t['menu_night'], NIGHT)}
+</section>
+
+<section id="gallery">
+  <h2>{esc(t['h_gallery'])}</h2>
+  <div class="grid">
+{gallery}
+  </div>
+</section>
+
+<section id="faq">
+  <h2>{esc(t['h_faq'])}</h2>
+  {faq}
+</section>
+
+<section id="map">
+  <h2>{esc(t['h_map'])}</h2>
+  <p>{esc(t['address'])}</p>
+  <h3>{esc(t['route_h'])}</h3>
+  <ol class="route">{route_steps}</ol>
+  <iframe title="{esc(t['map_title'])}" src="{MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <p class="cta"><a class="btn" href="{DIRECTIONS}">{esc(t['btn_dir'])}</a></p>
+</section>
+</main>
+<footer>
+  <p>{esc(t['follow'])}: <a href="{FACEBOOK}" rel="noopener">Facebook</a> · <a href="{MAPS_SHORT}" rel="noopener">Google Maps</a></p>
+  <p>{esc(t['footer'])}</p>
+</footer>
+</body>
+</html>
+"""
+
+
+CSS = """:root{--ink:#2b2522;--wood:#8a5a3b;--red:#c8372d;--paper:#faf6f0;--line:#e6dccd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Sarabun","Noto Sans Thai","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+a{color:var(--red)}
+.top{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center;justify-content:space-between;padding:.75rem 1rem;background:var(--ink);position:sticky;top:0;z-index:5}
+.top a{color:#fff;text-decoration:none}
+.brand{font-weight:700;font-size:1.1rem}
+.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.95rem}
+.top .lang{border:1px solid #fff8;border-radius:999px;padding:0 .7rem}
+main{max-width:960px;margin:0 auto;padding:0 1rem 2rem}
+.hero{position:relative;margin:0 -1rem;color:#fff;background:#000}
+.hero img{display:block;width:100%;height:min(62vh,520px);object-fit:cover;opacity:.7}
+.hero-text{position:absolute;inset:auto 0 0 0;padding:1.5rem 1rem;background:linear-gradient(transparent,#000a)}
+.hero h1{margin:0;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.2}
+.hero p{margin:.3rem 0}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:.55rem 1.1rem;border-radius:8px;font-weight:600;margin:.3rem .3rem 0 0}
+.btn.alt{background:#fff;color:var(--ink)}
+section{padding:1.5rem 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.5rem;margin:0 0 .75rem;color:var(--wood)}
+h3{margin:1.2rem 0 .4rem}
+h4{margin:1rem 0 .3rem;color:var(--red)}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0}
+.facts dt{font-weight:700}.facts dd{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.5rem 1rem}
+.card h3{margin:.4rem 0}
+.note{font-size:.9rem;color:#6b5d52}
+.menu-sec ul{list-style:none;margin:0;padding:0}
+.menu-sec li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px dotted var(--line)}
+.menu-sec small{color:#7a6c60;margin-left:.3rem}
+.p{font-weight:700;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+figure{margin:0}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.6rem 1rem;margin:.5rem 0}
+summary{cursor:pointer;font-weight:600}
+.route{padding-left:1.3rem}
+iframe{width:100%;height:380px;border:0;border-radius:12px;margin:.5rem 0}
+footer{text-align:center;padding:1.5rem 1rem;background:var(--ink);color:#ddd;font-size:.9rem}
+footer a{color:#fff}
+@media (max-width:520px){.facts{grid-template-columns:1fr}.facts dt{margin-top:.5rem}}
+"""
+
+
+def write(path, text):
+    full = os.path.join(HERE, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+AI_BOTS = [
+    "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai",
+    "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot", "Amazonbot",
+    "Meta-ExternalAgent", "cohere-ai", "DuckAssistBot", "MistralAI-User",
+]
+
+
+def robots():
+    lines = ["# AI and search crawlers are welcome on this site.", "User-agent: *", "Allow: /", ""]
+    for bot in AI_BOTS:
+        lines += [f"User-agent: {bot}", "Allow: /", ""]
+    lines.append(f"Sitemap: {SITE_URL}/sitemap.xml")
+    return "\n".join(lines) + "\n"
+
+
+def sitemap():
+    def entry(lang):
+        return (f"  <url>\n    <loc>{page_url(lang)}</loc>\n    <lastmod>{UPDATED}</lastmod>\n"
+                f'    <xhtml:link rel="alternate" hreflang="th" href="{page_url("th")}"/>\n'
+                f'    <xhtml:link rel="alternate" hreflang="en" href="{page_url("en")}"/>\n'
+                f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url("th")}"/>\n  </url>')
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + entry("th") + "\n" + entry("en") + "\n</urlset>\n")
+
+
+if __name__ == "__main__":
+    prepare_images()
+    write("index.html", render("th"))
+    write("en/index.html", render("en"))
+    write("style.css", CSS)
+    write("robots.txt", robots())
+    write("sitemap.xml", sitemap())
+    write(".nojekyll", "")
+    print("built | items:", len(ALL_ITEMS))
