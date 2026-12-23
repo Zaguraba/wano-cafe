@@ -9,7 +9,7 @@ SOURCE_DIR = r"E:\รูปสินค้า-odoo"  # <template id>.<ext>, one 
 # Use the key (a string) instead of a template id in MENU_IMAGE_IDS below.
 CUSTOM_SOURCES = {
     "matcha-nutella": (r"E:\รูปร้าน-เพิ่ม\menu-matcha-nutella.jpg", (650, 880, 1450, 1680)),  # cup on the tray
-    "soda-pop": (r"E:\รูปสินค้า-odoo\484.png", (108, 262, 250, 404)),  # Odoo template 484 is a price poster: crop to the cup only
+    "soda-pop": (r"E:\รูปร้าน-เพิ่ม\menu-soda-pop.jpg", (170, 410, 890, 1130)),  # cup only, no poster text
 }
 
 MENU_IMAGE_IDS = {
@@ -38,7 +38,7 @@ MENU_IMAGE_IDS = {
     ('non-coffee', 'โกโก้สตรอว์เบอร์รี'): 410,  # Strawberry Cocoa โกโก้สตรอว์เบอร์รี
     ('tea', 'ชาเขียวเลมอน'): 278,  # Lemon Green Tea ชาเขียวเลมอน
     ('tea', 'ชาไทยเลมอน'): 277,  # Lemon Thai Tea ชาไทยเลมอน
-    ('soda', 'โซดาป๊อป'): 'soda-pop',  # Odoo template 484 (Soda Pop), cropped to the cup
+    ('soda', 'โซดาป๊อป'): 'soda-pop',  # owner's photo (Odoo template 484 is a price poster)
     ('soda', 'น้ำผึ้งเลมอนโซดา'): 261,  # Honey Lemon Soda น้ำผึ้งเลมอน
     ('soda', 'พีชเลมอนโซดา'): 262,  # Peach Lemon Soda พีชเลมอน
     ('soda', 'สตรอว์เบอร์รีเลมอนโซดา'): 265,  # Strawberry Lemon Soda สตรอว์เบอร์รีเลมอน
