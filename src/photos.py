@@ -74,6 +74,8 @@ PHOTOS += [
      "Promotion poster: bring your own cup and get 5 baht off instantly, at the WANO shopfront"),
 ]
 PROMO_IMGS = ["promo1", "promo3", "promo2"]  # same order as the promos list
+# promo cards are equal squares cropped to fill; this is the focal point (x y) so key text stays inside the crop
+PROMO_POS = {"promo1": "50% 50%", "promo2": "50% 10%", "promo3": "50% 12%"}
 FIT = {"n04", "e03", "e10"}  # posters / banners: show whole image in the equal-size tile
 # (id, TH title, EN title, [photo names])
 ATMO_GROUPS = [
@@ -144,7 +146,7 @@ def prepare_images():
         keep.add(out + ".jpg")
         if out in THUMBS:
             t = im.copy()
-            t.thumbnail((640, 640))
+            t.thumbnail((900, 900) if out in PROMO_IMGS else (640, 640))
             _webp(t, os.path.join(out_dir, "t", out + ".webp"), 74)
             keep.add("t/" + out + ".webp")
     for dirpath, _, files in os.walk(out_dir):

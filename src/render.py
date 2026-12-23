@@ -7,7 +7,7 @@ from .config import (DIRECTIONS, FACEBOOK, LAT, LNG, MAP_EMBED, MAPS_SHORT, NAME
                      SITE_URL, page_url)
 from .content import COPY
 from .menu import DAY, NIGHT
-from .photos import FIT, PROMO_IMGS, ATMO_GROUPS, STORY, alt, size
+from .photos import ATMO_GROUPS, FIT, PROMO_IMGS, PROMO_POS, STORY, alt, size
 from .seo import jsonld
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
@@ -139,8 +139,8 @@ def render(lang):
     def promo_li(p, sub, img):
         w, h = size(f"img/t/{img}.webp")
         a = esc(alt(img, lang))
-        return (f'<li><a class="lb promo-img" data-g="promo" data-cap="{a}" href="{root}img/{img}.jpg" style="--bg:url({root}img/t/{img}.webp)">'
-                f'<img src="{root}img/t/{img}.webp" alt="{a}" width="{w}" height="{h}" loading="lazy"></a>'
+        return (f'<li><a class="lb promo-img" data-g="promo" data-cap="{a}" href="{root}img/{img}.jpg">'
+                f'<img src="{root}img/t/{img}.webp" alt="{a}" width="{w}" height="{h}" loading="lazy" style="object-position:{PROMO_POS[img]}"></a>'
                 f'<div class="promo-t"><strong>{esc(p)}</strong><span>{esc(sub)}</span></div></li>')
     promos = "".join(promo_li(p, sub, img) for p, sub, img in zip(t["promos"], t["promo_sub"], PROMO_IMGS))
     ld = json.dumps(jsonld(lang), ensure_ascii=False, separators=(",", ":"))

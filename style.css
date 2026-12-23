@@ -78,9 +78,9 @@ address{font-style:normal}
 .rec{counter-increment:rec;position:relative;background:var(--black);border:1px solid var(--line);overflow:hidden;transition:border-color .4s,transform .5s var(--ease)}
 .rec::before{content:counter(rec,decimal-leading-zero);position:absolute;top:.6rem;left:.8rem;z-index:2;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--gold);text-shadow:0 1px 5px #000,0 0 2px #000}
 /* product photos shown whole (contain) over a blurred copy of themselves */
-.rec-img,.promo-img{position:relative;overflow:hidden;background:#000}
-.rec-img::before,.promo-img::before{content:"";position:absolute;inset:-12%;background:var(--bg) center/cover;filter:blur(22px) brightness(.48) saturate(1.1)}
-.rec-img img,.promo-img img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.rec-img{position:relative;overflow:hidden;background:#000}
+.rec-img::before{content:"";position:absolute;inset:-12%;background:var(--bg) center/cover;filter:blur(22px) brightness(.48) saturate(1.1)}
+.rec-img img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
 .rec-img{aspect-ratio:1}
 .rec img{filter:saturate(.95) contrast(1.04);transition:transform 1.1s var(--ease),filter .6s}
 .rec:hover{border-color:var(--gold);transform:translateY(-4px)}
@@ -90,7 +90,8 @@ address{font-style:normal}
 .promos{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.2rem}
 .promos li{position:relative;border:1px solid #cfb28340;background:linear-gradient(160deg,#cfb2830f,transparent 60%);transition:border-color .4s,transform .5s var(--ease);display:flex;flex-direction:column}
 .promos li:hover{border-color:var(--gold);transform:translateY(-4px)}
-.promo-img{aspect-ratio:4/5;border:0;border-bottom:1px solid #cfb28333}
+.promo-img{aspect-ratio:1;border:0;border-bottom:1px solid #cfb28333}
+.promo-img img{width:100%;height:100%;object-fit:cover;display:block}
 .promo-t{padding:1.1rem 1.3rem 1.4rem}
 .promo-t strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(1.2rem,2vw,1.45rem);line-height:1.45;color:#fff}
 .promo-t span{display:block;margin-top:.35rem;font-size:.88rem;color:var(--muted);line-height:1.6}
