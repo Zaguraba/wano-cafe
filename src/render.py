@@ -144,9 +144,12 @@ def render(lang):
                              (62, 14, 22, 8), (72, 4, 20, 11), (83, 10, 24, 9), (92, 16, 18, 12), (45, 19, 26, 7)))
     snow = "".join(
         f'<i class="snow" style="--l:{l}%;--d:{d}s;--t:{tt}s;--s:{sz}px"></i>'
-        for l, d, tt, sz in ((3, 0, 13, 4), (12, 6, 16, 5), (21, 2, 12, 3), (31, 9, 15, 6), (40, 4, 14, 4), (49, 11, 17, 5),
-                             (58, 1, 13, 3), (67, 7, 16, 6), (76, 3, 12, 4), (85, 10, 15, 5), (94, 5, 14, 3), (99, 12, 17, 4))
+        for l, d, tt, sz in ((3, 0, 11, 6), (9, 5, 14, 4), (15, 2, 10, 8), (22, 8, 13, 5), (29, 1, 12, 7), (36, 6, 15, 4), (43, 3, 11, 6),
+                             (50, 9, 14, 8), (57, 0, 12, 5), (64, 7, 10, 7), (71, 2, 13, 4), (78, 10, 15, 6), (85, 4, 11, 8),
+                             (91, 8, 14, 5), (97, 1, 12, 6), (33, 12, 16, 5), (68, 11, 13, 4), (46, 14, 15, 6))
     ) if CHRISTMAS else ""
+    lights = "<i></i>" * 20 if CHRISTMAS else ""
+    lights = f'<div class="lights" aria-hidden="true">{lights}</div>' if CHRISTMAS else ""
     season = f'<p class="season">{esc(t["season"])}</p>' if CHRISTMAS else ""
     def promo_li(p, sub, img):
         w, h = size(f"img/t/{img}.webp")
@@ -188,7 +191,7 @@ def render(lang):
 </header>
 <main id="main">
 <section class="hero" id="top">
-  <div class="petals" aria-hidden="true">{petals}{snow}</div>
+  {lights}<div class="petals" aria-hidden="true">{petals}{snow}</div>
   <figure class="hero-frame">
     <img src="{root}img/hero.webp" srcset="{root}img/hero-800.webp 800w, {root}img/hero.webp 1800w" sizes="{HERO_SIZES}" width="1800" height="900" alt="{esc(hero_alt)}" fetchpriority="high">
   </figure>
