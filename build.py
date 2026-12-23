@@ -574,7 +574,7 @@ def render(lang):
     route_steps = "".join(f"<li>{esc(s)}</li>" for s in t["route_steps"])
     amen = "".join(f"<li>{esc(a)}</li>" for a in t["amen"])
     rec = "\n".join(
-        f'<article class="rec"><img src="{root}img/{img}.jpg" alt="{esc(photo(img)[4 if lang == "th" else 5])}" loading="lazy">'
+        f'<article class="rec"><div class="rec-img" style="--bg:url({root}img/{img}.jpg)"><img src="{root}img/{img}.jpg" alt="{esc(photo(img)[4 if lang == "th" else 5])}" width="{Image.open(os.path.join(HERE, "img", img + ".jpg")).size[0]}" height="{Image.open(os.path.join(HERE, "img", img + ".jpg")).size[1]}" loading="lazy"></div>'
         f'<h3>{esc(title)}</h3><p>{esc(desc)}</p></article>'
         for img, title, desc in t["rec"]
     )
@@ -819,10 +819,12 @@ h4{margin:0}
 .chips li:hover{border-color:var(--gold);background:#cfb28314}
 .recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:1rem;counter-reset:rec}
 .rec{counter-increment:rec;position:relative;background:var(--black);border:1px solid var(--line);overflow:hidden;transition:border-color .4s,transform .5s var(--ease)}
-.rec::before{content:counter(rec,decimal-leading-zero);position:absolute;top:.6rem;left:.8rem;z-index:2;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--gold)}
-.rec img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;filter:saturate(.9) contrast(1.05);transition:transform 1.1s var(--ease),filter .6s}
+.rec::before{content:counter(rec,decimal-leading-zero);position:absolute;top:.6rem;left:.8rem;z-index:2;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--gold);text-shadow:0 1px 5px #000,0 0 2px #000}
+.rec-img{position:relative;aspect-ratio:1;overflow:hidden;background:#000}
+.rec-img::before{content:"";position:absolute;inset:-12%;background:var(--bg) center/cover;filter:blur(22px) brightness(.5) saturate(1.1)}
+.rec img{position:relative;width:100%;height:100%;object-fit:contain;display:block;filter:saturate(.95) contrast(1.04);transition:transform 1.1s var(--ease),filter .6s}
 .rec:hover{border-color:var(--gold);transform:translateY(-4px)}
-.rec:hover img{transform:scale(1.06);filter:saturate(1.1) contrast(1.05)}
+.rec:hover img{transform:scale(1.04);filter:saturate(1.1) contrast(1.05)}
 .rec h3{margin:.9rem 1rem .3rem;font-size:1.15rem}
 .rec p{margin:0 1rem 1.1rem;font-size:.88rem;color:var(--muted);line-height:1.65}
 .promos{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}
