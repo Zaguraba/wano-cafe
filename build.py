@@ -52,7 +52,6 @@ _ATMO = [
     ("d06", _D1, "G533.jpg", "มุมต้นไม้ประดับภายในร้านข้างหน้าต่างกระจก", "Indoor plants beside the glass windows"),
     ("d07", _D1, "ดีไซน์ที่ยังไม่ได้ตั้งชื่อ(78).png", "เคาน์เตอร์บาร์และโซนนั่งภายในร้าน", "Bar counter and seating area inside the café"),
     ("d08", _D1, "20261213_113315.jpg", "มุมถ่ายรูปป้ายโลโก้ WANO ประดับคริสต์มาส", "Christmas-decorated corner with the WANO logo sign"),
-    ("d09", _D1, "WANO_xmas_interior.jpg", "ภายในร้านประดับต้นคริสต์มาส", "Interior decorated with a Christmas tree"),
     ("d10", _D1, "841603100_1108969308735077_227422937292302805_n.jpg", "มุมนั่งภายในร้านประดับฮาโลวีน", "Seating corner decorated for Halloween"),
     ("d11", _D1, "843411083_1596218295589464_4579692342923182524_n.jpeg", "ภายในร้านช่วงเทศกาลฮาโลวีน", "Inside the café during Halloween"),
     ("d12", _D1, "856881923_3161492024039497_3104130695924354400_n.jpeg", "โต๊ะนั่งและบาร์ภายในร้านประดับฮาโลวีน", "Tables and bar inside the café, Halloween decorations"),
