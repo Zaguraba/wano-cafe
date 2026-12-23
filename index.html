@@ -961,8 +961,10 @@
   <p class="foot-motto">To Work <i>·</i> To Wine <i>·</i> To Wano</p>
   <p>ติดตามเรา: <a href="https://www.facebook.com/wano.corp/" rel="noopener">Facebook</a> · <a href="https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6" rel="noopener">Google Maps</a> · <a href="tel:+66830850563">083 085 0563</a></p>
   <p class="mono">N 15.8602° · E 104.6424°</p>
+  <p><a href="#top">↑ กลับขึ้นบนสุด</a></p>
   <p class="foot-small">อัปเดตข้อมูลล่าสุด: 23 ธ.ค. 2569 · © 2026 WANO Cafe วาโนะ คาเฟ่ · บริษัท วาโนะ จำกัด</p>
 </footer>
+<a class="totop" href="#top" aria-label="กลับขึ้นบนสุด" title="กลับขึ้นบนสุด"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <script>
 (function(){
 var links=[].slice.call(document.querySelectorAll('a.lb'));
@@ -985,9 +987,10 @@ d.addEventListener('close',function(){img.removeAttribute('src');});
 })();
 (function(){
 var d=document,de=d.documentElement,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var bar=d.querySelector('.progress'),m=d.querySelector('.mascot');
+var bar=d.querySelector('.progress'),m=d.querySelector('.mascot'),tt=d.querySelector('.totop');
 function frame(){var h=de.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;
 if(bar)bar.style.transform='scaleX('+p+')';
+if(tt)tt.classList.toggle('show',scrollY>innerHeight*1.2);
 if(m&&!reduce){var w=innerWidth,y=70+p*(innerHeight-190),x=Math.sin(p*Math.PI*7)*(w<760?10:34),r=Math.cos(p*Math.PI*7)*9-6;
 m.style.transform='translate3d('+(-x)+'px,'+y+'px,0) rotate('+r+'deg)';}
 tick=false;}

@@ -189,7 +189,7 @@ L = {
             "ช่วงกลางวัน (07.00–17.00 น.): กาแฟนอกคัดสรร เบลนด์สูตรเฉพาะของร้าน ให้รสชาติเป็นเอกลักษณ์ มัทฉะเกรดพิธีการ (Ceremonial Grade) เค้กและเบเกอรี",
             "ช่วงกลางคืน (17.00–24.00 น.): นมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย ในบรรยากาศอบอุ่นหรูหรา",
         ],
-        "h_atmo": "บรรยากาศร้านทุกช่วงเวลา", "lb_close": "ปิด", "lb_prev": "รูปก่อนหน้า", "lb_next": "รูปถัดไป", "skip": "ข้ามไปยังเนื้อหา",
+        "h_atmo": "บรรยากาศร้านทุกช่วงเวลา", "to_top": "กลับขึ้นบนสุด", "lb_close": "ปิด", "lb_prev": "รูปก่อนหน้า", "lb_next": "รูปถัดไป", "skip": "ข้ามไปยังเนื้อหา",
         "h_amen": "สิ่งอำนวยความสะดวก",
         "amen": [
             "Wi-Fi", "ปลั๊กไฟ", "เครื่องปรับอากาศ", "นั่งทำงานได้", "นั่งได้ทั้งโซนในและนอกร้าน", "ที่จอดรถฟรี",
@@ -279,7 +279,7 @@ L = {
             "Daytime (07:00–17:00): selected imported coffee in the shop's own signature blend for a distinctive flavour, ceremonial-grade matcha, cakes and bakery.",
             "Night (17:00–24:00): fresh milk drinks, Royal toasted bread, Royal steamed bread and a wide range of beverages in a warm, elegant atmosphere.",
         ],
-        "h_atmo": "The café at every time of day", "lb_close": "Close", "lb_prev": "Previous photo", "lb_next": "Next photo", "skip": "Skip to content",
+        "h_atmo": "The café at every time of day", "to_top": "Back to top", "lb_close": "Close", "lb_prev": "Previous photo", "lb_next": "Next photo", "skip": "Skip to content",
         "h_amen": "Facilities & services",
         "amen": [
             "Wi-Fi", "Power outlets", "Air-conditioned", "Good for working", "Indoor and outdoor seating", "Free parking",
@@ -488,9 +488,10 @@ MASCOT = ('<div class="mascot" aria-hidden="true"><svg viewBox="0 0 84 46" fill=
 
 SITE_JS = """(function(){
 var d=document,de=d.documentElement,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var bar=d.querySelector('.progress'),m=d.querySelector('.mascot');
+var bar=d.querySelector('.progress'),m=d.querySelector('.mascot'),tt=d.querySelector('.totop');
 function frame(){var h=de.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;
 if(bar)bar.style.transform='scaleX('+p+')';
+if(tt)tt.classList.toggle('show',scrollY>innerHeight*1.2);
 if(m&&!reduce){var w=innerWidth,y=70+p*(innerHeight-190),x=Math.sin(p*Math.PI*7)*(w<760?10:34),r=Math.cos(p*Math.PI*7)*9-6;
 m.style.transform='translate3d('+(-x)+'px,'+y+'px,0) rotate('+r+'deg)';}
 tick=false;}
@@ -729,8 +730,10 @@ def render(lang):
   <p class="foot-motto">To Work <i>·</i> To Wine <i>·</i> To Wano</p>
   <p>{esc(t['follow'])}: <a href="{FACEBOOK}" rel="noopener">Facebook</a> · <a href="{MAPS_SHORT}" rel="noopener">Google Maps</a> · <a href="tel:{PHONE_E164}">{PHONE_DISPLAY}</a></p>
   <p class="mono">N {LAT:.4f}° · E {LNG:.4f}°</p>
+  <p><a href="#top">↑ {esc(t['to_top'])}</a></p>
   <p class="foot-small">{esc(t['updated'])} · {esc(t['footer'])}</p>
 </footer>
+<a class="totop" href="#top" aria-label="{esc(t['to_top'])}" title="{esc(t['to_top'])}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <script>
 {LIGHTBOX_JS}{SITE_JS}</script>
 </body>
@@ -877,6 +880,10 @@ footer a{color:var(--cream);padding:.4rem .2rem}
 .foot-small{font-size:.78rem;margin-top:1.8rem;opacity:.7}
 .mascot{position:fixed;top:0;right:1.5vw;width:64px;height:auto;z-index:20;pointer-events:none;opacity:.55;will-change:transform;filter:drop-shadow(0 0 8px #cfb28355)}
 .mascot svg{display:block;width:100%;height:auto;overflow:visible}
+.totop{position:fixed;right:1.2rem;bottom:1.2rem;width:48px;height:48px;border-radius:50%;border:1px solid #cfb28388;background:#0c0c0ecc;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gold);display:grid;place-items:center;z-index:25;text-decoration:none;transition:opacity .4s,transform .4s var(--ease),background .3s,color .3s}
+.totop:hover{background:var(--gold);color:var(--black)}
+.js .totop{opacity:0;transform:translateY(14px);pointer-events:none}
+.js .totop.show{opacity:1;transform:none;pointer-events:auto}
 dialog.lbx{border:0;padding:0;margin:0;inset:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;background:transparent;color:var(--cream)}
 dialog.lbx::backdrop{background:#050506f2}
 .lbx figure{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3.2rem .5rem 1rem}
@@ -897,8 +904,8 @@ dialog.lbx::backdrop{background:#050506f2}
 @media (max-width:640px){.grid.wide,.grid{grid-template-columns:repeat(2,1fr)}.hero-frame{padding:.3rem}.facts{grid-template-columns:1fr}.facts dt{padding-bottom:0;border-bottom:0}.facts dd{padding-top:.3rem}}
 @media (max-width:520px){.menu-grid{columns:1}.hero-text{margin-top:-1.4rem}}
 @media (min-width:1100px){.grid.wide{grid-template-columns:repeat(4,1fr)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petals,.mascot{display:none}.hero-frame,.hero-frame img{animation:none!important}.js .rv{opacity:1;transform:none;transition:none}a.lb img,.rec img{transition:none}}
-@media print{.top,iframe,.skip,.mascot,.petals,.progress{display:none}body,section,footer{background:#fff!important;color:#000!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petals,.mascot{display:none}.hero-frame,.hero-frame img{animation:none!important}.js .rv{opacity:1;transform:none;transition:none}.totop{transition:none}a.lb img,.rec img{transition:none}}
+@media print{.top,iframe,.skip,.mascot,.petals,.progress,.totop{display:none}body,section,footer{background:#fff!important;color:#000!important}}
 """
 
 
