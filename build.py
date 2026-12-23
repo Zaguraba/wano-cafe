@@ -8,7 +8,7 @@ import html
 import json
 import os
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 SITE_URL = "https://zaguraba.github.io/wano-cafe"  # no trailing slash
 UPDATED = "2026-12-23"
@@ -16,7 +16,6 @@ UPDATED = "2026-12-23"
 HERE = os.path.dirname(os.path.abspath(__file__))
 PHOTO_SRC_A = r"E:\wanocorp\รูปร้าน-facebook"
 PHOTO_SRC_B = os.path.join(PHOTO_SRC_A, "เมนู")
-PHOTO_SRC_C = os.path.join(PHOTO_SRC_A, "บรรยากาศ")
 
 # ---- facts (sources: shop's Facebook page + Google Maps listing) -------------
 NAME_TH = "WANO Cafe วาโนะ คาเฟ่"
@@ -41,44 +40,51 @@ PHOTOS = [
     ("toast", os.path.join(PHOTO_SRC_B), "B01", 1000, "ปังปิ้งสตรอว์เบอร์รี่วิปครีม", "Toasted bread with strawberries and whipped cream"),
     ("cake", os.path.join(PHOTO_SRC_B), "C01", 1000, "เค้กสตรอว์เบอร์รี่โบว์ชมพู", "Strawberry cake with a pink bow"),
     ("americano", os.path.join(PHOTO_SRC_B), "D04", 1000, "อเมริกาโนเย็นสามแก้ว", "Three iced Americanos"),
-    ("dusk", PHOTO_SRC_C, "F01", 1400, "ร้านวาโนะ คาเฟ่ยามเย็น ไฟในร้านสว่างและโต๊ะนั่งริมสนามหญ้า", "WANO Cafe at dusk with warm lights and garden seating"),
-    ("lanterns", PHOTO_SRC_C, "F02", 1000, "สวนหน้าร้านยามค่ำคืนประดับโคมกระดาษแบบญี่ปุ่นและหน้าต่างวงกลม", "Night garden with Japanese paper lanterns and a round window"),
-    ("interior", PHOTO_SRC_C, "F03", 1400, "ภายในร้านตอนกลางวัน โต๊ะและเก้าอี้ไม้ต้นไม้ประดับ และกระจกบานใหญ่", "Daytime interior with wooden tables, plants and large windows"),
 ]
-PHOTO_SRC_D = os.path.join(PHOTO_SRC_A, "บรรยากาศ-อีเวนต์")
-_G = [  # (out, file prefix, max px, alt TH, alt EN)
-    ("g600", "G600", 1400, "ทางเข้าหน้าร้านวาโนะ คาเฟ่ในเวลากลางวัน", "Front entrance of WANO Cafe in daylight"),
-    ("g572", "G572", 1400, "ตัวร้านวาโนะ คาเฟ่ใต้ท้องฟ้าสดใส", "WANO Cafe building under a bright sky"),
-    ("g046", "G046", 1200, "ตัวร้านและโต๊ะริมสวนใต้ท้องฟ้าสีคราม", "The café and garden tables under a blue sky"),
-    ("g482", "G482", 1400, "สนามหญ้าและพื้นที่สีเขียวรอบร้าน", "Lawn and greenery around the café"),
-    ("g531", "G531", 1400, "โต๊ะไม้ยาวและหน้าต่างกระจกบานใหญ่ภายในร้าน", "Long wooden table and large glass windows inside the café"),
-    ("g570", "G570", 1400, "โต๊ะไม้ริมหน้าต่างมองเห็นสวนด้านนอก", "Wooden tables by the window with a garden view"),
-    ("g574", "G574", 1400, "เก้าอี้สูงและโต๊ะไม้ริมกระจก", "High stools and wooden tables by the glass wall"),
-    ("g597", "G597", 1400, "บาร์เครื่องดื่มและโต๊ะนั่งในร้าน แสงแดดส่องผ่านกระจก", "Drinks bar and seating with sunlight through the windows"),
-    ("g533", "G533", 1400, "มุมต้นไม้ประดับภายในร้านข้างหน้าต่างกระจก", "Indoor plants beside the glass windows"),
-    ("g535", "G535", 1400, "เคาน์เตอร์และชั้นวางของภายในร้าน", "Counter and shelves inside the café"),
-    ("g457", "G457", 1400, "ต้นไม้ประดับและพื้นไม้ในโซนนั่งภายในร้าน", "Plants and wooden floor in the indoor seating area"),
-    ("g602", "G602", 1400, "หน้าร้านตอนพระอาทิตย์ตก ไฟในร้านเริ่มสว่าง", "Shopfront at sunset with the lights coming on"),
-    ("g273", "G273", 1200, "ตัวร้านยามฟ้าสีน้ำเงิน หน้าต่างกระจกสว่างด้วยแสงไฟ", "The café at blue hour with glowing windows"),
-    ("g104", "G104", 1200, "ทางเดินในสวนและตัวร้านยามพลบค่ำ", "Garden path and café at twilight"),
-    ("g428", "G428", 1200, "โต๊ะริมบ่อน้ำหน้าร้านในแสงทองยามเย็น", "Outdoor table by the pond in golden evening light"),
-    ("g282", "G282", 1400, "ทางเดินในสวนยามค่ำคืนประดับไฟ", "Garden path lit up at night"),
-    ("g265", "G265", 1200, "โต๊ะริมสวนและโคมญี่ปุ่นหน้าร้านยามค่ำ", "Garden tables and Japanese lanterns at night"),
-    ("g149", "G149", 1200, "ภายในร้านตอนกลางคืน ลูกค้านั่งทานในร้าน", "Inside the café at night with guests dining"),
-    ("g121", "G121", 1400, "เวทีดนตรีสดในงานหนาวนี้อำนาจเจริญที่วาโนะ", "Live music stage at the \"Nao Nee Amnat Charoen\" event at WANO"),
-    ("g054", "G054", 1400, "วงดนตรีแสดงสดบนเวทีในงาน", "A band playing live on stage at the event"),
-    ("g141", "G141", 1400, "เวทีดนตรีและไฟประดับในลานงานยามเย็น", "Event stage and string lights at dusk"),
-    ("g140", "G140", 1400, "ลานงานประดับไฟหลอดและเต็นท์ร้านค้ายามเย็น", "Event ground with string lights and market tents at dusk"),
-    ("g139", "G139", 1400, "ป้าย WANO และโคมไฟประดับยามค่ำ", "WANO sign and lanterns in the evening"),
-    ("g051", "G051", 1400, "บรรยากาศลานงานยามพลบค่ำ ไฟประดับและโต๊ะนั่ง", "Event ground at twilight with string lights and seating"),
+PHOTO_SRC_E = r"E:\รูปร้าน"
+_D1, _D2, _D3 = (os.path.join(PHOTO_SRC_E, s) for s in ("07.00-17.00", "17.00-24.00", "งานและกิจกรรม"))
+# photos the owner picked, one folder per group: (out, folder, exact file name, alt TH, alt EN)
+_ATMO = [
+    ("d01", _D1, "G482.jpg", "สนามหญ้าและพื้นที่สีเขียวรอบร้านวาโนะ คาเฟ่", "Lawn and greenery around WANO Cafe"),
+    ("d02", _D1, "20261120_130748.jpg", "ตัวร้านและโต๊ะริมสนามหญ้าใต้ท้องฟ้าสีคราม", "The café and garden tables under a blue sky"),
+    ("d03", _D1, "ดีไซน์ที่ยังไม่ได้ตั้งชื่อ(79).png", "ตัวร้านมองจากสนามหญ้าด้านนอก", "The café seen from the lawn outside"),
+    ("d04", _D1, "LINE_20261214_175906.jpg", "ต้นไม้ใหญ่ประดับโคมกระดาษและตัวร้านด้านหลัง", "Large tree hung with paper lanterns, the café behind it"),
+    ("d05", _D1, "F03_ภายในร้าน_กลางวัน.jpg", "ภายในร้านตอนกลางวัน โต๊ะเก้าอี้ไม้และต้นไม้ประดับ", "Daytime interior with wooden tables, chairs and plants"),
+    ("d06", _D1, "G533.jpg", "มุมต้นไม้ประดับภายในร้านข้างหน้าต่างกระจก", "Indoor plants beside the glass windows"),
+    ("d07", _D1, "ดีไซน์ที่ยังไม่ได้ตั้งชื่อ(78).png", "เคาน์เตอร์บาร์และโซนนั่งภายในร้าน", "Bar counter and seating area inside the café"),
+    ("d08", _D1, "20261213_113315.jpg", "มุมถ่ายรูปป้ายโลโก้ WANO ประดับคริสต์มาส", "Christmas-decorated corner with the WANO logo sign"),
+    ("d09", _D1, "WANO_xmas_interior.jpg", "ภายในร้านประดับต้นคริสต์มาส", "Interior decorated with a Christmas tree"),
+    ("d10", _D1, "841603100_1108969308735077_227422937292302805_n.jpg", "มุมนั่งภายในร้านประดับฮาโลวีน", "Seating corner decorated for Halloween"),
+    ("d11", _D1, "843411083_1596218295589464_4579692342923182524_n.jpeg", "ภายในร้านช่วงเทศกาลฮาโลวีน", "Inside the café during Halloween"),
+    ("d12", _D1, "856881923_3161492024039497_3104130695924354400_n.jpeg", "โต๊ะนั่งและบาร์ภายในร้านประดับฮาโลวีน", "Tables and bar inside the café, Halloween decorations"),
+    ("d13", _D1, "933353184_1696679898710102_3573590968380571469_n.jpeg", "มุมต้นไม้และน้ำพุในร้านประดับฮาโลวีน", "Plant and fountain corner decorated for Halloween"),
+    ("n01", _D2, "20261114_174639.jpg", "ตัวร้านยามฟ้าสีน้ำเงิน ไฟในร้านสว่าง", "The café at blue hour with the lights on"),
+    ("n02", _D2, "20261129_180314.jpg", "หน้าร้านยามค่ำคืน โต๊ะด้านนอกประดับไฟ", "Shopfront at night with lit outdoor tables"),
+    ("n03", _D2, "20261212_184809.jpg", "ภายในร้านตอนกลางคืน ประดับต้นคริสต์มาส", "Interior at night with a Christmas tree"),
+    ("n04", _D2, "907755462_2311238896324991_2897841964636207501_n.jpeg", "ป้ายประชาสัมพันธ์วาโนะนมสด เปิดทุกวัน 17.00–24.00 น.", "Announcement graphic: WANO fresh milk, open daily 17:00–24:00"),
+    ("n05", _D2, "912722569_1147908891507785_4310540917400064894_n.jpg", "โต๊ะนั่งกลุ่มภายในร้านช่วงกลางคืน", "Group table inside the café in the evening"),
+    ("n06", _D2, "921592398_2650715338705114_2910620430188366493_n.jpeg", "ป้าย WANO และโคมไฟประดับยามค่ำ", "WANO sign and lanterns in the evening"),
+    ("n07", _D2, "G104.jpg", "ทางเดินในสวนและตัวร้านยามพลบค่ำ", "Garden path and café at twilight"),
+    ("n08", _D2, "ดีไซน์ที่ยังไม่ได้ตั้งชื่อ(82).png", "ภายในร้านยามค่ำคืนประดับฮาโลวีน", "Interior at night with Halloween decorations"),
+    ("n09", _D2, "ดีไซน์ที่ยังไม่ได้ตั้งชื่อ(87).png", "ทีมงานวาโนะให้บริการที่เคาน์เตอร์หน้าร้านยามเย็น", "WANO team serving at the front counter in the evening"),
+    ("e01", _D3, "งานคอนแว่นใหญ่ที่วาโนะ.png", "คอนเสิร์ตแว่นใหญ่ที่วาโนะ บนเวทีงานหนาวนี้อำนาจเจริญ", "Waen Yai concert at WANO on the \"Nao Nee Amnat Charoen\" stage"),
+    ("e02", _D3, "แว่นใหญ่มาวาโนะ.jpg", "แว่นใหญ่มาวาโนะ ถ่ายรูปกับทีมงานที่ป้าย WANO", "Waen Yai visits WANO and poses with the team at the WANO sign"),
+    ("e03", _D3, "ข่าวแว่นใหญ่มาวาโนะ.png", "ข่าวประชาสัมพันธ์: แว่นใหญ่มาวาโนะ", "News clipping: Waen Yai comes to WANO"),
+    ("e04", _D3, "งานคอนเสิด.jpg", "ผู้ชมเต็มลานงานคอนเสิร์ตยามค่ำคืน", "Crowd filling the concert ground at night"),
+    ("e05", _D3, "15919.jpg", "วงดนตรีบนเวทีงานดนตรีหนาวนี้ที่อำนาจ", "Band on the winter music event stage"),
+    ("e06", _D3, "ธามธนา สายรักษ์ มาวาโนะ.jpeg", "ธามธนา สายรักษ์ มาวาโนะ ถ่ายรูปกับทีมงาน", "Thamthana Sairak visits WANO and poses with the team"),
+    ("e07", _D3, "พี่ดุ่ย เชียงรัมย์มาวาโนะ.jpeg", "พี่ดุ่ย เชียงรัมย์ มาวาโนะ ถ่ายรูปกับทีมงาน", "Phi Duy Chiang Rum visits WANO and poses with the team"),
+    ("e08", _D3, "วงสวัสดีมาวาโนะ.jpeg", "วงสวัสดีมาวาโนะ ถ่ายรูปกับทีมงาน", "The band Sawasdee visits WANO and poses with the team"),
+    ("e09", _D3, "สนับสนุนกีฬาสีอำนาจเจริญ.jpeg", "วาโนะสนับสนุนกีฬาสีอำนาจเจริญ", "WANO supports the Amnat Charoen sports day"),
+    ("e10", _D3, "ตามรูป.png", "งาน BMW & MINI Meet & Test Drive ที่ WANO Cafe 16–17 ตุลาคม 2569", "BMW & MINI Meet & Test Drive at WANO Cafe, 16–17 October 2026"),
+    ("e11", _D3, "793352239_1108844532087286_3692192002216450215_n.jpeg", "กลุ่มรถมอเตอร์ไซค์แวะที่หน้าร้านวาโนะ", "A group of motorcyclists stopping at the front of WANO"),
 ]
-PHOTOS += [(o, PHOTO_SRC_D, pre, mx, th, en) for o, pre, mx, th, en in _G]
+PHOTOS += [(o, f, name, 1200, th, en) for o, f, name, th, en in _ATMO]
 # (id, TH title, EN title, [photo names])
 ATMO_GROUPS = [
-    ("day", "ช่วงกลางวัน", "Daytime", ["g600", "g572", "g046", "g482", "interior", "g531", "g570", "g574", "g597", "g533", "g535", "g457"]),
-    ("evening", "ช่วงเย็น พลบค่ำ", "Evening & dusk", ["dusk", "g602", "g273", "g104", "g428"]),
-    ("night", "ช่วงกลางคืน", "At night", ["lanterns", "g282", "g265", "g149"]),
-    ("events", "งานและกิจกรรม", "Events & live music", ["g121", "g054", "g141", "g140", "g139", "g051"]),
+    ("day", "ช่วงกลางวัน 07.00–17.00 น.", "Daytime 07:00–17:00", [f"d{i:02d}" for i in range(1, 14)]),
+    ("night", "ช่วงกลางคืน 17.00–24.00 น.", "Night 17:00–24:00", [f"n{i:02d}" for i in range(1, 10)]),
+    ("events", "งานและกิจกรรม", "Events & activities", [f"e{i:02d}" for i in range(1, 12)]),
 ]
 GALLERY = ["latte", "drinks", "bingsu", "desserts", "matcha", "toast", "cake"]
 
@@ -349,13 +355,13 @@ def prepare_images():
     os.makedirs(out_dir, exist_ok=True)
     import glob
     for out, folder, prefix, maxpx, _, _ in PHOTOS:
-        matches = glob.glob(os.path.join(folder, prefix + "*"))
+        matches = glob.glob(os.path.join(folder, glob.escape(prefix) + "*"))
         matches = [m for m in matches if os.path.isfile(m)]
         if not matches:
             if os.path.exists(os.path.join(out_dir, out + ".jpg")):
                 continue  # source gone (e.g. temp folder cleaned), keep the image already in img/
             raise SystemExit(f"missing source photo {prefix} in {folder}")
-        im = Image.open(matches[0]).convert("RGB")
+        im = ImageOps.exif_transpose(Image.open(matches[0])).convert("RGB")
         im.thumbnail((maxpx, maxpx))
         im.save(os.path.join(out_dir, out + ".jpg"), "JPEG", quality=82, optimize=True)  # no EXIF kept
 
@@ -392,7 +398,7 @@ def page_url(lang):
 def jsonld(lang):
     t = L[lang]
     base = page_url("th")
-    imgs = [f"{SITE_URL}/img/{n}.jpg" for n in ("hero", "dusk", "interior", "lanterns", "g600", "g531", "g282", "g121", "latte", "drinks", "bingsu", "desserts", "matcha")]
+    imgs = [f"{SITE_URL}/img/{n}.jpg" for n in ("hero", "d02", "d05", "n01", "n06", "e01", "latte", "drinks", "bingsu", "desserts", "matcha")]
     biz = {
         "@type": "CafeOrCoffeeShop",
         "@id": base + "#business",
@@ -473,12 +479,15 @@ def render(lang):
         f'<figure><img src="{root}img/{n}.jpg" alt="{esc(photo(n)[4 if lang == "th" else 5])}" loading="lazy"></figure>'
         for n in GALLERY
     )
+    def fig(n, caption):
+        w, h = Image.open(os.path.join(HERE, "img", n + ".jpg")).size
+        alt = esc(photo(n)[4 if lang == "th" else 5])
+        cap = f"<figcaption>{alt}</figcaption>" if caption else ""
+        return f'<figure><img src="{root}img/{n}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy">{cap}</figure>'
+
     atmo = "\n".join(
-        f'<h3 id="p-{gid}">{esc(th if lang == "th" else en)}</h3>\n<div class="grid wide">\n'
-        + "\n".join(
-            f'<figure><img src="{root}img/{n}.jpg" alt="{esc(photo(n)[4 if lang == "th" else 5])}" loading="lazy"></figure>'
-            for n in names
-        )
+        f'<h3 id="p-{gid}">{esc(th if lang == "th" else en)}</h3>\n<div class="masonry">\n'
+        + "\n".join(fig(n, gid == "events") for n in names)
         + "\n</div>"
         for gid, th, en, names in ATMO_GROUPS
     )
@@ -669,8 +678,10 @@ h4{margin:1rem 0 .3rem;color:var(--red)}
 .p{font-weight:700;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
-.grid.wide{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.grid.wide img{aspect-ratio:4/3}
+.masonry{column-width:260px;column-gap:.6rem}
+.masonry figure{break-inside:avoid;margin:0 0 .6rem}
+.masonry img{width:100%;height:auto;border-radius:10px;display:block}
+.masonry figcaption{font-size:.85rem;color:#5d5047;padding:.2rem .2rem 0}
 figure{margin:0}
 details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.6rem 1rem;margin:.5rem 0}
 summary{cursor:pointer;font-weight:600}
