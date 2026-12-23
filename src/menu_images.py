@@ -15,6 +15,7 @@ CUSTOM_SOURCES = {
     "green-tea": (r"E:\รูปร้าน-เพิ่ม\menu-green-tea.png", None),
     "milky-milk": (r"E:\รูปร้าน-เพิ่ม\menu-milky-milk.png", None),
     "thai-tea": (r"E:\รูปร้าน-เพิ่ม\menu-thai-tea.png", None),
+    "matcha-latte": (r"E:\รูปร้าน-เพิ่ม\menu-matcha-latte.jpg", (540, 680, 1500, 1640)),  # cup on the bamboo tray
     "soda-pop": (r"E:\รูปร้าน-เพิ่ม\menu-soda-pop.jpg", (170, 410, 890, 1130)),  # cup only, no poster text
 }
 
@@ -32,7 +33,7 @@ MENU_IMAGE_IDS = {
     ('coffee', 'โคลด์บริวผลไม้'): 216,  # Cold Brew Fruit โคลด์บริวผลไม้
     ('coffee', 'อเมริกาโนผลไม้'): 217,  # Fruit Americano อเมริกาโนผลไม้
     ('matcha', 'มัทฉะเพียว'): 243,  # Pure Matcha มัทฉะเพียว
-    ('matcha', 'มัทฉะลาเต้'): 240,  # Matcha Latte มัทฉะลาเต้
+    ('matcha', 'มัทฉะลาเต้'): 'matcha-latte',  # owner's photo (Odoo template 240 replaced)
     ('matcha', 'มัทฉะสตรอว์เบอร์รี'): 521,  # Strawberry Matcha Latte มัทฉะสตรอว์เบอร์รี
     ('matcha', 'มัทฉะมะพร้าว'): 544,  # Coconut Matcha มัทฉะมะพร้าว
     ('matcha', 'มัทฉะนูเทลล่า'): 'matcha-nutella',  # owner's photo (Odoo template 579 had a price poster)
