@@ -155,14 +155,19 @@ def prepare_images():
     for tid in sorted(set(MENU_IMAGE_IDS.values()), key=str):
         dest = os.path.join(out_dir, "m", f"{tid}.webp")
         if tid in CUSTOM_SOURCES:
-            path, box = CUSTOM_SOURCES[tid]
+            path, box, *pad = CUSTOM_SOURCES[tid]
             src = [path] if os.path.isfile(path) else []
         else:
-            box, src = None, glob.glob(os.path.join(glob.escape(MENU_SRC), f"{tid}.*"))
+            box, pad, src = None, [], glob.glob(os.path.join(glob.escape(MENU_SRC), f"{tid}.*"))
         if src:
             im = ImageOps.exif_transpose(Image.open(src[0])).convert("RGB")
             if box:
                 im = im.crop(box)
+            if pad:  # centre on a square of the pad colour instead of cropping further
+                side = max(im.size)
+                square = Image.new("RGB", (side, side), pad[0])
+                square.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
+                im = square
             im = ImageOps.fit(im, (MENU_THUMB, MENU_THUMB))
             _webp(im, dest, 72)
         elif not os.path.exists(dest):

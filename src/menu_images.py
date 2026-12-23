@@ -5,10 +5,15 @@ Photos are fetched read-only from Odoo into SOURCE_DIR by E:\\wanocorp\\scripts\
 """
 SOURCE_DIR = r"E:\รูปสินค้า-odoo"  # <template id>.<ext>, one file per template
 
-# Photos supplied by the owner instead of the Odoo one: key -> (file, crop box l,t,r,b in source pixels or None).
+# Photos supplied by the owner instead of the Odoo one: key -> (file, crop box l,t,r,b in source pixels or None[, pad colour]).
+# With a pad colour a non-square crop is centred on a square of that colour instead of being cropped further.
 # Use the key (a string) instead of a template id in MENU_IMAGE_IDS below.
 CUSTOM_SOURCES = {
     "matcha-nutella": (r"E:\รูปร้าน-เพิ่ม\menu-matcha-nutella.jpg", (650, 880, 1450, 1680)),  # cup on the tray
+    # cups 2, 3 and 4 cut out of the buy-5-get-1 poster (white panel behind them)
+    "green-tea": (r"E:\รูปร้าน-เพิ่ม\menu-5cups.jpg", (238, 485, 412, 820), "#ffffff"),
+    "milky-milk": (r"E:\รูปร้าน-เพิ่ม\menu-5cups.jpg", (416, 485, 588, 820), "#ffffff"),
+    "thai-tea": (r"E:\รูปร้าน-เพิ่ม\menu-5cups.jpg", (590, 485, 766, 820), "#ffffff"),
     "soda-pop": (r"E:\รูปร้าน-เพิ่ม\menu-soda-pop.jpg", (170, 410, 890, 1130)),  # cup only, no poster text
 }
 
@@ -30,8 +35,9 @@ MENU_IMAGE_IDS = {
     ('matcha', 'มัทฉะสตรอว์เบอร์รี'): 521,  # Strawberry Matcha Latte มัทฉะสตรอว์เบอร์รี
     ('matcha', 'มัทฉะมะพร้าว'): 544,  # Coconut Matcha มัทฉะมะพร้าว
     ('matcha', 'มัทฉะนูเทลล่า'): 'matcha-nutella',  # owner's photo (Odoo template 579 had a price poster)
-    ('non-coffee', 'ชาไทย'): 47,  # Thai Tea ชาไทย
-    ('non-coffee', 'ชาเขียว'): 411,  # Green Tea ชาเขียว
+    ('non-coffee', 'ชาไทย'): 'thai-tea',  # cup 4 of the poster
+    ('non-coffee', 'ชาเขียว'): 'green-tea',  # cup 2 of the poster
+    ('non-coffee', 'นมสด'): 'milky-milk',  # cup 3 of the poster
     ('non-coffee', 'ชาไทยนูเทลล่า'): 573,  # Nutella Thai Tea ชาไทยนูเทลล่า
     ('non-coffee', 'โกโก้'): 252,  # Cocoa โกโก้
     ('non-coffee', 'โกโก้มินท์'): 251,  # Mint Cocoa โกโก้มินท์
