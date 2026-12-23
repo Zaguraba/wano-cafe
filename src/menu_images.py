@@ -16,12 +16,13 @@ CUSTOM_SOURCES = {
     "milky-milk": (r"E:\รูปร้าน-เพิ่ม\menu-milky-milk.png", None),
     "thai-tea": (r"E:\รูปร้าน-เพิ่ม\menu-thai-tea.png", None),
     "matcha-latte": (r"E:\รูปร้าน-เพิ่ม\menu-matcha-latte.jpg", (540, 680, 1500, 1640)),  # cup on the bamboo tray
+    "americano": (r"E:\รูปร้าน-เพิ่ม\menu-americano.jpg", (235, 380, 935, 1080)),  # cup held up in the shop doorway
     "soda-pop": (r"E:\รูปร้าน-เพิ่ม\menu-soda-pop.jpg", (170, 410, 890, 1130)),  # cup only, no poster text
 }
 
 MENU_IMAGE_IDS = {
     ('coffee', 'เอสเพรสโซ'): 209,  # Espresso เอสเพรสโซ
-    ('coffee', 'อเมริกาโน'): 428,  # Americano อเมริกาโน
+    ('coffee', 'อเมริกาโน'): 'americano',  # owner's photo (Odoo template 428 replaced)
     ('coffee', 'ลาเต้'): 211,  # Latte ลาเต้
     ('coffee', 'คาปูชิโน'): 405,  # Cappuccino คาปูชิโน
     ('coffee', 'ลาเต้มะลิ'): 593,  # Jasmine Latte ลาเต้มะลิ
