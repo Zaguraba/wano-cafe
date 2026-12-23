@@ -105,7 +105,6 @@ STORY = {
                "WANO took part in the Nao Nee Amnat Charoen winter event, from the concert stage and packed crowd to artists posing with the team at the WANO sign, plus other events held at the café."),
 }
 THUMBS = {n for g in ATMO_GROUPS for n in g[3]}
-GALLERY = ["latte", "drinks", "bingsu", "desserts", "matcha", "toast", "cake"]
 
 # ---- menu (menu items from the shop POS) ----------------------------------
 # section: (id, TH title, EN title, [(TH name, EN name), ...])
@@ -189,7 +188,6 @@ L = {
             "วาโนะ (WANO) คาเฟ่สไตล์ญี่ปุ่น ใส่ใจทุกรายละเอียดตั้งแต่วัตถุดิบจนถึงบรรยากาศ ตั้งอยู่ข้างโมโม่ ซุปเปอร์สโตร์ ถนนบายพาส อำเภอเมืองอำนาจเจริญ",
             "ช่วงกลางวัน (07.00–17.00 น.): กาแฟนอกคัดสรร เบลนด์สูตรเฉพาะของร้าน ให้รสชาติเป็นเอกลักษณ์ มัทฉะเกรดพิธีการ (Ceremonial Grade) เค้กและเบเกอรี",
             "ช่วงกลางคืน (17.00–24.00 น.): นมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย ในบรรยากาศอบอุ่นหรูหรา",
-            "นั่งได้ทั้งโซนในและนอกร้าน ที่จอดรถฟรี เปิดทุกวัน",
         ],
         "h_atmo": "บรรยากาศร้านทุกช่วงเวลา", "lb_close": "ปิด", "lb_prev": "รูปก่อนหน้า", "lb_next": "รูปถัดไป", "skip": "ข้ามไปยังเนื้อหา",
         "h_amen": "สิ่งอำนวยความสะดวก",
@@ -219,19 +217,16 @@ L = {
         "reviews": "คะแนน 5.0 ดาว จากรีวิว 59 รายการบน Google Maps (ข้อมูล ณ 23 ธ.ค. 2569)",
         "reviews_link": "ดูรีวิวบน Google Maps",
         "updated": "อัปเดตข้อมูลล่าสุด: 23 ธ.ค. 2569",
-        "h_hours": "เวลาเปิด-ปิด",
-        "day_t": "☀️ กลางวัน 07.00–17.00 น.", "day_d": "กาแฟ มัทฉะ เค้ก และเบเกอรี",
-        "night_t": "🌙 กลางคืน 17.00–24.00 น.", "night_d": "นมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย",
         "h_menu": "เมนู", "menu_note": "รายการอาจเปลี่ยนแปลงตามฤดูกาลและวัตถุดิบ สอบถามราคาได้ที่ร้านหรือโทร " + PHONE_DISPLAY,
         "menu_day": "เมนูช่วงกลางวัน 07.00–17.00 น.", "menu_night": "เมนูช่วงกลางคืน 17.00–24.00 น.",
-        "h_gallery": "ภาพจากร้าน", "h_faq": "คำถามที่พบบ่อย", "h_map": "แผนที่และการเดินทาง",
+        "h_faq": "คำถามที่พบบ่อย", "h_map": "แผนที่และการเดินทาง",
         "map_title": "แผนที่ร้านวาโนะ คาเฟ่", "other_lang": "English", "other_href": "en/",
         "route_h": "เดินทางจากหอนาฬิกากลางเมือง (2.4 กม.)",
         "route_steps": [
             "จากสี่แยกหอนาฬิกา ไปตามถนนอรุณประเสริฐ ทางไปปทุมราชวงศา ตรงไป 1.2 กม.",
             "ถึงสี่แยกบายพาส เลี้ยวขวา ตรงไปอีก 1.1 กม.",
             "ร้านอยู่ซ้ายมือ ข้างโมโม่ ซุปเปอร์สโตร์ เปิดทุกวัน 07.00–24.00 น.",
-        ],        "follow": "ติดตามเรา", "menu_label": "เมนู", "nav_label": "เมนูนำทาง",
+        ],        "follow": "ติดตามเรา", "menu_label": "เมนู", "nav_atmo": "บรรยากาศ", "nav_label": "เมนูนำทาง",
         "faq": [
             ("ร้านอยู่ตรงไหน",
              "ร้านอยู่ข้างโมโม่ ซุปเปอร์สโตร์&ยา ถนนบายพาส ในบริเวณด้านในของโมโม่ ต.บุ่ง อ.เมืองอำนาจเจริญ จ.อำนาจเจริญ 37000 ห่างจากหอนาฬิกากลางเมือง 2.4 กม. จากสี่แยกหอนาฬิกาไปตามถนนอรุณประเสริฐ 1.2 กม. เลี้ยวขวาที่สี่แยกบายพาส ตรงไปอีก 1.1 กม. ร้านอยู่ซ้ายมือ หรือกดปุ่ม \"นำทางด้วย Google Maps\" ด้านบน"),
@@ -283,7 +278,6 @@ L = {
             "WANO is a Japanese-style café that cares about every detail, from the ingredients to the atmosphere. We are in Mueang Amnat Charoen, Thailand, beside Momo Superstore on the bypass road.",
             "Daytime (07:00–17:00): selected imported coffee in the shop's own signature blend for a distinctive flavour, ceremonial-grade matcha, cakes and bakery.",
             "Night (17:00–24:00): fresh milk drinks, Royal toasted bread, Royal steamed bread and a wide range of beverages in a warm, elegant atmosphere.",
-            "Seating indoors and outdoors, free parking, open every day.",
         ],
         "h_atmo": "The café at every time of day", "lb_close": "Close", "lb_prev": "Previous photo", "lb_next": "Next photo", "skip": "Skip to content",
         "h_amen": "Facilities & services",
@@ -313,19 +307,16 @@ L = {
         "reviews": "Rated 5.0 stars from 59 reviews on Google Maps (as of 23 Dec 2026)",
         "reviews_link": "See reviews on Google Maps",
         "updated": "Information last updated: 23 Dec 2026",
-        "h_hours": "Opening hours",
-        "day_t": "☀️ Daytime 07:00–17:00", "day_d": "Coffee, matcha, cakes and bakery",
-        "night_t": "🌙 Night 17:00–24:00", "night_d": "Fresh milk, toasted and steamed bread, and a wide range of drinks",
         "h_menu": "Menu", "menu_note": "Items may change with the season and ingredients. For prices, ask at the shop or call " + PHONE_DISPLAY + ".",
         "menu_day": "Daytime menu 07:00–17:00", "menu_night": "Night menu 17:00–24:00",
-        "h_gallery": "Photos", "h_faq": "Frequently asked questions", "h_map": "Map & directions",
+        "h_faq": "Frequently asked questions", "h_map": "Map & directions",
         "map_title": "Map of WANO Cafe", "other_lang": "ภาษาไทย", "other_href": "../",
         "route_h": "Directions from the central clock tower (2.4 km)",
         "route_steps": [
             "From the clock tower intersection, follow Arunprasert Road toward Pathum Ratchawongsa, straight ahead for 1.2 km.",
             "At the bypass junction, turn right and continue 1.1 km.",
             "The shop is on the left, beside Momo Superstore. Open daily 07:00–24:00.",
-        ],        "follow": "Follow us", "menu_label": "Menu", "nav_label": "Navigation",
+        ],        "follow": "Follow us", "menu_label": "Menu", "nav_atmo": "Atmosphere", "nav_label": "Navigation",
         "faq": [
             ("Where is WANO Cafe?",
              "WANO Cafe is beside Momo Superstore & Yaa on the bypass road, inside the Momo area, Tambon Bung, Mueang Amnat Charoen, Amnat Charoen 37000, Thailand. It is 2.4 km from the central clock tower: follow Arunprasert Road for 1.2 km, turn right at the bypass junction and continue 1.1 km; the shop is on the left. Or use the \"Get directions on Google Maps\" button above."),
@@ -528,11 +519,6 @@ def render(lang):
         out.append('</div>')
         return "\n".join(out)
 
-    gallery = "\n".join(
-        f'<figure><a class="lb" data-g="food" data-cap="{esc(photo(n)[4 if lang == "th" else 5])}" href="{root}img/{n}.jpg">'
-        f'<img src="{root}img/{n}.jpg" alt="{esc(photo(n)[4 if lang == "th" else 5])}" loading="lazy"></a></figure>'
-        for n in GALLERY
-    )
     def fig(n, caption, group):
         w, h = Image.open(os.path.join(HERE, "img", "t", n + ".jpg")).size
         alt = esc(photo(n)[4 if lang == "th" else 5])
@@ -602,8 +588,9 @@ def render(lang):
   <a class="brand" href="{page_url(lang)}">{esc(t['name'])}</a>
   <nav aria-label="{esc(t['nav_label'])}">
     <a href="#recommended">{esc(t['h_rec'])}</a>
-    <a href="#menu">{esc(t['menu_label'])}</a>
     <a href="#promotions">{esc(t['h_promo'])}</a>
+    <a href="#menu">{esc(t['menu_label'])}</a>
+    <a href="#atmosphere">{esc(t['nav_atmo'])}</a>
     <a href="#faq">FAQ</a>
     <a href="#map">{esc(t['h_map'])}</a>
   </nav>
@@ -627,17 +614,13 @@ def render(lang):
     <dt>{esc(t['l_hours'])}</dt><dd>{esc(t['hours_val'])}</dd>
     <dt>{esc(t['l_phone'])}</dt><dd><a href="tel:{PHONE_E164}">{PHONE_DISPLAY}</a></dd>
     <dt>{esc(t['l_parking'])}</dt><dd>{esc(t['parking_val'])}</dd>
+    <dt>{esc(t['h_reviews'])}</dt><dd>{esc(t['reviews'])} · <a href="{MAPS_SHORT}" rel="noopener">{esc(t['reviews_link'])}</a></dd>
   </dl>
 </section>
 
 <section id="about">
   <h2>{esc(t['h_about'])}</h2>
   {about}
-</section>
-
-<section id="atmosphere">
-  <h2>{esc(t['h_atmo'])}</h2>
-{atmo}
 </section>
 
 <section id="amenities">
@@ -661,14 +644,6 @@ def render(lang):
   <p>{esc(t['news'])}</p>
 </section>
 
-<section id="hours">
-  <h2>{esc(t['h_hours'])}</h2>
-  <div class="cards">
-    <div class="card"><h3>{esc(t['day_t'])}</h3><p>{esc(t['day_d'])}</p></div>
-    <div class="card"><h3>{esc(t['night_t'])}</h3><p>{esc(t['night_d'])}</p></div>
-  </div>
-</section>
-
 <section id="menu">
   <h2>{esc(t['h_menu'])}</h2>
   <p class="note">{esc(t['menu_note'])}</p>
@@ -676,16 +651,9 @@ def render(lang):
   {menu_block(t['menu_night'], NIGHT)}
 </section>
 
-<section id="gallery">
-  <h2>{esc(t['h_gallery'])}</h2>
-  <div class="grid">
-{gallery}
-  </div>
-</section>
-
-<section id="reviews">
-  <h2>{esc(t['h_reviews'])}</h2>
-  <p>{esc(t['reviews'])} · <a href="{MAPS_SHORT}" rel="noopener">{esc(t['reviews_link'])}</a></p>
+<section id="atmosphere">
+  <h2>{esc(t['h_atmo'])}</h2>
+{atmo}
 </section>
 
 <section id="faq">
@@ -695,7 +663,6 @@ def render(lang):
 
 <section id="map">
   <h2>{esc(t['h_map'])}</h2>
-  <p>{esc(t['address'])}</p>
   <h3>{esc(t['route_h'])}</h3>
   <ol class="route">{route_steps}</ol>
   <iframe title="{esc(t['map_title'])}" src="{MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -744,9 +711,6 @@ h3{margin:1.2rem 0 .4rem;line-height:1.35}
 h4{margin:1rem 0 .3rem;color:var(--red)}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:0}
 .facts dt{font-weight:700}.facts dd{margin:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.5rem 1rem}
-.card h3{margin:.4rem 0}
 .note{font-size:.9rem;color:#6b5d52}
 .menu-part{margin:1.6rem 0 .8rem;padding-left:.7rem;border-left:5px solid var(--red);font-size:1.25rem}
 .menu-grid{columns:280px;column-gap:1rem}
