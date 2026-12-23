@@ -207,7 +207,6 @@ def main():
         check("083 085 0563" in body, f"[{lang}] visible phone")
         check(f"tel:{PHONE_E164}" in raw, f"[{lang}] tel: link")
         check(t["hours_val"] in body, f"[{lang}] visible opening hours")
-        check(f"N {LAT:.4f}" in body, f"[{lang}] visible coordinates")
 
         # --- performance budget ---
         check(len(raw.encode()) < 90_000, f"[{lang}] HTML size {len(raw.encode())} bytes")

@@ -47,6 +47,9 @@ section{padding:clamp(3.5rem,8vw,7rem) var(--pad);border-top:1px solid #ffffff0d
 .mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;color:var(--gold);opacity:.85}
 .vert{position:absolute;right:max(.6rem,calc(var(--pad) - 2.2rem));top:clamp(5rem,12vw,9rem);writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:.5em;font-size:.95rem;color:var(--gold);opacity:.6;z-index:3}
 .petals{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.snow{position:absolute;top:-4%;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.6;animation:snow var(--t) linear var(--d) infinite}
+.season{margin:0 0 .5rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.season::before,.season::after{content:"\2736";margin:0 .7em;font-size:.7rem;opacity:.8}
 .petal{position:absolute;top:-6%;left:var(--l);width:var(--s);height:calc(var(--s) * .7);background:#e9cfc6;border-radius:150% 0 150% 0;opacity:.5;animation:fall var(--t) linear var(--d) infinite}
 .btn{display:inline-flex;align-items:center;min-height:46px;background:var(--gold);color:var(--black);text-decoration:none;padding:.6rem 1.6rem;font-weight:500;letter-spacing:.08em;font-size:.92rem;margin:.3rem .5rem 0 0;border:1px solid var(--gold);position:relative;overflow:hidden;transition:background .35s,color .35s}
 .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff7 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
@@ -164,6 +167,7 @@ dialog.lbx::backdrop{background:#050506f2}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--rd,0s)}
 .js .rv.in{opacity:1;transform:none}
 @keyframes frameIn{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes snow{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:.65}50%{transform:translate3d(18px,55vh,0)}100%{transform:translate3d(-14px,112vh,0);opacity:0}}
 @keyframes fall{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}8%{opacity:.55}50%{transform:translate3d(40px,55vh,0) rotate(140deg)}100%{transform:translate3d(-30px,115vh,0) rotate(300deg);opacity:0}}
 @keyframes zoomIn{to{transform:scale(1.06)}}
 @supports (animation-timeline:scroll()){.hero-frame img{animation:zoomIn linear both;animation-timeline:scroll();animation-range:0 90vh}}

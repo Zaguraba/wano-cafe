@@ -3,7 +3,7 @@ import html
 import json
 import os
 
-from .config import (DIRECTIONS, FACEBOOK, LAT, LNG, MAP_EMBED, MAPS_SHORT, NAME_EN, PHONE_DISPLAY, PHONE_E164,
+from .config import (CHRISTMAS, DIRECTIONS, FACEBOOK, LAT, LNG, MAP_EMBED, MAPS_SHORT, NAME_EN, PHONE_DISPLAY, PHONE_E164,
                      SITE_URL, page_url)
 from .content import COPY
 from .menu import DAY, NIGHT
@@ -142,6 +142,12 @@ def render(lang):
         f'<i class="petal" style="--l:{l}%;--d:{d}s;--t:{tt}s;--s:{sz}px"></i>'
         for l, d, tt, sz in ((6, 0, 17, 11), (17, 5, 21, 8), (28, 11, 19, 12), (39, 2, 23, 9), (51, 8, 18, 13),
                              (62, 14, 22, 8), (72, 4, 20, 11), (83, 10, 24, 9), (92, 16, 18, 12), (45, 19, 26, 7)))
+    snow = "".join(
+        f'<i class="snow" style="--l:{l}%;--d:{d}s;--t:{tt}s;--s:{sz}px"></i>'
+        for l, d, tt, sz in ((3, 0, 13, 4), (12, 6, 16, 5), (21, 2, 12, 3), (31, 9, 15, 6), (40, 4, 14, 4), (49, 11, 17, 5),
+                             (58, 1, 13, 3), (67, 7, 16, 6), (76, 3, 12, 4), (85, 10, 15, 5), (94, 5, 14, 3), (99, 12, 17, 4))
+    ) if CHRISTMAS else ""
+    season = f'<p class="season">{esc(t["season"])}</p>' if CHRISTMAS else ""
     def promo_li(p, sub, img):
         w, h = size(f"img/t/{img}.webp")
         a = esc(alt(img, lang))
@@ -182,16 +188,16 @@ def render(lang):
 </header>
 <main id="main">
 <section class="hero" id="top">
-  <div class="petals" aria-hidden="true">{petals}</div>
+  <div class="petals" aria-hidden="true">{petals}{snow}</div>
   <figure class="hero-frame">
     <img src="{root}img/hero.webp" srcset="{root}img/hero-800.webp 800w, {root}img/hero.webp 1800w" sizes="{HERO_SIZES}" width="1800" height="900" alt="{esc(hero_alt)}" fetchpriority="high">
   </figure>
   <span class="vert" lang="ja" aria-hidden="true">ここの時間</span>
   <div class="hero-text">
-    <p class="motto">To Work <i>·</i> To Wine <i>·</i> To Wano</p>
+    {season}<p class="motto">To Work <i>·</i> To Wine <i>·</i> To Wano</p>
     <h1><span class="wm">WANO</span> <span class="wm-sub">Cafe วาโนะ คาเฟ่</span></h1>
     <p class="hero-tag">{esc(t['tagline'])}</p>
-    <p class="hero-hours"><span>{esc(t['hours_val'])}</span><span class="mono" aria-label="coordinates">N {LAT:.4f}° · E {LNG:.4f}°</span></p>
+    <p class="hero-hours"><span>{esc(t['hours_val'])}</span></p>
     <p class="cta"><a class="btn" href="{DIRECTIONS}">{esc(t['btn_dir'])}</a> <a class="btn alt" href="tel:{PHONE_E164}">{esc(t['btn_call'])}</a></p>
   </div>
 </section>
@@ -260,7 +266,6 @@ def render(lang):
   <p class="foot-wm" aria-hidden="true">WANO</p>
   <p class="foot-motto">To Work <i>·</i> To Wine <i>·</i> To Wano</p>
   <p>{esc(t['follow'])}: <a href="{FACEBOOK}" rel="noopener">Facebook</a> · <a href="{MAPS_SHORT}" rel="noopener">Google Maps</a> · <a href="tel:{PHONE_E164}">{PHONE_DISPLAY}</a></p>
-  <p class="mono">N {LAT:.4f}° · E {LNG:.4f}°</p>
   <p><a href="#top">↑ {esc(t['to_top'])}</a></p>
   <p class="foot-small">{esc(t['updated'])} · {esc(t['footer'])}</p>
 </footer>

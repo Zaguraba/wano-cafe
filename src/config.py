@@ -11,6 +11,7 @@ NAME_EN = "WANO Cafe"
 PHONE_DISPLAY = "083 085 0563"
 PHONE_E164 = "+66830850563"
 LAT, LNG = 15.8601647, 104.6423797
+CHRISTMAS = True  # seasonal touch: a greeting above the hero motto and light snow. Set False after the holidays.
 MAPS_SHORT = "https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6"
 FACEBOOK = "https://www.facebook.com/wano.corp/"
 DIRECTIONS = f"https://www.google.com/maps/dir/?api=1&destination={LAT},{LNG}"
