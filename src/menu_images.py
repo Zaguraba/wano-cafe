@@ -5,6 +5,12 @@ Photos are fetched read-only from Odoo into SOURCE_DIR by E:\\wanocorp\\scripts\
 """
 SOURCE_DIR = r"E:\รูปสินค้า-odoo"  # <template id>.<ext>, one file per template
 
+# Photos supplied by the owner instead of the Odoo one: key -> (file, crop box l,t,r,b in source pixels or None).
+# Use the key (a string) instead of a template id in MENU_IMAGE_IDS below.
+CUSTOM_SOURCES = {
+    "matcha-nutella": (r"E:\รูปร้าน-เพิ่ม\menu-matcha-nutella.jpg", (650, 880, 1450, 1680)),  # cup on the tray
+}
+
 MENU_IMAGE_IDS = {
     ('coffee', 'เอสเพรสโซ'): 209,  # Espresso เอสเพรสโซ
     ('coffee', 'อเมริกาโน'): 428,  # Americano อเมริกาโน
@@ -22,7 +28,7 @@ MENU_IMAGE_IDS = {
     ('matcha', 'มัทฉะลาเต้'): 240,  # Matcha Latte มัทฉะลาเต้
     ('matcha', 'มัทฉะสตรอว์เบอร์รี'): 521,  # Strawberry Matcha Latte มัทฉะสตรอว์เบอร์รี
     ('matcha', 'มัทฉะมะพร้าว'): 544,  # Coconut Matcha มัทฉะมะพร้าว
-    ('matcha', 'มัทฉะนูเทลล่า'): 579,  # Matcha Nutella มัทฉะนูเทลล่า
+    ('matcha', 'มัทฉะนูเทลล่า'): 'matcha-nutella',  # owner's photo (Odoo template 579 had a price poster)
     ('non-coffee', 'ชาไทย'): 47,  # Thai Tea ชาไทย
     ('non-coffee', 'ชาเขียว'): 411,  # Green Tea ชาเขียว
     ('non-coffee', 'ชาไทยนูเทลล่า'): 573,  # Nutella Thai Tea ชาไทยนูเทลล่า

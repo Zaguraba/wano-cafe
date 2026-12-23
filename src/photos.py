@@ -7,7 +7,7 @@ from PIL import Image, ImageOps
 
 from .config import ROOT
 from .content import COPY
-from .menu_images import MENU_IMAGE_IDS, SOURCE_DIR as MENU_SRC
+from .menu_images import CUSTOM_SOURCES, MENU_IMAGE_IDS, SOURCE_DIR as MENU_SRC
 
 PHOTO_SRC_A = r"E:\wanocorp\รูปร้าน-facebook"
 PHOTO_SRC_B = os.path.join(PHOTO_SRC_A, "เมนู")
@@ -152,11 +152,18 @@ def prepare_images():
             _webp(t, os.path.join(out_dir, "t", out + ".webp"), 74)
             keep.add("t/" + out + ".webp")
     os.makedirs(os.path.join(out_dir, "m"), exist_ok=True)
-    for tid in sorted(set(MENU_IMAGE_IDS.values())):
+    for tid in sorted(set(MENU_IMAGE_IDS.values()), key=str):
         dest = os.path.join(out_dir, "m", f"{tid}.webp")
-        src = glob.glob(os.path.join(glob.escape(MENU_SRC), f"{tid}.*"))
+        if tid in CUSTOM_SOURCES:
+            path, box = CUSTOM_SOURCES[tid]
+            src = [path] if os.path.isfile(path) else []
+        else:
+            box, src = None, glob.glob(os.path.join(glob.escape(MENU_SRC), f"{tid}.*"))
         if src:
-            im = ImageOps.fit(ImageOps.exif_transpose(Image.open(src[0])).convert("RGB"), (MENU_THUMB, MENU_THUMB))
+            im = ImageOps.exif_transpose(Image.open(src[0])).convert("RGB")
+            if box:
+                im = im.crop(box)
+            im = ImageOps.fit(im, (MENU_THUMB, MENU_THUMB))
             _webp(im, dest, 72)
         elif not os.path.exists(dest):
             raise SystemExit(f"missing menu photo for Odoo template {tid} in {MENU_SRC}")
