@@ -20,7 +20,8 @@
 <meta property="og:image:alt" content="ตัวร้านยามฟ้าสีน้ำเงิน ไฟในร้านสว่าง">
 <meta property="og:locale" content="th_TH">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2b2522">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="WANO Cafe">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -28,6 +29,9 @@
 <meta name="twitter:title" content="WANO Cafe วาโนะ คาเฟ่ | คาเฟ่ กาแฟ มัทฉะ ปังปิ้ง นมสด อำนาจเจริญ เปิดทุกวัน 07.00–24.00">
 <meta name="twitter:description" content="WANO Cafe วาโนะ คาเฟ่ คาเฟ่สไตล์ญี่ปุ่นในอำเภอเมืองอำนาจเจริญ ข้างโมโม่ ซุปเปอร์สโตร์ ถนนบายพาส เปิดทุกวัน 07.00–24.00 น. กาแฟ มัทฉะ เค้ก เบเกอรี นมสด ปังปิ้ง ปังนึ่ง มีที่จอดรถ โทร 083 085 0563">
 <meta name="twitter:image" content="https://zaguraba.github.io/wano-cafe/img/og.jpg">
+<link rel="preload" href="fonts/CormorantGaramond-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/NotoSerifThai-normal-300_700-thai.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {
@@ -37,6 +41,7 @@
    "@type": "CafeOrCoffeeShop",
    "@id": "https://zaguraba.github.io/wano-cafe/#business",
    "name": "WANO Cafe วาโนะ คาเฟ่",
+   "slogan": "To Work To Mind To Wano",
    "alternateName": [
     "WANO Cafe",
     "วาโนะ คาเฟ่",
@@ -696,6 +701,8 @@
 </head>
 <body>
 <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="mascot" aria-hidden="true"><svg viewBox="0 0 84 46" fill="none" stroke="#cfb283" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 23 L28 3 L62 9 L62 37 L28 43 Z" fill="#cfb2830f"/><path d="M36 23 L28 3 M36 23 L62 9 M36 23 L62 37 M36 23 L28 43 M36 23 L62 23" opacity=".55"/><circle cx="36" cy="23" r="4.2" fill="#cfb28340"/><path d="M9 23 L5 17 L10 18 M9 23 L5 29 L10 28"/><circle cx="7" cy="23" r="1.1" fill="#cfb283"/><path d="M62 23 C72 23 78 17 74 11 C70 6 63 10 67 15"/></svg></div>
 <header class="top">
   <a class="brand" href="https://zaguraba.github.io/wano-cafe/">WANO Cafe วาโนะ คาเฟ่</a>
   <nav aria-label="เมนูนำทาง">
@@ -709,41 +716,46 @@
   <a class="lang" href="en/" hreflang="en" lang="en">English</a>
 </header>
 <main id="main">
-<section class="hero">
-  <img src="img/hero.jpg" srcset="img/hero-800.jpg 800w, img/hero.jpg 1800w" sizes="(min-width:1100px) 1040px, 100vw" width="1800" height="900" alt="ป้าย KOKO NO JIKAN (ここの時間) A Moment of Your Own บนภาพภายในร้านวาโนะ คาเฟ่ ห้องกระจกโปร่ง โต๊ะไม้ และมุมประดับคริสต์มาส" fetchpriority="high">
+<section class="hero" id="top">
+  <div class="petals" aria-hidden="true"><i class="petal" style="--l:6%;--d:0s;--t:17s;--s:11px"></i><i class="petal" style="--l:17%;--d:5s;--t:21s;--s:8px"></i><i class="petal" style="--l:28%;--d:11s;--t:19s;--s:12px"></i><i class="petal" style="--l:39%;--d:2s;--t:23s;--s:9px"></i><i class="petal" style="--l:51%;--d:8s;--t:18s;--s:13px"></i><i class="petal" style="--l:62%;--d:14s;--t:22s;--s:8px"></i><i class="petal" style="--l:72%;--d:4s;--t:20s;--s:11px"></i><i class="petal" style="--l:83%;--d:10s;--t:24s;--s:9px"></i><i class="petal" style="--l:92%;--d:16s;--t:18s;--s:12px"></i><i class="petal" style="--l:45%;--d:19s;--t:26s;--s:7px"></i></div>
+  <figure class="hero-frame">
+    <img src="img/hero.jpg" srcset="img/hero-800.jpg 800w, img/hero.jpg 1800w" sizes="(min-width:1200px) 1160px, 100vw" width="1800" height="900" alt="ป้าย KOKO NO JIKAN (ここの時間) A Moment of Your Own บนภาพภายในร้านวาโนะ คาเฟ่ ห้องกระจกโปร่ง โต๊ะไม้ และมุมประดับคริสต์มาส" fetchpriority="high">
+  </figure>
+  <span class="vert" lang="ja" aria-hidden="true">ここの時間</span>
   <div class="hero-text">
-    <h1>WANO Cafe วาโนะ คาเฟ่</h1>
-    <p>คาเฟ่สไตล์ญี่ปุ่น อำเภอเมืองอำนาจเจริญ</p>
-    <p class="hero-hours">เปิดทุกวัน 07.00–24.00 น.</p>
+    <p class="motto">To Work <i>·</i> To Mind <i>·</i> To Wano</p>
+    <h1><span class="wm">WANO</span> <span class="wm-sub">Cafe วาโนะ คาเฟ่</span></h1>
+    <p class="hero-tag">คาเฟ่สไตล์ญี่ปุ่น อำเภอเมืองอำนาจเจริญ</p>
+    <p class="hero-hours"><span>เปิดทุกวัน 07.00–24.00 น.</span><span class="mono" aria-label="coordinates">N 15.8602° · E 104.6424°</span></p>
     <p class="cta"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=15.8601647,104.6423797">นำทางด้วย Google Maps</a> <a class="btn alt" href="tel:+66830850563">โทร 083 085 0563</a></p>
   </div>
 </section>
 
 <section id="info">
-  <h2>ข้อมูลร้าน</h2>
+  <div class="split"><div class="split-h"><p class="eyebrow"><span class="no">01</span><span class="jp" lang="ja" aria-hidden="true">店舗情報</span></p><h2>ข้อมูลร้าน</h2></div>
   <dl class="facts">
     <dt>ที่อยู่</dt><dd>บริเวณด้านใน โมโม่ ยา&amp;ซุปเปอร์สโตร์ (บายพาส) ข้างโมโม่ ซุปเปอร์สโตร์&amp;ยา บายพาส ต.บุ่ง อ.เมืองอำนาจเจริญ จ.อำนาจเจริญ 37000</dd>
     <dt>เวลาเปิด</dt><dd>เปิดทุกวัน 07.00–24.00 น.</dd>
     <dt>โทร</dt><dd><a href="tel:+66830850563">083 085 0563</a></dd>
     <dt>ที่จอดรถ</dt><dd>มีที่จอดรถจำนวนมาก จอดฟรี</dd>
     <dt>รีวิวจากลูกค้า</dt><dd>คะแนน 5.0 ดาว จากรีวิว 59 รายการบน Google Maps (ข้อมูล ณ 23 ธ.ค. 2569) · <a href="https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6" rel="noopener">ดูรีวิวบน Google Maps</a></dd>
-  </dl>
+  </dl></div>
 </section>
 
 <section id="about">
-  <h2>เกี่ยวกับร้าน</h2>
-  <p>วาโนะ (WANO) คาเฟ่สไตล์ญี่ปุ่น ใส่ใจทุกรายละเอียดตั้งแต่วัตถุดิบจนถึงบรรยากาศ ตั้งอยู่ข้างโมโม่ ซุปเปอร์สโตร์ ถนนบายพาส อำเภอเมืองอำนาจเจริญ</p>
+  <div class="split"><div class="split-h"><p class="eyebrow"><span class="no">02</span><span class="jp" lang="ja" aria-hidden="true">私たちについて</span></p><h2>เกี่ยวกับร้าน</h2></div>
+  <div class="split-b about"><p>วาโนะ (WANO) คาเฟ่สไตล์ญี่ปุ่น ใส่ใจทุกรายละเอียดตั้งแต่วัตถุดิบจนถึงบรรยากาศ ตั้งอยู่ข้างโมโม่ ซุปเปอร์สโตร์ ถนนบายพาส อำเภอเมืองอำนาจเจริญ</p>
 <p>ช่วงกลางวัน (07.00–17.00 น.): กาแฟนอกคัดสรร เบลนด์สูตรเฉพาะของร้าน ให้รสชาติเป็นเอกลักษณ์ มัทฉะเกรดพิธีการ (Ceremonial Grade) เค้กและเบเกอรี</p>
-<p>ช่วงกลางคืน (17.00–24.00 น.): นมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย ในบรรยากาศอบอุ่นหรูหรา</p>
+<p>ช่วงกลางคืน (17.00–24.00 น.): นมสด ปังปิ้ง ปังนึ่ง และเครื่องดื่มหลากหลาย ในบรรยากาศอบอุ่นหรูหรา</p></div></div>
 </section>
 
 <section id="amenities">
-  <h2>สิ่งอำนวยความสะดวก</h2>
+  <p class="eyebrow"><span class="no">03</span><span class="jp" lang="ja" aria-hidden="true">設備</span></p><h2>สิ่งอำนวยความสะดวก</h2>
   <ul class="chips"><li>Wi-Fi</li><li>ปลั๊กไฟ</li><li>เครื่องปรับอากาศ</li><li>นั่งทำงานได้</li><li>นั่งได้ทั้งโซนในและนอกร้าน</li><li>ที่จอดรถฟรี</li><li>ห้องน้ำ</li><li>เหมาะกับเด็ก</li><li>พาสัตว์เลี้ยงเข้าได้ (โซนด้านนอก)</li><li>ห้องประชุม แนะนำไม่เกิน 15 คน</li><li>ชำระด้วยเงินสดหรือ QR</li><li>ทานที่ร้านและสั่งกลับบ้าน</li></ul>
 </section>
 
 <section id="recommended">
-  <h2>เมนูแนะนำ</h2>
+  <p class="eyebrow"><span class="no">04</span><span class="jp" lang="ja" aria-hidden="true">おすすめ</span></p><h2>เมนูแนะนำ</h2>
   <p class="note">จัดอันดับจากยอดขายจริงของร้านในช่วง 90 วันที่ผ่านมา</p>
   <div class="recs">
 <article class="rec"><img src="img/americano.jpg" alt="อเมริกาโนเย็นสามแก้ว" loading="lazy"><h3>อเมริกาโน</h3><p>เมนูขายดีที่สุดของร้าน ใช้กาแฟนอกคัดสรร เบลนด์สูตรเฉพาะของร้าน</p></article>
@@ -755,7 +767,7 @@
 </section>
 
 <section id="promotions">
-  <h2>โปรโมชัน</h2>
+  <p class="eyebrow"><span class="no">05</span><span class="jp" lang="ja" aria-hidden="true">特典</span></p><h2>โปรโมชัน</h2>
   <ul class="promos"><li>ซื้อครบ 5 แก้ว ฟรี 1 แก้ว</li><li>นำแก้วมาเองลด 5 บาท</li><li>โปรอเมริกาโน + แซนด์วิช 129 บาท</li></ul>
   <p class="note">โปรโมชันอาจเปลี่ยนแปลง สอบถามรายละเอียดที่ร้านหรือติดตามที่เพจ Facebook</p>
   <h3>ข่าวและกิจกรรม</h3>
@@ -763,7 +775,7 @@
 </section>
 
 <section id="menu">
-  <h2>เมนู</h2>
+  <p class="eyebrow"><span class="no">06</span><span class="jp" lang="ja" aria-hidden="true">メニュー</span></p><h2>เมนู</h2>
   <p class="note">รายการอาจเปลี่ยนแปลงตามฤดูกาลและวัตถุดิบ สอบถามราคาได้ที่ร้านหรือโทร 083 085 0563</p>
   <h3 class="menu-part">เมนูช่วงกลางวัน 07.00–17.00 น.</h3>
 <div class="menu-grid">
@@ -866,7 +878,7 @@
 </section>
 
 <section id="atmosphere">
-  <h2>บรรยากาศร้านทุกช่วงเวลา</h2>
+  <p class="eyebrow"><span class="no">07</span><span class="jp" lang="ja" aria-hidden="true">雰囲気</span></p><h2>บรรยากาศร้านทุกช่วงเวลา</h2>
 <h3 id="p-day">ช่วงกลางวัน 07.00–17.00 น.</h3>
 <p class="story">เริ่มจากสนามหญ้าและสวนหน้าร้าน ก่อนเดินเข้าไปนั่งในห้องกระจกที่ล้อมด้วยต้นไม้ แสงธรรมชาติ และเคาน์เตอร์บาร์ ภาพท้ายกลุ่มคือมุมประดับตามเทศกาล</p>
 <div class="grid wide">
@@ -917,7 +929,7 @@
 </section>
 
 <section id="faq">
-  <h2>คำถามที่พบบ่อย</h2>
+  <p class="eyebrow"><span class="no">08</span><span class="jp" lang="ja" aria-hidden="true">よくある質問</span></p><h2>คำถามที่พบบ่อย</h2>
   <details><summary>ร้านอยู่ตรงไหน</summary><p>ร้านอยู่ข้างโมโม่ ซุปเปอร์สโตร์&amp;ยา ถนนบายพาส ในบริเวณด้านในของโมโม่ ต.บุ่ง อ.เมืองอำนาจเจริญ จ.อำนาจเจริญ 37000 ห่างจากหอนาฬิกากลางเมือง 2.4 กม. จากสี่แยกหอนาฬิกาไปตามถนนอรุณประเสริฐ 1.2 กม. เลี้ยวขวาที่สี่แยกบายพาส ตรงไปอีก 1.1 กม. ร้านอยู่ซ้ายมือ หรือกดปุ่ม &quot;นำทางด้วย Google Maps&quot; ด้านบน</p></details>
 <details><summary>มีที่จอดรถไหม</summary><p>มีครับ/ค่ะ ที่จอดรถมีจำนวนมากและจอดฟรี ทั้งในลานจอดและริมถนน</p></details>
 <details><summary>ร้านเปิดกี่โมง</summary><p>เปิดทุกวัน ตั้งแต่ 07.00 ถึง 24.00 น.</p></details>
@@ -937,7 +949,7 @@
 </section>
 
 <section id="map">
-  <h2>แผนที่และการเดินทาง</h2>
+  <p class="eyebrow"><span class="no">09</span><span class="jp" lang="ja" aria-hidden="true">アクセス</span></p><h2>แผนที่และการเดินทาง</h2>
   <h3>เดินทางจากหอนาฬิกากลางเมือง (2.4 กม.)</h3>
   <ol class="route"><li>จากสี่แยกหอนาฬิกา ไปตามถนนอรุณประเสริฐ ทางไปปทุมราชวงศา ตรงไป 1.2 กม.</li><li>ถึงสี่แยกบายพาส เลี้ยวขวา ตรงไปอีก 1.1 กม.</li><li>ร้านอยู่ซ้ายมือ ข้างโมโม่ ซุปเปอร์สโตร์ เปิดทุกวัน 07.00–24.00 น.</li></ol>
   <iframe title="แผนที่ร้านวาโนะ คาเฟ่" src="https://www.google.com/maps?q=15.8601647,104.6423797&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -945,9 +957,11 @@
 </section>
 </main>
 <footer>
-  <p>ติดตามเรา: <a href="https://www.facebook.com/wano.corp/" rel="noopener">Facebook</a> · <a href="https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6" rel="noopener">Google Maps</a></p>
-  <p>อัปเดตข้อมูลล่าสุด: 23 ธ.ค. 2569</p>
-  <p>© 2026 WANO Cafe วาโนะ คาเฟ่ · บริษัท วาโนะ จำกัด</p>
+  <p class="foot-wm" aria-hidden="true">WANO</p>
+  <p class="foot-motto">To Work <i>·</i> To Mind <i>·</i> To Wano</p>
+  <p>ติดตามเรา: <a href="https://www.facebook.com/wano.corp/" rel="noopener">Facebook</a> · <a href="https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6" rel="noopener">Google Maps</a> · <a href="tel:+66830850563">083 085 0563</a></p>
+  <p class="mono">N 15.8602° · E 104.6424°</p>
+  <p class="foot-small">อัปเดตข้อมูลล่าสุด: 23 ธ.ค. 2569 · © 2026 WANO Cafe วาโนะ คาเฟ่ · บริษัท วาโนะ จำกัด</p>
 </footer>
 <script>
 (function(){
@@ -968,6 +982,27 @@ d.querySelector('.lbx-n').onclick=function(){show(cur+1);};
 d.addEventListener('click',function(e){if(e.target===d)d.close();});
 d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);});
 d.addEventListener('close',function(){img.removeAttribute('src');});
+})();
+(function(){
+var d=document,de=d.documentElement,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=d.querySelector('.progress'),m=d.querySelector('.mascot');
+function frame(){var h=de.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;
+if(bar)bar.style.transform='scaleX('+p+')';
+if(m&&!reduce){var w=innerWidth,y=70+p*(innerHeight-190),x=Math.sin(p*Math.PI*7)*(w<760?10:34),r=Math.cos(p*Math.PI*7)*9-6;
+m.style.transform='translate3d('+(-x)+'px,'+y+'px,0) rotate('+r+'deg)';}
+tick=false;}
+var tick=false;function onScroll(){if(!tick){tick=true;requestAnimationFrame(frame);}}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);frame();
+var sel='section:not(.hero) h2,.eyebrow,.split-b,.facts,.chips li,.rec,.promos li,.menu-part,.menu-card,.story,.grid figure,details,.route,iframe';
+var els=[].slice.call(d.querySelectorAll(sel));
+if('IntersectionObserver' in window&&!reduce){
+els.forEach(function(e){e.classList.add('rv');var sib=e.parentNode?[].indexOf.call(e.parentNode.children,e):0;e.style.setProperty('--rd',((sib%4)*0.09)+'s');});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:0.05});
+els.forEach(function(e){io.observe(e);});}
+var links=[].slice.call(d.querySelectorAll('.top nav a'));
+if('IntersectionObserver' in window){var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var so=new IntersectionObserver(function(es){es.forEach(function(x){var a=map[x.target.id];if(a&&x.isIntersecting){links.forEach(function(l){l.classList.remove('on');});a.classList.add('on');}});},{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(map).forEach(function(id){var t=d.getElementById(id);if(t)so.observe(t);});}
 })();
 </script>
 </body>

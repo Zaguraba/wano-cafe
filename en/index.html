@@ -20,7 +20,8 @@
 <meta property="og:image:alt" content="The café at blue hour with the lights on">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2b2522">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="WANO Cafe">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -28,6 +29,9 @@
 <meta name="twitter:title" content="WANO Cafe | Japanese-style café in Amnat Charoen – coffee, matcha, toast &amp; fresh milk | Open daily 7:00–24:00">
 <meta name="twitter:description" content="WANO Cafe is a Japanese-style café in Mueang Amnat Charoen, Thailand, beside Momo Superstore on the bypass road. Open daily 07:00–24:00. Coffee, ceremonial-grade matcha, cakes and bakery by day; fresh milk, toasted and steamed bread by night. Free parking. Tel 083 085 0563">
 <meta name="twitter:image" content="https://zaguraba.github.io/wano-cafe/img/og.jpg">
+<link rel="preload" href="../fonts/CormorantGaramond-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/NotoSerifThai-normal-300_700-thai.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">
 {
@@ -37,6 +41,7 @@
    "@type": "CafeOrCoffeeShop",
    "@id": "https://zaguraba.github.io/wano-cafe/#business",
    "name": "WANO Cafe",
+   "slogan": "To Work To Mind To Wano",
    "alternateName": [
     "WANO Cafe",
     "วาโนะ คาเฟ่",
@@ -696,6 +701,8 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="mascot" aria-hidden="true"><svg viewBox="0 0 84 46" fill="none" stroke="#cfb283" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 23 L28 3 L62 9 L62 37 L28 43 Z" fill="#cfb2830f"/><path d="M36 23 L28 3 M36 23 L62 9 M36 23 L62 37 M36 23 L28 43 M36 23 L62 23" opacity=".55"/><circle cx="36" cy="23" r="4.2" fill="#cfb28340"/><path d="M9 23 L5 17 L10 18 M9 23 L5 29 L10 28"/><circle cx="7" cy="23" r="1.1" fill="#cfb283"/><path d="M62 23 C72 23 78 17 74 11 C70 6 63 10 67 15"/></svg></div>
 <header class="top">
   <a class="brand" href="https://zaguraba.github.io/wano-cafe/en/">WANO Cafe</a>
   <nav aria-label="Navigation">
@@ -709,41 +716,46 @@
   <a class="lang" href="../" hreflang="th" lang="th">ภาษาไทย</a>
 </header>
 <main id="main">
-<section class="hero">
-  <img src="../img/hero.jpg" srcset="../img/hero-800.jpg 800w, ../img/hero.jpg 1800w" sizes="(min-width:1100px) 1040px, 100vw" width="1800" height="900" alt="KOKO NO JIKAN (ここの時間) – A Moment of Your Own: inside WANO Cafe, a bright glass-walled room with wooden tables and Christmas decorations" fetchpriority="high">
+<section class="hero" id="top">
+  <div class="petals" aria-hidden="true"><i class="petal" style="--l:6%;--d:0s;--t:17s;--s:11px"></i><i class="petal" style="--l:17%;--d:5s;--t:21s;--s:8px"></i><i class="petal" style="--l:28%;--d:11s;--t:19s;--s:12px"></i><i class="petal" style="--l:39%;--d:2s;--t:23s;--s:9px"></i><i class="petal" style="--l:51%;--d:8s;--t:18s;--s:13px"></i><i class="petal" style="--l:62%;--d:14s;--t:22s;--s:8px"></i><i class="petal" style="--l:72%;--d:4s;--t:20s;--s:11px"></i><i class="petal" style="--l:83%;--d:10s;--t:24s;--s:9px"></i><i class="petal" style="--l:92%;--d:16s;--t:18s;--s:12px"></i><i class="petal" style="--l:45%;--d:19s;--t:26s;--s:7px"></i></div>
+  <figure class="hero-frame">
+    <img src="../img/hero.jpg" srcset="../img/hero-800.jpg 800w, ../img/hero.jpg 1800w" sizes="(min-width:1200px) 1160px, 100vw" width="1800" height="900" alt="KOKO NO JIKAN (ここの時間) – A Moment of Your Own: inside WANO Cafe, a bright glass-walled room with wooden tables and Christmas decorations" fetchpriority="high">
+  </figure>
+  <span class="vert" lang="ja" aria-hidden="true">ここの時間</span>
   <div class="hero-text">
-    <h1>WANO Cafe</h1>
-    <p>Japanese-style café in Mueang Amnat Charoen, Thailand</p>
-    <p class="hero-hours">Open daily 07:00–24:00</p>
+    <p class="motto">To Work <i>·</i> To Mind <i>·</i> To Wano</p>
+    <h1><span class="wm">WANO</span> <span class="wm-sub">Cafe วาโนะ คาเฟ่</span></h1>
+    <p class="hero-tag">Japanese-style café in Mueang Amnat Charoen, Thailand</p>
+    <p class="hero-hours"><span>Open daily 07:00–24:00</span><span class="mono" aria-label="coordinates">N 15.8602° · E 104.6424°</span></p>
     <p class="cta"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=15.8601647,104.6423797">Get directions on Google Maps</a> <a class="btn alt" href="tel:+66830850563">Call 083 085 0563</a></p>
   </div>
 </section>
 
 <section id="info">
-  <h2>Shop info</h2>
+  <div class="split"><div class="split-h"><p class="eyebrow"><span class="no">01</span><span class="jp" lang="ja" aria-hidden="true">店舗情報</span></p><h2>Shop info</h2></div>
   <dl class="facts">
     <dt>Address</dt><dd>Inside the Momo Yaa &amp; Superstore (Bypass) area, beside Momo Superstore &amp; Yaa Bypass, Tambon Bung, Mueang Amnat Charoen, Amnat Charoen 37000, Thailand</dd>
     <dt>Hours</dt><dd>Open daily 07:00–24:00</dd>
     <dt>Phone</dt><dd><a href="tel:+66830850563">083 085 0563</a></dd>
     <dt>Parking</dt><dd>Plenty of free parking</dd>
     <dt>Customer reviews</dt><dd>Rated 5.0 stars from 59 reviews on Google Maps (as of 23 Dec 2026) · <a href="https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6" rel="noopener">See reviews on Google Maps</a></dd>
-  </dl>
+  </dl></div>
 </section>
 
 <section id="about">
-  <h2>About us</h2>
-  <p>WANO is a Japanese-style café that cares about every detail, from the ingredients to the atmosphere. We are in Mueang Amnat Charoen, Thailand, beside Momo Superstore on the bypass road.</p>
+  <div class="split"><div class="split-h"><p class="eyebrow"><span class="no">02</span><span class="jp" lang="ja" aria-hidden="true">私たちについて</span></p><h2>About us</h2></div>
+  <div class="split-b about"><p>WANO is a Japanese-style café that cares about every detail, from the ingredients to the atmosphere. We are in Mueang Amnat Charoen, Thailand, beside Momo Superstore on the bypass road.</p>
 <p>Daytime (07:00–17:00): selected imported coffee in the shop&#x27;s own signature blend for a distinctive flavour, ceremonial-grade matcha, cakes and bakery.</p>
-<p>Night (17:00–24:00): fresh milk drinks, Royal toasted bread, Royal steamed bread and a wide range of beverages in a warm, elegant atmosphere.</p>
+<p>Night (17:00–24:00): fresh milk drinks, Royal toasted bread, Royal steamed bread and a wide range of beverages in a warm, elegant atmosphere.</p></div></div>
 </section>
 
 <section id="amenities">
-  <h2>Facilities &amp; services</h2>
+  <p class="eyebrow"><span class="no">03</span><span class="jp" lang="ja" aria-hidden="true">設備</span></p><h2>Facilities &amp; services</h2>
   <ul class="chips"><li>Wi-Fi</li><li>Power outlets</li><li>Air-conditioned</li><li>Good for working</li><li>Indoor and outdoor seating</li><li>Free parking</li><li>Restrooms</li><li>Child-friendly</li><li>Pets welcome (outdoor area only)</li><li>Meeting room, recommended up to 15 people</li><li>Pay by cash or QR code</li><li>Dine-in and takeaway</li></ul>
 </section>
 
 <section id="recommended">
-  <h2>Recommended</h2>
+  <p class="eyebrow"><span class="no">04</span><span class="jp" lang="ja" aria-hidden="true">おすすめ</span></p><h2>Recommended</h2>
   <p class="note">Ranked by the shop&#x27;s real sales over the last 90 days</p>
   <div class="recs">
 <article class="rec"><img src="../img/americano.jpg" alt="Three iced Americanos" loading="lazy"><h3>Americano</h3><p>Our best seller. Selected imported coffee in the shop&#x27;s own blend.</p></article>
@@ -755,7 +767,7 @@
 </section>
 
 <section id="promotions">
-  <h2>Promotions</h2>
+  <p class="eyebrow"><span class="no">05</span><span class="jp" lang="ja" aria-hidden="true">特典</span></p><h2>Promotions</h2>
   <ul class="promos"><li>Buy 5 drinks, get 1 free</li><li>Bring your own cup and get 5 baht off</li><li>Americano + sandwich set for 129 baht</li></ul>
   <p class="note">Promotions may change. Ask at the shop or check our Facebook page.</p>
   <h3>News &amp; events</h3>
@@ -763,7 +775,7 @@
 </section>
 
 <section id="menu">
-  <h2>Menu</h2>
+  <p class="eyebrow"><span class="no">06</span><span class="jp" lang="ja" aria-hidden="true">メニュー</span></p><h2>Menu</h2>
   <p class="note">Items may change with the season and ingredients. For prices, ask at the shop or call 083 085 0563.</p>
   <h3 class="menu-part">Daytime menu 07:00–17:00</h3>
 <div class="menu-grid">
@@ -866,7 +878,7 @@
 </section>
 
 <section id="atmosphere">
-  <h2>The café at every time of day</h2>
+  <p class="eyebrow"><span class="no">07</span><span class="jp" lang="ja" aria-hidden="true">雰囲気</span></p><h2>The café at every time of day</h2>
 <h3 id="p-day">Daytime 07:00–17:00</h3>
 <p class="story">Start on the lawn and garden out front, then step into the glass-walled room framed by plants, daylight and the bar counter. The last photos show seasonal decorations.</p>
 <div class="grid wide">
@@ -917,7 +929,7 @@
 </section>
 
 <section id="faq">
-  <h2>Frequently asked questions</h2>
+  <p class="eyebrow"><span class="no">08</span><span class="jp" lang="ja" aria-hidden="true">よくある質問</span></p><h2>Frequently asked questions</h2>
   <details><summary>Where is WANO Cafe?</summary><p>WANO Cafe is beside Momo Superstore &amp; Yaa on the bypass road, inside the Momo area, Tambon Bung, Mueang Amnat Charoen, Amnat Charoen 37000, Thailand. It is 2.4 km from the central clock tower: follow Arunprasert Road for 1.2 km, turn right at the bypass junction and continue 1.1 km; the shop is on the left. Or use the &quot;Get directions on Google Maps&quot; button above.</p></details>
 <details><summary>Is there parking?</summary><p>Yes. There is plenty of free parking, both in the parking area and along the road.</p></details>
 <details><summary>What are your opening hours?</summary><p>We are open every day from 07:00 to 24:00.</p></details>
@@ -937,7 +949,7 @@
 </section>
 
 <section id="map">
-  <h2>Map &amp; directions</h2>
+  <p class="eyebrow"><span class="no">09</span><span class="jp" lang="ja" aria-hidden="true">アクセス</span></p><h2>Map &amp; directions</h2>
   <h3>Directions from the central clock tower (2.4 km)</h3>
   <ol class="route"><li>From the clock tower intersection, follow Arunprasert Road toward Pathum Ratchawongsa, straight ahead for 1.2 km.</li><li>At the bypass junction, turn right and continue 1.1 km.</li><li>The shop is on the left, beside Momo Superstore. Open daily 07:00–24:00.</li></ol>
   <iframe title="Map of WANO Cafe" src="https://www.google.com/maps?q=15.8601647,104.6423797&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -945,9 +957,11 @@
 </section>
 </main>
 <footer>
-  <p>Follow us: <a href="https://www.facebook.com/wano.corp/" rel="noopener">Facebook</a> · <a href="https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6" rel="noopener">Google Maps</a></p>
-  <p>Information last updated: 23 Dec 2026</p>
-  <p>© 2026 WANO Cafe · Wano Co., Ltd.</p>
+  <p class="foot-wm" aria-hidden="true">WANO</p>
+  <p class="foot-motto">To Work <i>·</i> To Mind <i>·</i> To Wano</p>
+  <p>Follow us: <a href="https://www.facebook.com/wano.corp/" rel="noopener">Facebook</a> · <a href="https://maps.app.goo.gl/Ng9FXAAqMJidj8VS6" rel="noopener">Google Maps</a> · <a href="tel:+66830850563">083 085 0563</a></p>
+  <p class="mono">N 15.8602° · E 104.6424°</p>
+  <p class="foot-small">Information last updated: 23 Dec 2026 · © 2026 WANO Cafe · Wano Co., Ltd.</p>
 </footer>
 <script>
 (function(){
@@ -968,6 +982,27 @@ d.querySelector('.lbx-n').onclick=function(){show(cur+1);};
 d.addEventListener('click',function(e){if(e.target===d)d.close();});
 d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);});
 d.addEventListener('close',function(){img.removeAttribute('src');});
+})();
+(function(){
+var d=document,de=d.documentElement,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=d.querySelector('.progress'),m=d.querySelector('.mascot');
+function frame(){var h=de.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;
+if(bar)bar.style.transform='scaleX('+p+')';
+if(m&&!reduce){var w=innerWidth,y=70+p*(innerHeight-190),x=Math.sin(p*Math.PI*7)*(w<760?10:34),r=Math.cos(p*Math.PI*7)*9-6;
+m.style.transform='translate3d('+(-x)+'px,'+y+'px,0) rotate('+r+'deg)';}
+tick=false;}
+var tick=false;function onScroll(){if(!tick){tick=true;requestAnimationFrame(frame);}}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);frame();
+var sel='section:not(.hero) h2,.eyebrow,.split-b,.facts,.chips li,.rec,.promos li,.menu-part,.menu-card,.story,.grid figure,details,.route,iframe';
+var els=[].slice.call(d.querySelectorAll(sel));
+if('IntersectionObserver' in window&&!reduce){
+els.forEach(function(e){e.classList.add('rv');var sib=e.parentNode?[].indexOf.call(e.parentNode.children,e):0;e.style.setProperty('--rd',((sib%4)*0.09)+'s');});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:0.05});
+els.forEach(function(e){io.observe(e);});}
+var links=[].slice.call(d.querySelectorAll('.top nav a'));
+if('IntersectionObserver' in window){var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var so=new IntersectionObserver(function(es){es.forEach(function(x){var a=map[x.target.id];if(a&&x.isIntersecting){links.forEach(function(l){l.classList.remove('on');});a.classList.add('on');}});},{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(map).forEach(function(id){var t=d.getElementById(id);if(t)so.observe(t);});}
 })();
 </script>
 </body>
