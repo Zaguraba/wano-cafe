@@ -516,15 +516,16 @@ def render(lang):
     hero_alt = photo("hero")[4 if lang == "th" else 5]
 
     def menu_block(title, sections):
-        out = [f'<h3>{esc(title)}</h3>']
+        out = [f'<h3 class="menu-part">{esc(title)}</h3>', '<div class="menu-grid">']
         for sid, th, en, items in sections:
-            out.append(f'<section class="menu-sec" id="m-{esc(sid)}"><h4>{esc(th if lang == "th" else en)}</h4><ul>')
+            out.append(f'<section class="menu-card" id="m-{esc(sid)}"><h4><span>{esc(th if lang == "th" else en)}</span><span class="cnt">{len(items)}</span></h4><ul>')
             for it in items:
                 primary = it[0] if lang == "th" else it[1]
                 secondary = it[1] if lang == "th" else it[0]
                 sec = f'<small>{esc(secondary)}</small>' if sid not in ("pang-ping", "pang-nueng", "pang-yen", "milk") else ""
-                out.append(f'<li><span class="n">{esc(primary)} {sec}</span></li>')
+                out.append(f'<li><span class="n">{esc(primary)}</span>{sec}</li>')
             out.append('</ul></section>')
+        out.append('</div>')
         return "\n".join(out)
 
     gallery = "\n".join(
@@ -716,7 +717,7 @@ def render(lang):
 CSS = """:root{--ink:#2b2522;--wood:#8a5a3b;--red:#c8372d;--paper:#faf6f0;--line:#e6dccd}
 *{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:4.5rem}
-body{margin:0;font-family:"Sarabun","Noto Sans Thai","Segoe UI",system-ui,-apple-system,sans-serif;font-size:clamp(1rem,.95rem + .25vw,1.125rem);color:var(--ink);background:var(--paper);line-height:1.65;overflow-wrap:anywhere;overflow-x:clip}
+body{margin:0;font-family:"Sarabun","Noto Sans Thai","Segoe UI",system-ui,-apple-system,sans-serif;font-size:clamp(1rem,.95rem + .25vw,1.125rem);color:var(--ink);background:var(--paper);line-height:1.65;overflow-wrap:break-word;overflow-x:clip}
 img{max-width:100%;height:auto}
 a{color:var(--red)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
@@ -747,9 +748,16 @@ h4{margin:1rem 0 .3rem;color:var(--red)}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.5rem 1rem}
 .card h3{margin:.4rem 0}
 .note{font-size:.9rem;color:#6b5d52}
-.menu-sec ul{list-style:none;margin:0;padding:0}
-.menu-sec li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px dotted var(--line)}
-.menu-sec small{color:#7a6c60;margin-left:.3rem}
+.menu-part{margin:1.6rem 0 .8rem;padding-left:.7rem;border-left:5px solid var(--red);font-size:1.25rem}
+.menu-grid{columns:280px;column-gap:1rem}
+.menu-card{break-inside:avoid;margin:0 0 1rem;padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.menu-card h4{margin:0;padding:.55rem .9rem;background:var(--wood);color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:1.05rem}
+.menu-card .cnt{background:#fff3;border-radius:999px;font-size:.8rem;min-width:1.6rem;text-align:center;padding:0 .45rem}
+.menu-card ul{list-style:none;margin:0;padding:0}
+.menu-card li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 .8rem;padding:.42rem .9rem;border-bottom:1px solid var(--line)}
+.menu-card li:nth-child(even){background:#fcf9f4}
+.menu-card li:last-child{border-bottom:0}
+.menu-card small{color:#7a6c60;font-size:.82rem;text-align:right;margin-left:auto}
 .p{font-weight:700;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:.6rem}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
@@ -786,7 +794,7 @@ dialog.lbx::backdrop{background:#000e}
 .lbx-x{top:.7rem;right:.7rem}.lbx-p{left:.5rem;top:50%}.lbx-n{right:.5rem;top:50%}
 @media (max-width:760px){.top{display:grid;grid-template-columns:1fr auto;grid-template-areas:'brand lang' 'nav nav';padding-top:.4rem;padding-bottom:.4rem}.brand{grid-area:brand}.top .lang{grid-area:lang}.top nav{grid-area:nav;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}.top nav a{white-space:nowrap}.hero{padding-top:.8rem}.hero img{border-radius:10px}}
 @media (max-width:640px){.grid.wide,.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.facts{grid-template-columns:1fr}.facts dt{margin-top:.5rem}.menu-sec li{flex-direction:column;gap:0}}
+@media (max-width:520px){.facts{grid-template-columns:1fr}.facts dt{margin-top:.5rem}.menu-grid{columns:1}}
 @media (min-width:1100px){.grid.wide{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.lb img{transition:none}}
 @media print{.top,iframe,.skip{display:none}body{background:#fff}}
