@@ -61,7 +61,6 @@ _ATMO = [
     ("n03", _D2, "20261212_184809.jpg", "ภายในร้านตอนกลางคืน ประดับต้นคริสต์มาส", "Interior at night with a Christmas tree"),
     ("n04", _D2, "907755462_2311238896324991_2897841964636207501_n.jpeg", "ป้ายประชาสัมพันธ์วาโนะนมสด เปิดทุกวัน 17.00–24.00 น.", "Announcement graphic: WANO fresh milk, open daily 17:00–24:00"),
     ("n05", _D2, "912722569_1147908891507785_4310540917400064894_n.jpg", "โต๊ะนั่งกลุ่มภายในร้านช่วงกลางคืน", "Group table inside the café in the evening"),
-    ("n06", _D2, "921592398_2650715338705114_2910620430188366493_n.jpeg", "ป้าย WANO และโคมไฟประดับยามค่ำ", "WANO sign and lanterns in the evening"),
     ("n07", _D2, "G104.jpg", "ทางเดินในสวนและตัวร้านยามพลบค่ำ", "Garden path and café at twilight"),
     ("n08", _D2, "ดีไซน์ที่ยังไม่ได้ตั้งชื่อ(82).png", "ภายในร้านยามค่ำคืนประดับฮาโลวีน", "Interior at night with Halloween decorations"),
     ("n09", _D2, "ดีไซน์ที่ยังไม่ได้ตั้งชื่อ(87).png", "ทีมงานวาโนะให้บริการที่เคาน์เตอร์หน้าร้านยามเย็น", "WANO team serving at the front counter in the evening"),
@@ -88,7 +87,7 @@ ATMO_GROUPS = [
     ("day", "ช่วงกลางวัน 07.00–17.00 น.", "Daytime 07:00–17:00",
      ["d02", "d03", "d01", "d04", "d05", "d06", "d07", "d08", "d10", "d11", "d12", "d13"]),
     ("night", "ช่วงกลางคืน 17.00–24.00 น.", "Night 17:00–24:00",
-     ["n04", "n01", "n07", "n06", "n02", "n09", "n03", "n05", "n08"]),
+     ["n04", "n01", "n07", "n02", "n09", "n03", "n05", "n08"]),
     ("events", "งานและกิจกรรม", "Events & activities",
      ["e01", "e05", "e04", "e02", "e03", "e06", "e07", "e08", "e09", "e10", "e11"]),
 ]
@@ -408,7 +407,7 @@ def page_url(lang):
 def jsonld(lang):
     t = L[lang]
     base = page_url("th")
-    imgs = [f"{SITE_URL}/img/{n}.jpg" for n in ("hero", "d02", "d05", "n01", "n06", "e01", "latte", "drinks", "bingsu", "desserts", "matcha")]
+    imgs = [f"{SITE_URL}/img/{n}.jpg" for n in ("hero", "d02", "d05", "n01", "n07", "e01", "latte", "drinks", "bingsu", "desserts", "matcha")]
     biz = {
         "@type": "CafeOrCoffeeShop",
         "@id": base + "#business",
